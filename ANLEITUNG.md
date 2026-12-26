@@ -30,7 +30,7 @@ Belohnungsvideos dürfen nur laufen, wenn der Spieler selbst auf „Video ansehe
 4. **Produkte anlegen:** fünf einmalige Produkte. `no_ads` für 1,99 €, `muenzen_200` für 1,99 €, `muenzen_600` für 3,99 €, `muenzen_1300` für 6,99 €, `muenzen_2800` für 11,99 €. Die App zeigt die Preise an, die du dort einträgst. Änderst du sie, passt „50 % mehr“ im Shop eventuell nicht mehr.
 5. **AdMob-Konto** öffnen, App anlegen und einen Anzeigenblock „Mit Prämie“ (Rewarded) erstellen. Unter „Datenschutz und Mitteilungen“ die DSGVO-Mitteilung einschalten.
 6. Beide AdMob-IDs in `config.json` eintragen.
-7. In `datenschutz.html`, `impressum.html` und `nutzung.html` alle `[BITTE …]`-Stellen ausfüllen. Die Datenschutzseite muss auch im Internet stehen, dazu die Datei `app-ads.txt` von AdMob. Eine kleine kostenlose Website reicht.
+7. In `datenschutz.html`, `impressum.html` und `nutzung.html` alle `[BITTE …]`-Stellen ausfüllen. Die Datenschutzseite muss auch im Internet stehen, dazu die Datei `app-ads.txt` von AdMob. Die Plumpaw-Website dafür ist vorbereitet: `website/angaben.beispiel.json` als `website/angaben.json` kopieren, ausfüllen, dann `node website/bauen.mjs`. Der fertige Ordner ist `website/fertig`. Die ausgefüllte Datei kommt nie zu GitHub.
 8. **Test mit 12 Personen**, 14 Tage am Stück. Das verlangt Google bei neuen privaten Konten.
 9. Zielgruppe in der Play Console ehrlich angeben. Für Kinder unter 13 gelten viel strengere Werberegeln, die diese Fassung nicht abdeckt.
 

@@ -16,3 +16,7 @@ google-services.json
 *.zip
 android/app/src/main/assets/
 android/.kotlin/
+
+# Website: persönliche Angaben und fertige Seite
+website/angaben.json
+website/fertig/
