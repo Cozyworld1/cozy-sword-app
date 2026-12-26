@@ -153,6 +153,8 @@ dialog:focus { outline: none; }
 /* Startbild */
 #start { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px 16px min(60vw, 240px); background: linear-gradient(#fbe9d6 30%, #fbe9d6cc 60%, #fbe9d600); }
 #logo { width: min(100%, 440px); } #logo svg { display: block; width: 100%; max-height: 52dvh; }
+#von { margin: 12px 0 0; display: flex; justify-content: center; align-items: center; gap: 6px; font-weight: 800; color: #6b4032; } #von svg { width: 30px; }
+#los, #von { flex: none; } #logo svg { max-height: min(52dvh, calc(100dvh - 390px)); }
 #los { font-size: 1.3rem; padding: 14px 44px; margin-top: 20px; animation: puls2 1.4s ease-in-out infinite alternate; }
 @keyframes puls2 { to { transform: scale(1.06); } }
 body:has(#start:not([hidden])) main { visibility: hidden; } body:has(#start:not([hidden])) #szene { bottom: 0; }

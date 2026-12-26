@@ -1,5 +1,7 @@
 # Texte für die Store-Seite
 
+**Entwicklername:** Plumpaw
+
 ## Deutsch
 **App-Name (höchstens 30 Zeichen):** Dozy Sort: Süßes Puzzle
 
