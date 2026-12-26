@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cozy Sort</title>
+<meta name="claude:search" content="Gemütliches Sortier-Puzzle mit Früchten, Tieren, Süßspeisen und mehr, ähnlich wie Water Sort. Man verschiebt Figuren zwischen Fächern, bis jedes Fach nur eine Sorte enthält. Niedliche gemalte Hintergründe mit kleinen Figuren, dazu Tipps, Musik und vier Sprachen.">
+<meta name="description" content="Gemütliches Sortier-Puzzle: Verschiebe Figuren, bis jedes Fach nur eine Sorte enthält.">
+<meta name="theme-color" content="#ffb8d9">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:#5a3550;font:16px "Nunito",ui-rounded,system-ui,sans-serif;text-align:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#szene{position:fixed;inset:0;z-index:-1;overflow:hidden}
+#szene svg{position:absolute;left:0;width:100%;overflow:visible}
+#szene .oben{top:0;height:min(118vw,460px)}
+#szene .unten{bottom:0;height:min(75vw,300px)}
+#szene::after{content:"";position:absolute;inset:0;background:#2a1650;opacity:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #szene::after{opacity:.3}}
+:root[data-theme="dark"] #szene::after{opacity:.3}
+.schweb{animation:schweb 14s ease-in-out infinite alternate}
+.wipp{animation:wipp 3.2s ease-in-out infinite alternate}
+.funkel{animation:funkel 2.4s ease-in-out infinite alternate}
+.blinzel{animation:blinzel 5s infinite}
+.atme{transform-origin:0 27px;animation:atme 2.6s ease-in-out infinite alternate}
+@keyframes schweb{to{transform:translateX(22px)}}
+@keyframes wipp{from{transform:translateY(2px) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes funkel{from{opacity:.35}}
+@keyframes blinzel{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes atme{to{transform:scaleY(1.06)}}
+
+main{max-width:460px;margin:auto;padding:10px 12px min(34vw,140px)}
+h1{font:800 clamp(1.35rem,6.6vw,1.9rem)/48px "Bricolage Grotesque",system-ui,sans-serif;margin:0 64px 6px 88px;color:#fff;cursor:pointer;
+  text-shadow:0 3px 0 #b0567f,2px 0 0 #b0567f,-2px 0 0 #b0567f,0 -2px 0 #b0567f,0 5px 8px #0003}
+#info{display:inline-block;background:#fffffff0;border-radius:20px;padding:6px 16px;font-weight:700;box-shadow:0 3px 0 #b0567f33}
+
+#brett{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 9px;margin:14px 0}
+.fach{display:flex;flex-direction:column-reverse;gap:3px;height:213px;padding:6px 5px;color:inherit;
+  background:linear-gradient(#ffffff80,#ffffffc4);border:3px solid #fff;border-radius:20px 20px 26px 26px;
+  box-shadow:0 5px 0 #b0567f40,0 9px 16px #5a355026;cursor:pointer;touch-action:manipulation}
+.fach span{font-size:1.75rem;line-height:46px;height:46px;border-radius:16px;
+  background:radial-gradient(ellipse at 30% 14%,#fffc 0 12%,transparent 34%),linear-gradient(#ffffff70,#fff0 60%),var(--f);
+  box-shadow:inset 0 -4px 0 #0000001a,0 1px 2px #0002}
+.fach.voll{background:linear-gradient(#fff7c2,#ffe58a);border-color:#ffd04f}
+.fach.wahl{border-color:#ff7eb0;box-shadow:0 0 0 4px #ff7eb0}
+.fach.wahl span:last-child{transform:translateY(-10px)}
+.fach.tipp{outline:4px dashed #7a4fd0;outline-offset:3px}
+.fach span.neu{animation:plopp .35s}
+@keyframes plopp{0%{transform:translateY(-30px) scale(.7)}70%{transform:translateY(3px) scale(1.1)}}
+
+button:focus-visible{outline:4px solid #7a4fd0;outline-offset:2px}
+.knopf{font:inherit;font-weight:800;padding:12px 16px;margin:4px;border:3px solid #fff;border-radius:30px;color:#5a2a48;
+  background:linear-gradient(#ffd6e7,#ffa9cb);box-shadow:0 5px 0 #d9789f;cursor:pointer;transition:transform .1s;touch-action:manipulation}
+.knopf:active{transform:translateY(4px) scale(.96);box-shadow:0 1px 0 #d9789f}
+.knopf:disabled{filter:grayscale(.6) brightness(1.08);cursor:default}
+.knopf:disabled>*{opacity:.5}
+#knoepfe{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#knoepfe .knopf{margin:0;padding:6px 2px;border-radius:20px;min-width:0}
+#knoepfe i{display:block;font-style:normal;font-size:1.3rem;line-height:1.3}
+#knoepfe b{display:block;font-size:.75rem;line-height:1.2;overflow-wrap:anywhere}
+#weiter{font-size:1.15rem;padding:14px 28px}
+
+#zahn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:4;width:48px;height:48px;padding:0;font-size:1.4rem}
+#menue{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);right:10px;z-index:4;width:250px;padding:14px;text-align:left;
+  background:#fff6fa;color:#5a2a48;border-radius:22px;box-shadow:0 8px 24px #0004}
+#menue label{display:block;margin:8px 0}
+#menue input[type=range],#menue select{width:100%;accent-color:#ff7eb0}
+select{font:inherit;padding:10px;border-radius:6px;margin:4px 0}
+
+#shop{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;z-index:1;height:48px;margin:0;padding:0 12px;line-height:1.15;background:linear-gradient(#fff3b8,#ffd04f);box-shadow:0 5px 0 #d99b2b}
+#shop b,#shop small{display:block;font-size:.8rem}
+.gold{background:linear-gradient(#fff3b8,#ffd04f);box-shadow:0 5px 0 #d99b2b}
+.still{display:block;width:100%;min-height:44px;padding:10px;border:0;background:none;font:inherit;font-weight:600;color:#8a3f66;text-decoration:underline;cursor:pointer;text-align:inherit}
+#laden{width:min(92vw,380px);padding:22px;border:4px solid #fff;border-radius:30px;background:#fff6fa;color:#5a2a48;box-shadow:0 12px 40px #0005;text-align:center}
+#laden::backdrop{background:#3a205299}
+#laden h2{font:800 1.6rem/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+#laden p{margin:0 0 14px}
+#laden .knopf{display:block;width:100%;margin:0 0 14px;min-height:54px}
+#lmeldung:empty{display:none}
+#lmeldung{padding:10px;border-radius:14px;background:#ffe3ef;font-weight:600}
+
+#start{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;padding-bottom:min(60vw,240px);background:linear-gradient(#5b4a82 35%,#5b4a8299 70%,#5b4a8233)}
+body:has(#start:not([hidden])) :is(main,#shop){visibility:hidden}
+#los{font-size:1.3rem;padding:14px 44px;margin-top:20px}
+#start svg{width:100%;max-width:640px;height:auto}
+
+.flug{position:fixed;top:-40px;z-index:3;pointer-events:none;font-size:1.6rem;animation:fall 2.2s ease-in both}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.flug{display:none}.fach span.neu,#szene *{animation:none}}
+</style>
+</head>
+<body>
+<div id="szene" aria-hidden="true"></div>
+<div id="start">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" aria-hidden="true">
+<g fill="#fff3b0"><circle cx="880" cy="90" r="48"/><circle cx="90" cy="70" r="5"/><circle cx="240" cy="130" r="4"/><circle cx="700" cy="60" r="5"/><circle cx="960" cy="220" r="4"/></g>
+<circle cx="900" cy="76" r="42" fill="#5b4a82"/>
+<text x="512" y="125" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="96" fill="#ffe3ec">Cozy Sort</text>
+<rect x="60" y="420" width="904" height="34" rx="12" fill="#b9844f"/>
+<g fill="#ffffff44" stroke="#fff" stroke-width="7"><rect x="130" y="210" width="130" height="210" rx="34"/><rect x="300" y="210" width="130" height="210" rx="34"/><rect x="470" y="210" width="130" height="210" rx="34"/></g>
+<g fill="#ffb3ba"><circle cx="195" cy="380" r="34"/><circle cx="195" cy="316" r="34"/><circle cx="195" cy="252" r="34"/></g>
+<g fill="#baffc9"><circle cx="365" cy="380" r="34"/><circle cx="365" cy="316" r="34"/></g>
+<circle cx="535" cy="380" r="34" fill="#bae1ff"/>
+<g fill="#ffc98b"><ellipse cx="780" cy="365" rx="135" ry="62"/><circle cx="700" cy="335" r="62"/><path d="M645 308 L650 240 L696 276Z M708 276 L756 242 L755 312Z"/></g>
+<path d="M660 335q16 14 32 0M712 335q16 14 32 0M692 356q10 10 20 0M790 405q90 20 120-35" fill="none" stroke="#5b3a29" stroke-width="7" stroke-linecap="round"/>
+<g fill="#ff8fab" opacity=".7"><circle cx="660" cy="358" r="11"/><circle cx="744" cy="358" r="11"/></g>
+<text x="800" y="270" font-family="system-ui,sans-serif" font-size="36" fill="#fff">z z z</text>
+</svg>
+<button class="knopf" id="los"></button>
+</div>
+
+<button class="knopf" id="zahn" aria-expanded="false" aria-controls="menue">⚙️</button>
+<div id="menue" hidden>
+<label><span></span><select id="sprache"><option value="de">Deutsch</option><option value="pl">Polski</option><option value="en">English</option><option value="fr">Français</option></select></label>
+<label><span></span><input type="range" id="vm" min="0" max="1" step="0.1"></label>
+<label><span></span><input type="range" id="vt" min="0" max="1" step="0.1"></label>
+<label><input type="checkbox" id="vib"> <span></span></label>
+<button class="still" id="werbewahl" hidden></button>
+<nav id="recht" hidden><a class="still" id="datenschutz" href="datenschutz.html"></a><a class="still" id="impressum" href="impressum.html"></a><a class="still" id="nutzung" href="nutzung.html"></a></nav>
+</div>
+
+<button class="knopf" id="shop" aria-haspopup="dialog"><b>No Ads</b><small></small></button>
+<dialog id="laden" aria-labelledby="ltitel">
+<h2 id="ltitel"></h2>
+<p id="ltext"></p>
+<button class="knopf" id="video"></button>
+<button class="knopf gold" id="kauf"></button>
+<p id="lmeldung" role="status"></p>
+<button class="still" id="restore"></button>
+<button class="still" id="lzu"></button>
+</dialog>
+<main>
+<h1>Cozy Sort</h1>
+<div id="info" aria-live="polite"></div>
+<div id="brett"></div>
+<button class="knopf" id="weiter" hidden></button>
+<div id="knoepfe">
+<button class="knopf" id="zurueck"><i aria-hidden="true">↩️</i><b></b></button>
+<button class="knopf" id="hilfe"><i aria-hidden="true">💡</i><b></b></button>
+<button class="knopf" id="nochmal"><i aria-hidden="true">🔁</i><b></b></button>
+<button class="knopf" id="neu"><i aria-hidden="true">🔀</i><b></b></button>
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const HOEHE = 4; // Figuren pro Fach
+
+// ---------- Themen und Texte ----------
+// Reihenfolge wie die Themennamen und SZENEN
+const THEMEN = ["🍓 🍋 🍇 🍊 🍉 🥝", "🐶 🦊 🐸 🐼 🐰 🐨", "🍡 🥮 🍮 🍯 🥐 🍩", "🐙 🐠 🦀 🐳 🐚 🐢", "🌷 🌻 🍄 🌵 🍀 🌸", "🔨 🔧 🪛 🪚 🖌️ 🔩"];
+const KATZEN = "😺 😻 🙀 😹 😼 😽";
+const BUNT = ["#ff9fb0", "#ffc48a", "#ffe66e", "#9be8ae", "#98d0ff", "#cfa8ff"];
+const TEXTE = {
+  de: {los:"Spielen", zurueck:"Zug zurück", hilfe:"Tipp", nochmal:"Von vorn", neu:"Neu mischen", weiter:"Nächstes Level",
+    level:"Level", zuege:"Züge", fertig:"Geschafft! Züge", nacht:"🦉 Noch wach? Nur ein Level, ja?", fest:"Sackgasse! Nimm einen Zug zurück.",
+    themen:["Obstkorb","Tierfreunde","Süßes aus aller Welt","Unterwasser","Blumengarten","Werkstatt"], katzen:"Miau-Modus",
+    menue:["Sprache","Musik","Klänge","Vibration"], einst:"Einstellungen", fach:"Fach", leer:"leer",
+    frei:n => n + " Level frei", werbefrei:"werbefrei", ltitel:"Weiter geht's!", ltext:"Ein kurzes Video ansehen und 3 weitere Level spielen. Oder einmal zahlen und für immer ohne Werbung spielen.", ltitel2:"Ohne Werbung spielen", ltext2:"Einmal zahlen, für immer werbefrei. Alle Level sind dann ohne Videos offen.",
+    danke:"Danke! Cozy Sort ist jetzt werbefrei.", video:"🎬 Video ansehen: +3 Level", kauf:p => "No Ads für " + p, restore:"Kauf wiederherstellen", lzu:"Schließen", laedt:"Einen Moment …", abbruch:"Das Video wurde nicht zu Ende geschaut. Versuch es noch einmal.", offline:"Für das Video brauchst du Internet.", keins:"Gerade ist kein Video da. Hier ist ein Level geschenkt!", offen:"Die Zahlung läuft noch. Sobald sie bestätigt ist, verschwindet die Werbung.", kauffehler:"Der Kauf hat nicht geklappt. Es wurde nichts freigeschaltet.", nichts:"Auf diesem Konto wurde kein Kauf gefunden.", keinshop:"Der Shop ist gerade nicht erreichbar.", vorschau:"Vorschau: In der fertigen App läuft hier ein Werbevideo.", vorschaukauf:"Vorschau: Kaufen geht erst in der fertigen App.", werbewahl:"Werbe-Einwilligung ändern", datenschutz:"Datenschutz", impressum:"Impressum", nutzung:"Nutzungsbedingungen"},
+  pl: {los:"Graj", zurueck:"Cofnij", hilfe:"Podpowiedź", nochmal:"Od nowa", neu:"Pomieszaj", weiter:"Następny poziom",
+    level:"Poziom", zuege:"Ruchy", fertig:"Udało się! Ruchy", nacht:"🦉 Jeszcze nie śpisz? Tylko jeden poziom?", fest:"Ślepy zaułek! Cofnij ruch.",
+    themen:["Kosz owoców","Zwierzaki","Słodkości świata","Pod wodą","Ogród kwiatów","Warsztat"], katzen:"Tryb miau",
+    menue:["Język","Muzyka","Dźwięki","Wibracje"], einst:"Ustawienia", fach:"Przegródka", leer:"pusta",
+    frei:n => "Wolne: " + n, werbefrei:"bez reklam", ltitel:"Gramy dalej!", ltext:"Obejrzyj krótki film i zagraj w 3 kolejne poziomy. Albo zapłać raz i graj zawsze bez reklam.", ltitel2:"Graj bez reklam", ltext2:"Płacisz raz i już nigdy nie widzisz reklam. Wszystkie poziomy są otwarte bez filmów.",
+    danke:"Dziękujemy! Cozy Sort jest teraz bez reklam.", video:"🎬 Obejrzyj film: +3 poziomy", kauf:p => "No Ads za " + p, restore:"Przywróć zakup", lzu:"Zamknij", laedt:"Chwileczkę …", abbruch:"Film nie został obejrzany do końca. Spróbuj jeszcze raz.", offline:"Do obejrzenia filmu potrzebny jest internet.", keins:"Teraz nie ma filmu. Masz jeden poziom w prezencie!", offen:"Płatność jest w toku. Po potwierdzeniu reklamy znikną.", kauffehler:"Zakup się nie udał. Nic nie zostało odblokowane.", nichts:"Na tym koncie nie znaleziono zakupu.", keinshop:"Sklep jest teraz niedostępny.", vorschau:"Podgląd: w gotowej aplikacji pojawi się tu film reklamowy.", vorschaukauf:"Podgląd: zakup zadziała dopiero w gotowej aplikacji.", werbewahl:"Zmień zgodę na reklamy", datenschutz:"Prywatność", impressum:"Dane wydawcy", nutzung:"Warunki korzystania"},
+  en: {los:"Play", zurueck:"Undo", hilfe:"Hint", nochmal:"Restart", neu:"Shuffle", weiter:"Next level",
+    level:"Level", zuege:"Moves", fertig:"Done! Moves", nacht:"🦉 Still up? Just one level, okay?", fest:"Dead end! Undo a move.",
+    themen:["Fruit basket","Animal friends","Sweets of the world","Under the sea","Flower garden","Workshop"], katzen:"Meow mode",
+    menue:["Language","Music","Sounds","Vibration"], einst:"Settings", fach:"Shelf", leer:"empty",
+    frei:n => n + " free", werbefrei:"ad-free", ltitel:"Keep playing!", ltext:"Watch a short video to play 3 more levels. Or pay once and play without ads forever.", ltitel2:"Play without ads", ltext2:"Pay once and never see ads again. All levels are open without videos.",
+    danke:"Thank you! Cozy Sort is now ad-free.", video:"🎬 Watch video: +3 levels", kauf:p => "No Ads for " + p, restore:"Restore purchase", lzu:"Close", laedt:"One moment …", abbruch:"The video wasn't watched to the end. Please try again.", offline:"You need internet for the video.", keins:"No video available right now. Have a level on us!", offen:"Your payment is pending. Ads disappear once it is confirmed.", kauffehler:"The purchase didn't work. Nothing was unlocked.", nichts:"No purchase was found on this account.", keinshop:"The shop can't be reached right now.", vorschau:"Preview: a video ad plays here in the finished app.", vorschaukauf:"Preview: buying only works in the finished app.", werbewahl:"Change ad consent", datenschutz:"Privacy", impressum:"Legal notice", nutzung:"Terms of use"},
+  fr: {los:"Jouer", zurueck:"Annuler", hilfe:"Indice", nochmal:"Recommencer", neu:"Mélanger", weiter:"Niveau suivant",
+    level:"Niveau", zuege:"Coups", fertig:"Bravo ! Coups", nacht:"🦉 Encore debout ? Juste un niveau ?", fest:"Impasse ! Annule un coup.",
+    themen:["Corbeille de fruits","Amis animaux","Douceurs du monde","Sous la mer","Jardin fleuri","Atelier"], katzen:"Mode miaou",
+    menue:["Langue","Musique","Sons","Vibration"], einst:"Paramètres", fach:"Case", leer:"vide",
+    frei:n => "Reste " + n, werbefrei:"sans pub", ltitel:"On continue !", ltext:"Regarde une courte vidéo pour jouer 3 niveaux de plus. Ou paie une fois et joue sans pub pour toujours.", ltitel2:"Jouer sans pub", ltext2:"Paie une seule fois et ne vois plus jamais de pub. Tous les niveaux sont ouverts sans vidéo.",
+    danke:"Merci ! Cozy Sort est maintenant sans pub.", video:"🎬 Voir la vidéo : +3 niveaux", kauf:p => "No Ads pour " + p, restore:"Restaurer l'achat", lzu:"Fermer", laedt:"Un instant …", abbruch:"La vidéo n'a pas été vue jusqu'au bout. Réessaie.", offline:"Il faut internet pour la vidéo.", keins:"Pas de vidéo pour le moment. Voici un niveau offert !", offen:"Le paiement est en cours. La pub disparaît dès sa confirmation.", kauffehler:"L'achat n'a pas fonctionné. Rien n'a été débloqué.", nichts:"Aucun achat trouvé sur ce compte.", keinshop:"La boutique est injoignable pour le moment.", vorschau:"Aperçu : une vidéo publicitaire passera ici dans l'appli finale.", vorschaukauf:"Aperçu : l'achat ne fonctionne que dans l'appli finale.", werbewahl:"Modifier le consentement pub", datenschutz:"Confidentialité", impressum:"Mentions légales", nutzung:"Conditions d'utilisation"}};
+
+// ---------- Gemalte Hintergründe ----------
+// Jede Szene: Himmel (CSS), oben (400 breit) und unten (400x300). Beides wiederholt sich seitlich.
+const gesicht = (x, y, s = 1, f = "#5a3550") => `<g transform="translate(${x} ${y}) scale(${s})"><g class="blinzel" fill="${f}"><circle cx="-11" r="4"/><circle cx="11" r="4"/></g><g fill="#fff"><circle cx="-9.700" cy="-1.500" r="1.400"/><circle cx="12.300" cy="-1.500" r="1.400"/></g><path d="M-5 4q2.500 4 5 0q2.500 4 5 0" fill="none" stroke="${f}" stroke-width="2" stroke-linecap="round"/><g fill="#ff7fa5" opacity=".55"><ellipse cx="-19" cy="6" rx="5" ry="3.500"/><ellipse cx="19" cy="6" rx="5" ry="3.500"/></g></g>`;
+const wolke = (x, y, s, f = "#fff") => `<g class="schweb" style="animation-delay:${-x / 40}s"><g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><ellipse rx="46" ry="18"/><circle cx="-18" cy="-12" r="18"/><circle cx="10" cy="-18" r="24"/><circle cx="32" cy="-6" r="15"/></g></g>`;
+const huegel = (y, h, f) => `<path d="M0 ${y}C70 ${y - h} 130 ${y - h} 200 ${y}S330 ${y + h} 400 ${y}V700H0Z" fill="${f}"/>`;
+const stern = (x, y, r = 2.5, f = "#fff6c9") => `<circle class="funkel" style="animation-delay:${-x % 7 / 2}s" cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const blume = (x, y, s, f, m = "#ffd75e") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V26" stroke="#5fae74" stroke-width="4" stroke-linecap="round"/><g fill="${f}">${[0, 72, 144, 216, 288].map(w => `<circle cy="-8" r="7" transform="rotate(${w})"/>`).join("")}</g><circle r="6" fill="${m}"/></g>`;
+const wipp = (x, y, inhalt, d = 0) => `<g transform="translate(${x} ${y})"><g class="wipp" style="animation-delay:-${d}s">${inhalt}</g></g>`;
+const SZENEN = [
+  { // Obstgarten
+    himmel: "linear-gradient(#ffc7b0,#ffe3bd 45%,#fff3d2 75%)",
+    oben: `` + wolke(230, 100, .9) + wolke(350, 210, .7) + wolke(40, 270, .6),
+    unten: `<circle cx="200" cy="122" r="50" fill="#fff" opacity=".35"/><circle cx="200" cy="122" r="37" fill="#ffd66b"/>${gesicht(200, 118)}` + huegel(150, 30, "#c9e59a") +
+      [[50, 130], [345, 142]].map(([x, y]) => `<rect x="${x - 6}" y="${y}" width="12" height="44" rx="5" fill="#b07a52"/><g fill="#8fce82"><circle cx="${x}" cy="${y - 22}" r="34"/><circle cx="${x - 26}" cy="${y - 4}" r="22"/><circle cx="${x + 26}" cy="${y - 4}" r="22"/></g><g fill="#ff8a7a"><circle cx="${x - 16}" cy="${y - 14}" r="6"/><circle cx="${x + 12}" cy="${y - 30}" r="6"/><circle cx="${x + 24}" cy="${y}" r="6"/></g>`).join("") +
+      huegel(205, -22, "#a5d785") + blume(30, 235, .7, "#fff") + blume(372, 240, .7, "#ffc2dc") +
+      wipp(110, 240, `<path d="M0 38C-42 14-38-26 0-24C38-26 42 14 0 38Z" fill="#ff6f80"/><g fill="#ffe3a0"><circle cx="-20" cy="-10" r="2"/><circle cx="20" cy="-10" r="2"/><circle cx="-12" cy="20" r="2"/><circle cx="12" cy="20" r="2"/><circle cy="-14" r="2"/></g><path d="M-20-24Q-8-36 0-26Q8-36 20-24Q8-14 0-20Q-8-14-20-24Z" fill="#6dbb6b"/>${gesicht(0, 2)}`) +
+      wipp(205, 242, `<circle r="34" fill="#ffb14e"/><path d="M0-34q4-16 22-14q-4 16-22 14" fill="#6dbb6b"/>${gesicht(0, 2)}`, .8) +
+      wipp(295, 246, `<path d="M-42-14H42A42 42 0 0 1-42-14Z" fill="#6dbb6b"/><path d="M-35-14H35A35 35 0 0 1-35-14Z" fill="#ff8a94"/>${gesicht(0, -2)}`, 1.5)
+  },
+  { // Tierwiese
+    himmel: "linear-gradient(#a8dcf5,#d5f0f0 50%,#f3fbdc 78%)",
+    oben: `<g fill="none" stroke-width="12" opacity=".6">${["#ffb3ba", "#ffdfa8", "#c4f0c0", "#b8dcff", "#dcc6ff"].map((f, i) => `<path d="M${40 + i * 12} 330A${160 - i * 12} ${160 - i * 12} 0 0 1 ${360 - i * 12} 330" stroke="${f}"/>`).join("")}</g>` + wolke(80, 90, 1) + wolke(290, 120, .8) + wolke(60, 330, .8) + wolke(350, 335, .7),
+    unten: huegel(150, 28, "#bfe6a4") + huegel(190, -20, "#a3d98b") +
+      wipp(95, 215, `<g fill="#fff"><ellipse cx="-13" cy="-44" rx="9" ry="26"/><ellipse cx="13" cy="-44" rx="9" ry="26"/><ellipse cy="38" rx="32" ry="34"/><circle r="32"/></g><g fill="#ffc4d6"><ellipse cx="-13" cy="-44" rx="4" ry="17"/><ellipse cx="13" cy="-44" rx="4" ry="17"/></g>${gesicht(0, 2)}`) +
+      wipp(200, 212, `<g fill="#c99468"><circle cx="-26" cy="-26" r="13"/><circle cx="26" cy="-26" r="13"/><ellipse cy="42" rx="40" ry="38"/><circle r="38"/></g><g fill="#f3d3b0"><circle cx="-26" cy="-26" r="6"/><circle cx="26" cy="-26" r="6"/><ellipse cy="10" rx="17" ry="12"/><ellipse cy="50" rx="24" ry="22"/></g>${gesicht(0, 3, 1.1)}`, .7) +
+      wipp(308, 226, `<g fill="#8fd694"><ellipse cy="30" rx="36" ry="28"/><ellipse rx="36" ry="28"/><circle cx="-18" cy="-24" r="13"/><circle cx="18" cy="-24" r="13"/></g><g fill="#fff"><circle cx="-18" cy="-25" r="8"/><circle cx="18" cy="-25" r="8"/></g><g fill="#5a3550"><circle cx="-17" cy="-24" r="4.500"/><circle cx="17" cy="-24" r="4.500"/></g><path d="M-12 0q12 12 24 0" fill="none" stroke="#5a3550" stroke-width="2.500" stroke-linecap="round"/><g fill="#ff7fa5" opacity=".5"><circle cx="-24" cy="0" r="5"/><circle cx="24" cy="0" r="5"/></g>`, 1.4) +
+      huegel(262, 12, "#8ccb7c") + blume(35, 235, .9, "#fff") + blume(148, 250, .7, "#ffd0e4") + blume(255, 248, .8, "#fff") + blume(372, 240, .9, "#d9c6ff")
+  },
+  { // Zuckerland
+    himmel: "linear-gradient(#ffb8d9,#ffd6e8 45%,#fff0e2 80%)",
+    oben: wolke(80, 100, 1.1, "#fff0f7") + wolke(300, 80, .8, "#ffe9c9") + wolke(340, 260, .9, "#e9dcff") + wolke(50, 300, .7, "#fff0f7") + [[180, 60], [210, 180], [120, 220], [370, 160], [20, 180]].map(([x, y], i) => `<path class="funkel" style="animation-delay:-${i * .6}s" transform="translate(${x} ${y})" d="M0 6C-12-3-6-11 0-5C6-11 12-3 0 6Z" fill="#ff8fb8"/>`).join(""),
+    unten: huegel(145, 30, "#e6d3ff") +
+      [[45, 100, "#ff9ec4"], [350, 95, "#9fdcf0"]].map(([x, y, f]) => `<rect x="${x - 4}" y="${y}" width="8" height="110" rx="4" fill="#fff"/><circle cx="${x}" cy="${y}" r="34" fill="${f}"/><path d="M${x} ${y}q14-10 18 6t-20 18t-26-22t28-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>`).join("") +
+      huegel(200, -22, "#ffc4dc") +
+      wipp(100, 232, `<path d="M-30 0H30L22 40H-22Z" fill="#ffd98f"/><path d="M-14 2l4 36M0 2v36M14 2l-4 36" stroke="#f0b95f" stroke-width="3"/><g fill="#fff3f8"><ellipse rx="37" ry="16"/><ellipse cy="-15" rx="27" ry="14"/><ellipse cy="-28" rx="15" ry="10"/></g><circle cy="-41" r="8" fill="#ff6f80"/>${gesicht(0, -8)}`) +
+      wipp(202, 238, `<circle r="38" fill="#e8ae74"/><path d="M-36-4C-36-46 36-46 36-4C34 14 24 6 18 16C10 26 2 12-8 20C-18 26-34 16-36-4Z" fill="#ff9ec4"/><g stroke-width="4" stroke-linecap="round"><path d="M-22-18l6-4" stroke="#fff"/><path d="M14-24l6 4" stroke="#fff5a5"/><path d="M-4-28h6" stroke="#9fdcf0"/></g>${gesicht(0, 0)}`, .8) +
+      wipp(302, 242, `<path d="M-24-30H24L36 32H-36Z" fill="#ffe08a" stroke="#ffe08a" stroke-width="8" stroke-linejoin="round"/><path d="M-26-34H26L30-14Q20 0 12-10T-6-8T-29-14Z" fill="#b9713f"/>${gesicht(0, 10)}`, 1.5) + huegel(278, 8, "#ffaccd")
+  },
+  { // Unterwasser
+    himmel: "linear-gradient(#a5ecf2,#6cc6e6 45%,#5aa3d8 80%)",
+    oben: `<g fill="#fff" opacity=".16"><path d="M40 0H100L20 420H-60Z"/><path d="M180 0H220L190 460H110Z"/><path d="M310 0H380L370 400H270Z"/></g>` + [[60, 150, 9], [90, 250, 6], [330, 120, 12], [350, 270, 7], [210, 200, 5], [190, 80, 8]].map(([x, y, r], i) => `<g class="wipp" style="animation-delay:-${i * .7}s"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff5" stroke="#fff" stroke-width="2"/></g>`).join(""),
+    unten: `<g fill="none" stroke-linecap="round" stroke-width="11"><path d="M28 260q-16-34 0-62t0-60" stroke="#58c3a0"/><path d="M52 260q14-28 0-50t2-40" stroke="#7bdcb0"/><path d="M372 260q16-34 0-62t0-64" stroke="#58c3a0"/></g><g fill="none" stroke="#ff9d9d" stroke-width="12" stroke-linecap="round"><path d="M340 260V190M340 226q-22 0-22-26M340 214q18 0 18-24"/></g>` +
+      wipp(200, 175, `<path d="M-60 6C-60-44 40-50 56-2Q70 0 74-22Q92-14 80 8C70 40-56 50-60 6Z" fill="#8fb4f2"/><path d="M-56 16Q-10 34 48 20C20 44-46 42-56 16Z" fill="#e4eeff"/><path d="M-10-36q-2-16-16-14M-10-36q2-16 16-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${gesicht(-26, 0)}`, .5) +
+      wipp(318, 128, `<path d="M-26 6a26 28 0 0 1 52 0Z" fill="#ffc3e4"/><path d="M-18 6q-5 14 0 26M-6 6q5 14 0 28M6 6q-5 14 0 28M18 6q5 14 0 26" fill="none" stroke="#ffc3e4" stroke-width="5" stroke-linecap="round"/>${gesicht(0, -6, .8)}`, 1) +
+      huegel(240, 14, "#ffe3b0") +
+      wipp(105, 232, `<g fill="none" stroke="#c79af0" stroke-width="13" stroke-linecap="round"><path d="M-20 14q-22 8-24 24M-8 18q-6 14-10 24M8 18q6 14 10 24M20 14q22 8 24 24"/></g><circle cy="-6" r="32" fill="#c79af0"/>${gesicht(0, -2)}`, 1) +
+      wipp(292, 250, `<g fill="none" stroke="#ff8177" stroke-width="7" stroke-linecap="round"><path d="M-28 0q-16-6-12-22M28 0q16-6 12-22M-20 14l-10 8M20 14l10 8"/></g><circle cx="-40" cy="-26" r="10" fill="#ff8177"/><circle cx="40" cy="-26" r="10" fill="#ff8177"/><ellipse rx="33" ry="23" fill="#ff8177"/>${gesicht(0, -2)}`, 1.7) + huegel(280, -8, "#ffd592")
+  },
+  { // Blumengarten am Abend
+    himmel: "linear-gradient(#a99be8,#d9b8f0 42%,#ffd0dc 72%,#ffe6cf)",
+    oben: `` + [[150, 60], [210, 120], [290, 50], [350, 130], [180, 220], [30, 230], [370, 260], [250, 200]].map(([x, y]) => stern(x, y, 3)).join("") + wolke(300, 200, .8, "#f3e2ff") + wolke(50, 320, .7, "#ffe4ee"),
+    unten: `<circle cx="200" cy="124" r="50" fill="#fff" opacity=".3"/><circle cx="200" cy="124" r="37" fill="#fff3c4"/>${gesicht(200, 120)}` + huegel(160, 26, "#b7d9a8") + blume(40, 145, 1.6, "#ff9ec4") + blume(360, 150, 1.6, "#fff") + blume(155, 160, 1.1, "#c7a8f5") + blume(250, 165, 1.1, "#ffb98a") + huegel(212, -18, "#93c98d") +
+      wipp(98, 232, `<path d="M-17 0H17L21 38Q0 48-21 38Z" fill="#fff4e2"/><path d="M-42 2C-40-46 40-46 42 2Q0 14-42 2Z" fill="#ff7d8c"/><g fill="#fff"><circle cx="-20" cy="-14" r="6"/><circle cx="4" cy="-24" r="7"/><circle cx="25" cy="-9" r="5"/></g>${gesicht(0, 19, .75)}`) +
+      wipp(202, 222, `<path d="M0 30V90" stroke="#5fae74" stroke-width="8"/><g fill="#ffd04f">${[...Array(10)].map((_, i) => `<ellipse cy="-31" rx="11" ry="16" transform="rotate(${i * 36})"/>`).join("")}</g><circle r="27" fill="#c98a55"/>${gesicht(0, 0, 1, "#4a2a24")}`, .8) +
+      wipp(300, 205, `<g fill="#fff" opacity=".85"><ellipse cx="-4" cy="-24" rx="10" ry="16" transform="rotate(-18)"/><ellipse cx="12" cy="-24" rx="10" ry="16" transform="rotate(18)"/></g><ellipse rx="32" ry="24" fill="#ffd75e"/><path d="M20-18q8 18 0 36" stroke="#6b4a3a" stroke-width="7" fill="none"/>${gesicht(-6, 0, .9)}`, 1.4) +
+      huegel(268, 10, "#7fbb80") + blume(30, 245, 1, "#fff") + blume(150, 255, .9, "#ffc2dc") + blume(262, 254, 1, "#d9c6ff") + blume(372, 246, 1, "#ff9ec4")
+  },
+  { // Gemütliche Werkstatt bei Nacht
+    himmel: "linear-gradient(#f3cfa6,#ffe2bd 60%,#ffe9cc)",
+    oben: `<path d="M0 28Q50 66 100 28T200 28T300 28T400 28" fill="none" stroke="#a8764f" stroke-width="3"/>` + [[25, 43], [75, 43], [125, 16], [175, 16], [225, 43], [275, 43], [325, 16], [375, 16]].map(([x, y], i) => `<circle cx="${x}" cy="${y + 7}" r="15" fill="#fff" opacity=".3"/>` + stern(x, y + 7, 7, ["#ffd75e", "#ff9ec4", "#9fdcf0", "#b5e8a0"][i % 4])).join("") + `<g fill="#fff" opacity=".3">${[[40, 160], [140, 240], [260, 150], [350, 260], [60, 340], [310, 380]].map(([x, y]) => `<path transform="translate(${x} ${y}) scale(1.6)" d="M0 6C-12-3-6-11 0-5C6-11 12-3 0 6Z"/>`).join("")}</g>`,
+    unten: `<rect x="130" y="40" width="140" height="130" rx="20" fill="#fff"/><rect x="140" y="50" width="120" height="110" rx="12" fill="#6a63b5"/><circle cx="225" cy="82" r="16" fill="#fff3c4"/>${stern(165, 75)}${stern(185, 110)}${stern(235, 125)}${stern(160, 135)}<path d="M200 50V160M140 105H260" stroke="#fff" stroke-width="6"/>` +
+      `<rect y="215" width="400" height="500" fill="#cf9566"/><rect y="215" width="400" height="12" fill="#e2ad7e"/><path d="M0 262H400M90 227V262M260 227V262M170 262V300M340 262V300" stroke="#b98052" stroke-width="3"/>` +
+      `<path d="M44 215V130" stroke="#a8764f" stroke-width="7"/><path d="M16 132H72L60 90H28Z" fill="#ffb3c7"/><ellipse cx="44" cy="150" rx="46" ry="26" fill="#fff3b0" opacity=".45"/><ellipse cx="44" cy="216" rx="20" ry="6" fill="#a8764f"/>` +
+      wipp(112, 215, `<path d="M-14-30v-10q0-8 14-8t14 8v10" fill="none" stroke="#8a5fb0" stroke-width="6"/><rect x="-36" y="-30" width="72" height="54" rx="12" fill="#f27f8f"/><rect x="-36" y="-30" width="72" height="14" rx="7" fill="#ffa7b2"/>${gesicht(0, 0)}`) +
+      `<g transform="translate(215 218)"><g class="atme"><ellipse rx="54" ry="27" fill="#ffc98b"/><path d="M-54-24L-52-48L-34-36ZM-26-38L-8-48L-8-24Z" fill="#ffc98b"/><circle cx="-31" cy="-14" r="26" fill="#ffc98b"/><path d="M10-26v12M22-24v12M34-19v10" stroke="#f0a65e" stroke-width="5" stroke-linecap="round"/><path d="M30 20q34-2 24-26" stroke="#f0a65e" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-46-14q5 5 10 0M-26-14q5 5 10 0M-35-6q4 4 8 0" fill="none" stroke="#5a3550" stroke-width="2.500" stroke-linecap="round"/></g><text class="funkel" x="0" y="-48" font-size="18" font-weight="800" fill="#8a5fb0">z z</text></g>` +
+      wipp(330, 222, `<path d="M26-12q22 0 16 16t-20 8" fill="none" stroke="#9fd4ee" stroke-width="8"/><rect x="-28" y="-28" width="56" height="50" rx="13" fill="#9fd4ee"/><path class="schweb" d="M-8-38q-6-8 0-14t0-12M10-38q-6-8 0-14t0-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${gesicht(0, -4)}`, 1.2)
+  }];
+function male(nr) {
+  if ($("szene").dataset.nr == nr) return;
+  $("szene").dataset.nr = nr;
+  $("szene").style.background = SZENEN[nr].himmel;
+  // Mittelteil einmal zeichnen, für breite Bildschirme daneben wiederholen
+  const bild = (teil, hoehe, lage) => `<svg class="${teil}" viewBox="0 0 400 ${hoehe}" preserveAspectRatio="xMidY${lage} meet"><g id="s-${teil}">${SZENEN[nr][teil]}</g>${[-3, -2, -1, 1, 2, 3].map(i => `<use href="#s-${teil}" x="${i * 400}"/>`).join("")}</svg>`;
+  $("szene").innerHTML = bild("oben", 460, "Min") + bild("unten", 300, "Max");
+}
+
+// ---------- Speicher ----------
+const lies = k => { try { return localStorage.getItem(k) } catch { return null } };
+const merk = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+
+let lang = lies("lang") || (navigator.language || "en").slice(0, 2);
+if (!TEXTE[lang]) lang = "en";
+let vm = +(lies("vm") ?? .7), vt = +(lies("vt") ?? .8), vib = lies("vib") !== "0";
+
+// ---------- Freie Level, Werbung und Kauf ----------
+// Die App liefert window.CozyNativ (siehe src/nativ.js). Im Browser fehlt es: dann läuft eine Vorschau ohne Werbung und Kauf.
+const PAKET = 3; // so viele Level gibt es am Anfang und pro Video
+const nativ = window.CozyNativ ?? null;
+const zahl = lies("frei");
+let frei = /^[0-3]$/.test(zahl) ? +zahl : PAKET, beschaeftigt = false, ladenText = "", gesperrt = false;
+const werbefrei = () => !!nativ?.werbefrei;
+
+// ---------- Spielregeln ----------
+const kopie = s => s.map(a => [...a]);
+const sortiert = a => a.length === HOEHE && a.every(x => x === a[0]);
+const fertig = s => s.every(a => !a.length || sortiert(a));
+const geht = (s, i, j) => i !== j && s[i].length > 0 && s[j].length < HOEHE && (!s[j].length || s[j].at(-1) === s[i].at(-1));
+// Verschiebt alle gleichen Figuren, die oben liegen und noch Platz haben
+function zieh(s, i, j) {
+  const t = kopie(s), x = t[i].at(-1);
+  while (t[i].at(-1) === x && t[j].length < HOEHE) t[j].push(t[i].pop());
+  return t;
+}
+// Züge, die etwas bringen: fertige oder einfarbige Fächer nicht in leere umräumen
+function zuegeVon(s) {
+  const z = [], leer = s.findIndex(a => !a.length);
+  s.forEach((a, i) => {
+    if (!a.length || sortiert(a)) return;
+    const rein = a.every(x => x === a[0]);
+    s.forEach((b, j) => { if (geht(s, i, j) && (b.length || (!rein && j === leer))) z.push([i, j]) });
+  });
+  return z.sort((p, q) => s[q[1]].length - s[p[1]].length);
+}
+// Liefert die Zugfolge zur Lösung oder null
+function loese(start) {
+  const gesehen = new Set();
+  const such = s => {
+    if (fertig(s)) return [];
+    const k = s.map(a => a.join("")).sort().join("|");
+    if (gesehen.has(k) || gesehen.size > 20000) return null;
+    gesehen.add(k);
+    for (const [i, j] of zuegeVon(s)) {
+      const rest = such(zieh(s, i, j));
+      if (rest) return [[i, j], ...rest];
+    }
+    return null;
+  };
+  return such(start);
+}
+
+// ---------- Spielstand ----------
+let level = 1, f = [], anfang = [], alt = [], zuege = 0;
+let wahl = null, tippZug = null, plan = null, meldung = "", katzen = false, klicks = 0;
+let neuFach = -1, neuAb = 0;
+
+const sichere = () => { merk("wlevel", level); merk("frei", frei); merk("stand", JSON.stringify({level, f, anfang, alt, zuege})) };
+function lade() {
+  level = Math.max(1, parseInt(lies("wlevel")) || 1);
+  try {
+    const s = JSON.parse(lies("stand"));
+    const gut = b => Array.isArray(b) && b.length > 2 && b.every(a => Array.isArray(a) && a.length <= HOEHE && a.every(x => x in BUNT));
+    if (s && s.level === level && gut(s.f) && gut(s.anfang) && Array.isArray(s.alt) && s.alt.every(gut)) {
+      ({f, anfang, alt} = s); zuege = alt.length;
+      return true;
+    }
+  } catch {}
+  return false;
+}
+function stelle(brett) {
+  f = brett; alt = []; zuege = 0; wahl = tippZug = plan = null; meldung = "";
+  sichere(); zeig();
+}
+function mische() {
+  const n = Math.min(2 + level, 6);
+  let b;
+  do {
+    const x = Array.from({length: n * HOEHE}, (_, i) => i % n);
+    for (let i = x.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [x[i], x[j]] = [x[j], x[i]] }
+    b = Array.from({length: n}, (_, i) => x.slice(i * HOEHE, (i + 1) * HOEHE));
+    b.push([], []);
+  } while (b.some(sortiert) || !loese(b));
+  anfang = kopie(b);
+  stelle(b);
+}
+
+// ---------- Anzeige ----------
+function zeig() {
+  const t = TEXTE[lang], nr = (level - 1) % THEMEN.length, icons = THEMEN[nr];
+  const figuren = (katzen ? KATZEN : icons).split(" "), gewonnen = fertig(f);
+  male(nr);
+  document.documentElement.lang = lang;
+
+  const fokus = [...$("brett").children].indexOf(document.activeElement);
+  $("brett").replaceChildren(...f.map((a, i) => {
+    const b = document.createElement("button");
+    b.className = "fach" + (wahl === i ? " wahl" : "") + (sortiert(a) ? " voll" : "") + (tippZug?.includes(i) ? " tipp" : "");
+    b.setAttribute("aria-label", `${t.fach} ${i + 1}: ${a.map(x => figuren[x]).join(" ") || t.leer}`);
+    b.setAttribute("aria-pressed", wahl === i);
+    a.forEach((x, k) => {
+      const s = document.createElement("span");
+      s.textContent = figuren[x]; s.style.setProperty("--f", BUNT[x]);
+      if (i === neuFach && k >= neuAb) s.className = "neu";
+      b.append(s);
+    });
+    b.onclick = () => tippe(i);
+    return b;
+  }));
+  if (fokus >= 0) $("brett").children[fokus]?.focus({preventScroll: true});
+  neuFach = -1;
+
+  for (const id of ["los", "weiter"]) $(id).textContent = t[id];
+  for (const id of ["zurueck", "hilfe", "nochmal", "neu"]) $(id).lastChild.textContent = t[id];
+  document.querySelectorAll("#menue span").forEach((e, i) => e.textContent = t.menue[i]);
+  $("zahn").setAttribute("aria-label", t.einst);
+  $("werbewahl").textContent = t.werbewahl; $("werbewahl").hidden = !nativ?.wahlNoetig || werbefrei();
+  for (const id of ["datenschutz", "impressum", "nutzung"]) $(id).textContent = t[id];
+  $("recht").hidden = !nativ;
+  zeigLaden();
+  $("info").textContent = gewonnen ? `${t.fertig}: ${zuege} ✨`
+    : meldung ? t[meldung]
+    : `${katzen ? t.katzen : t.themen[nr]}, ${t.level} ${level}, ${t.zuege}: ${zuege}`;
+  $("weiter").hidden = !gewonnen;
+  $("knoepfe").hidden = gewonnen;
+  $("zurueck").disabled = $("nochmal").disabled = !alt.length;
+}
+
+// ---------- Eingaben ----------
+function tippe(i) {
+  if (fertig(f)) return;
+  meldung = "";
+  if (wahl === null) {
+    if (f[i].length) { wahl = i; klang(520) }
+  } else if (geht(f, wahl, i)) {
+    const folgt = plan?.[0]?.[0] === wahl && plan[0][1] === i;
+    plan = folgt ? plan.slice(1) : null;
+    alt.push(kopie(f)); neuFach = i; neuAb = f[i].length;
+    f = zieh(f, wahl, i); zuege++; wahl = tippZug = null;
+    if (fertig(f)) { frei = Math.max(0, frei - 1); klang(523, 659, 784, 1047); regen(40); brumm([60, 50, 60]) }
+    else if (sortiert(f[i])) { klang(659, 988); regen(8); brumm(40) }
+    else { klang(392, 523); brumm(15) }
+    if (!fertig(f) && !zuegeVon(f).length) meldung = "fest";
+    sichere();
+  } else wahl = i !== wahl && f[i].length ? i : null;
+  zeig();
+}
+$("zurueck").onclick = () => {
+  if (!alt.length || fertig(f)) return;
+  f = alt.pop(); zuege--; wahl = tippZug = plan = null; meldung = "";
+  sichere(); zeig();
+};
+$("hilfe").onclick = () => {
+  plan ??= loese(f);
+  wahl = null;
+  if (plan?.length) { tippZug = plan[0]; wahl = tippZug[0]; meldung = ""; klang(880) }
+  else { tippZug = null; meldung = "fest" }
+  zeig();
+};
+$("nochmal").onclick = () => stelle(kopie(anfang));
+$("neu").onclick = mische;
+$("weiter").onclick = () => { if (werbefrei() || frei > 0) naechstes(); else oeffneLaden(true) };
+function naechstes() { if (!fertig(f)) return; level++; mische() }
+
+function oeffneLaden(sperre) {
+  gesperrt = sperre; ladenText = ""; zeigLaden();
+  if (!$("laden").open) $("laden").showModal();
+}
+function zeigLaden() {
+  const t = TEXTE[lang], frei_ = werbefrei(), preis = nativ ? nativ.preis : "1,99 €";
+  $("ltitel").textContent = gesperrt ? t.ltitel : t.ltitel2;
+  $("ltext").textContent = frei_ ? t.danke : gesperrt ? t.ltext : t.ltext2;
+  $("video").textContent = t.video; $("video").hidden = frei_ || !gesperrt;
+  $("kauf").textContent = preis ? t.kauf(preis) : t.keinshop; $("kauf").hidden = frei_;
+  $("restore").textContent = t.restore; $("restore").hidden = frei_ || !nativ;
+  $("lzu").textContent = t.lzu;
+  $("lmeldung").textContent = ladenText && t[ladenText];
+  for (const id of ["video", "restore", "lzu"]) $(id).disabled = beschaeftigt;
+  $("kauf").disabled = beschaeftigt || !preis;
+  $("shop").lastChild.textContent = frei_ ? t.werbefrei : t.frei(frei);
+}
+// Führt eine Shop-Aktion aus und sperrt solange die Knöpfe, damit nichts doppelt läuft
+async function imLaden(aktion) {
+  if (beschaeftigt) return;
+  beschaeftigt = true; ladenText = "laedt"; zeigLaden();
+  let text = "";
+  try { text = await aktion() } catch { text = "keinshop" }
+  beschaeftigt = false; ladenText = text || ""; zeigLaden();
+}
+function gutschrift(n) {
+  frei = n; merk("frei", frei);
+  if (gesperrt) { naechstes(); gesperrt = false }
+}
+$("video").onclick = () => imLaden(async () => {
+  if (!nativ) { gutschrift(PAKET); return "vorschau" }
+  ac?.suspend();
+  let r;
+  try { r = await nativ.video() } finally { ac?.resume() }
+  if (r === "belohnt") { gutschrift(PAKET); $("laden").close(); return "" }
+  if (r === "keins") gutschrift(1);
+  return r; // abbruch, offline oder keins
+});
+$("kauf").onclick = () => imLaden(async () => {
+  if (!nativ) return "vorschaukauf";
+  const r = await nativ.kaufe(); // gekauft, abgebrochen, offen oder kauffehler
+  return r === "gekauft" || r === "abgebrochen" ? "" : r;
+});
+$("restore").onclick = () => imLaden(async () => await nativ.wiederherstellen() ? "" : "nichts");
+$("lzu").onclick = () => $("laden").close();
+$("laden").addEventListener("cancel", e => { if (beschaeftigt) e.preventDefault() });
+$("laden").addEventListener("close", () => { if (werbefrei() && gesperrt) naechstes(); gesperrt = false });
+$("shop").onclick = () => oeffneLaden(false);
+$("werbewahl").onclick = () => nativ?.werbewahl().catch(() => {});
+document.querySelector("h1").onclick = () => { if (++klicks % 5 === 0) { katzen = !katzen; zeig() } };
+
+function menue(auf) { $("menue").hidden = !auf; $("zahn").setAttribute("aria-expanded", auf) }
+$("zahn").onclick = () => menue($("menue").hidden);
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#menue,#zahn")) menue(false) });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menue(false) });
+$("sprache").value = lang;
+$("sprache").onchange = e => { lang = e.target.value; merk("lang", lang); zeig() };
+$("vm").value = vm; $("vm").oninput = e => { vm = +e.target.value; merk("vm", vm) };
+$("vt").value = vt; $("vt").oninput = e => { vt = +e.target.value; merk("vt", vt) };
+$("vib").checked = vib; $("vib").onchange = e => { vib = e.target.checked; merk("vib", +vib); brumm(30) };
+
+$("los").onclick = () => {
+  $("start").hidden = true;
+  document.querySelector("main").inert = false;
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (A) { ac = new A(); spiele() }
+  const h = new Date().getHours();
+  if (h >= 22 || h < 5) { meldung = "nacht"; zeig() }
+};
+
+// ---------- Klang und Effekte (selbst erzeugt, keine fremden Aufnahmen) ----------
+let ac, takt = 0;
+function note(freq, dauer, laut, art = "sine", spaeter = 0) {
+  if (!ac) return;
+  const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + spaeter;
+  o.type = art; o.frequency.value = freq;
+  v.gain.setValueAtTime(0, t);
+  v.gain.linearRampToValueAtTime(laut, t + .02);
+  v.gain.exponentialRampToValueAtTime(.001, t + dauer);
+  o.connect(v).connect(ac.destination); o.start(t); o.stop(t + dauer);
+}
+function klang(...n) { if (vt) n.forEach((x, i) => note(x, .25, .15 * vt, "sine", i * .09)) }
+function spiele() {
+  const k = (level - 1) % THEMEN.length, grund = [262, 294, 330, 220, 349, 247][k];
+  if (vm && !document.hidden) {
+    const stufe = [0, 4, 7, 9, 12, 9, 7, 4, 2, 7, 9, 14, 12, 7, 4, 2][takt * (k % 2 ? 3 : 1) % 16];
+    note(grund * 2 ** (stufe / 12), 1.6, .07 * vm, "triangle");
+    if (takt % 4 === 0) note(grund / 2 * 2 ** ([0, -3, 5, 7][takt / 4 % 4] / 12), 2.4, .08 * vm);
+  }
+  takt++;
+  setTimeout(spiele, [520, 600, 480, 720, 560, 450][k]);
+}
+document.addEventListener("visibilitychange", () => { if (ac) document.hidden ? ac.suspend() : ac.resume() });
+function brumm(m) { if (vib && navigator.vibrate) navigator.vibrate(m) }
+function regen(n) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement("div");
+    e.className = "flug"; e.textContent = ["💖", "⭐", "✨", "🌸"][i % 4];
+    e.style.left = Math.random() * 94 + "vw"; e.style.animationDelay = Math.random() * .8 + "s";
+    e.onanimationend = () => e.remove();
+    document.body.append(e);
+  }
+}
+
+// ---------- Los geht's ----------
+document.querySelector("main").inert = true; // erst nach dem Startbild bedienbar
+if (lade()) zeig(); else mische();
+nativ?.beiAenderung(zeig);
+</script>
+</body>
+</html>

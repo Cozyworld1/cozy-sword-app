@@ -1,0 +1,77 @@
+apply plugin: 'com.android.application'
+
+def werte = new groovy.json.JsonSlurper().parse(rootProject.file('../config.json'))
+def schluesselDatei = rootProject.file('keystore.properties')
+
+android {
+    namespace = "app.cozysort.puzzle"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.cozysort.puzzle"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (schluesselDatei.exists()) {
+            def k = new Properties()
+            schluesselDatei.withInputStream { k.load(it) }
+            release {
+                storeFile rootProject.file(k.storeFile)
+                storePassword k.storePassword
+                keyAlias k.keyAlias
+                keyPassword k.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            // Googles offizielle Test-ID: eigene echte Werbung beim Testen anzuklicken kann das AdMob-Konto kosten
+            resValue "string", "admob_app_id", "ca-app-pub-3940256099942544~3347511713"
+        }
+        release {
+            resValue "string", "admob_app_id", werte.admobAppId ?: "FEHLT"
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            if (schluesselDatei.exists()) signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

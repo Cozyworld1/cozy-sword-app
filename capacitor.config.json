@@ -1,0 +1,8 @@
+{
+  "appId": "app.cozysort.puzzle",
+  "appName": "Cozy Sort",
+  "webDir": "www",
+  "loggingBehavior": "debug",
+  "android": {"allowMixedContent": false, "minWebViewVersion": 92},
+  "server": {"androidScheme": "https", "cleartext": false}
+}
