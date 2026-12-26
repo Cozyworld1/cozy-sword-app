@@ -191,6 +191,7 @@ dialog .still { text-align: center; }
 .sache small { font-weight: 800; color: #9a5a48; } .sache.fern svg { opacity: .7; }
 .paket i { display: block; font-style: normal; font-size: 2rem; } .paket b { font-size: 1.05rem; } .paket small { font-size: .85rem; }
 #pbild svg { width: 100%; max-height: 40dvh; border: 3px solid #6b4032; border-radius: 22px; background: #efe6d5; }
+#mbild { position: sticky; top: -20px; z-index: 1; margin-bottom: 10px; padding: 4px 0; background: #fbf4e6; } #mbild svg { display: block; height: 26dvh; max-width: 100%; margin: auto; border: 3px solid #6b4032; border-radius: 22px; }
 .fuss { position: sticky; bottom: -20px; z-index: 1; margin: 0 -20px -20px; padding: 10px 20px 14px; background: #fbf4e6; }
 .fuss .knopf { display: block; width: 100%; margin: 0 0 10px; }
 #pich label { display: block; text-align: left; font-weight: 800; }

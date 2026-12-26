@@ -89,6 +89,17 @@ test("Zuhause: kaufen, ziehen, wegräumen, bleibt gespeichert", async () => {
   const [, x, y] = await wert(p, 'raum.find(r=>r[0]==="bild")'); assert.ok(x < 230 && y === 285, x + " " + y); // Wandsachen bleiben an der Wand
   await p.click("#hweg"); await p.reload(); await p.click("#los"); assert.equal(await wert(p, 'raum.some(r=>r[0]==="bild")'), false); assert.equal(await wert(p, 'raum.some(r=>r[0]==="fenster")+""+muenzen'), "true40"); assert.deepEqual(fehler, []);
 });
+test("Ansicht vor dem Kauf: Möbel stehen zur Probe im Zimmer, gespeichert wird erst nach dem Kauf", async () => {
+  const { p, fehler } = await start(NATIV, { vorher: 'localStorage.muenzen??="650"' }); const da = id => p.locator(`.ding[data-id="${id}"]`).count(), tipp = async id => p.locator("#hliste button").nth(await p.evaluate(id => Object.keys(MOEBEL).sort((a, b) => MOEBEL[a][1] - MOEBEL[b][1]).indexOf(id), id)).click();
+  await p.click("#heimauf"); await p.locator("#hreiter button").nth(1).click();
+  await tipp("kamin"); assert.equal(await da("kamin"), 1); assert.match(await p.innerText("#hhinweis"), /Ansicht/); assert.equal(await wert(p, "raum.some(r=>r[0]==='kamin')+''+muenzen"), "false650");
+  await tipp("sofa"); assert.equal(await da("kamin") + "" + await da("sofa"), "01"); await tipp("kamin");
+  const k = await p.locator('.ding[data-id="kamin"]').boundingBox(); await p.mouse.move(k.x + k.width / 2, k.y + 12); await p.mouse.down(); await p.mouse.move(k.x + k.width / 2 + 30, k.y + 30, { steps: 3 }); await p.mouse.up();
+  assert.equal(await da("kamin"), 1); assert.equal(await wert(p, "JSON.parse(lies('raum')??'[]').some(r=>r[0]==='kamin')"), false); const platz = await wert(p, "JSON.stringify(hProbe)");
+  await p.click("#hkauf"); assert.equal(await wert(p, "JSON.stringify(raum.find(r=>r[0]==='kamin'))+muenzen"), platz + "50");
+  await tipp("sofa"); await p.click("#hfertig"); assert.equal(await da("sofa"), 0);
+  await p.click("#hboerse"); await p.locator("#mliste button").first().click(); assert.ok(await p.locator("#mbild svg").isVisible()); assert.deepEqual(fehler, []);
+});
 test("Album: Tüten nur durchs Spielen, Seite voll gibt Münzen, Doppelte auch", async () => {
   const { p, fehler } = await start(NATIV, { vorher: 'localStorage.tueten??="60"' });
   assert.equal(await wert(p, "ALLE.length === new Set(ALLE).size && ALLE.every(z => TIERE[z]) && Object.keys(TIERE).every(z => ALLE.includes(z))"), true);

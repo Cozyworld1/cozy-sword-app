@@ -5,7 +5,7 @@
 - Hindernisse, an denen man scheitern kann: Zuglimit, Bomben, Schlösser, verdeckte Figuren, Boss alle 10 Level
 - Siegesserie, Tagesserie, Sterne, Tipps und Rettung
 - Avatar mit Freischaltungen, Profilname, Münzen und Shop
-- Eigenes Zimmer: 21 Möbel und Deko zum Kaufen mit Münzen, frei verschiebbar
+- Eigenes Zimmer: 21 Möbel und Deko zum Kaufen mit Münzen, frei verschiebbar. Vor dem Kauf steht alles zur Ansicht im Zimmer
 - Sticker-Album mit Überraschungstüten. **Verkaufe die Tüten nie für Geld oder Münzen:** Zufallskäufe können die Altersfreigabe erhöhen und sind in manchen Ländern verboten
 - Drei Tagesaufgaben
 - Zwei Seiten zum Wischen: links dein Zuhause (dort startet die App), rechts das Spiel

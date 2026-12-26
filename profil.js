@@ -99,7 +99,7 @@ function zeigMarkt() {
     $("mliste").replaceChildren(...(werbefrei() ? [] : [paket("🎬", t.paket(VIDEO_MUENZEN), t.video, "", muenzVideo)]),
       ...PAKETE.map(([id, n, p], i) => { const preis = nativ ? nativ.preise?.[id] : p; return paket(["🪙", "💰", "🎁", "👑"][i], t.paket(n), preis || "–", i ? t.mehr([0, 50, 85, 130][i]) : "", () => kaufePaket(id), !preis) }));
   }
-  const g = mTab < 2 && mWahl; $("mkauf").hidden = !g;
+  const g = mTab < 2 && mWahl; $("mbild").hidden = !g; $("mbild").innerHTML = g ? avatarSvg({ ...avatar, [g[0]]: g[1][0] }, "ganz") : ""; $("mkauf").hidden = !g;
   if (g) $("mkauf").textContent = hat(...g) ? t.anprobe : t.kaufe(dingName(g[1]), g[1][4]);
   $("mmeldung").textContent = mNotiz;
 }
