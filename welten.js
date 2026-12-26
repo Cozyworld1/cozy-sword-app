@@ -236,15 +236,35 @@ const matt = t => t.replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (_, x) => {
 });
 for (const w of WELTEN) for (const k of ["himmel", "oben", "unten"]) w[k] = matt(w[k]).replaceAll(matt(TINTE), TINTE);
 
+// So viele Bilder passen links und rechts neben das mittlere (am Handy keins)
+const kacheln = () => Math.min(3, Math.max(0, Math.ceil((innerWidth / Math.min(innerWidth, 400) - 1) / 2)));
+const BEWEGT = ["wipp", "schweb", "funkel", "dreh", "atme"];
+function ebenen(teil, inhalt) {
+  const hoehe = teil === "oben" ? 460 : 300, g = document.createElementNS("http://www.w3.org/2000/svg", "g"), gruppen = [];
+  g.innerHTML = inhalt;
+  for (const e of g.children) {
+    const b = [e, e.children.length === 1 && e.firstElementChild].find(x => x && BEWEGT.some(k => x.classList.contains(k))), art = b ? BEWEGT.find(k => b.classList.contains(k)) : "", letzte = gruppen.at(-1);
+    const einzeln = art === "dreh" || art === "atme" || (art === "wipp" && teil === "unten");
+    if (letzte?.art === art && !einzeln) letzte.teile.push(e.outerHTML);
+    else {
+      const m = /translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(e.getAttribute("transform") ?? "");
+      gruppen.push({ art, einzeln, teile: [e.outerHTML], x: m ? +m[1] : 200, y: (m ? +m[2] : hoehe / 2) + (art === "atme" ? 27 : 0), zeit: b ? parseFloat(b.style.animationDelay) || 0 : 0 });
+    }
+  }
+  const svg = (t, art = "", stil = "") => t.length ? `<svg class="${art}" viewBox="0 0 400 ${hoehe}"${stil && ` style="${stil}"`}>${t.join("")}</svg>` : "";
+  return gruppen.map(({ art, einzeln, teile, x, y, zeit }) => !art ? svg(teile) : einzeln ? svg(teile, art, `transform-origin:${x / 4}% ${y / hoehe * 100}%;animation-delay:${zeit}s`)
+    : svg(teile.filter((_, i) => i % 2 === 0), art) + svg(teile.filter((_, i) => i % 2), art, "animation-delay:-2.4s")).join("");
+}
+addEventListener("resize", () => { const s = document.getElementById("szene"); if (s.dataset.nr && s.dataset.kacheln != kacheln()) { const nr = s.dataset.nr; delete s.dataset.nr; male(nr) } });
 function male(nr) {
   const s = $("szene");
   if (s.dataset.nr == nr) return;
   s.dataset.nr = nr;
   const w = WELTEN[nr];
   s.style.background = w.himmel;
-  // Mittelteil einmal zeichnen, für breite Bildschirme daneben wiederholen
-  const bild = (teil, hoehe, lage) => `<svg class="${teil}" viewBox="0 0 400 ${hoehe}" preserveAspectRatio="xMidY${lage} meet"><g id="s-${teil}">${w[teil]}</g>${[-3, -2, -1, 1, 2, 3].map(i => `<use href="#s-${teil}" x="${i * 400}"/>`).join("")}</svg>`;
-  s.innerHTML = bild("oben", 460, "Min") + bild("unten", 300, "Max");
+  // Jede bewegte Sache bekommt ihre eigene Ebene: dann schiebt die Grafikeinheit fertige Bilder, statt dass ständig neu gemalt wird
+  const n = kacheln(); s.dataset.kacheln = n;
+  s.innerHTML = ["oben", "unten"].map(teil => { const e = ebenen(teil, w[teil]); return Array.from({ length: 2 * n + 1 }, (_, i) => `<div class="${teil}" style="--i:${i - n}">${e}</div>`).join("") }).join("");
   // Passende Teilchen, die durch die Welt schweben
   for (let i = 0; i < 11; i++) {
     const e = document.createElement("i"), was = w.luft[i % 3];

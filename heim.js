@@ -190,14 +190,22 @@ $("hzu").onclick = () => $("heim").close();
 // ---------- Figuren im Hintergrund kitzeln ----------
 document.addEventListener("pointerdown", e => {
   if (!$("start").hidden || e.target.closest("button,dialog,#menue,.fach") || document.querySelector("dialog[open]")) return;
-  const w = [...document.querySelectorAll("#s-unten .wipp")].reverse().find(w => { const r = w.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom });
+  const w = [...document.querySelectorAll("#szene .unten .wipp .wipp")].reverse().find(w => { const r = w.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom });
   if (!w) return;
   Musik.klang("kicher"); brumm(15);
   if (ruhig()) return;
-  w.animate([{ transform: "none" }, { transform: "scale(1.12,.86)", offset: .15 }, { transform: "translateY(-30px) rotate(-8deg) scale(.95,1.08)", offset: .4 }, { transform: "translateY(0) scale(1.1,.9)", offset: .7 }, { transform: "none" }], { duration: 650, easing: "ease-out" });
+  w.closest("svg").animate([{ transform: "none" }, { transform: "scale(1.12,.86)", offset: .15 }, { transform: "translateY(-30px) rotate(-8deg) scale(.95,1.08)", offset: .4 }, { transform: "translateY(0) scale(1.1,.9)", offset: .7 }, { transform: "none" }], { duration: 650, easing: "ease-out" });
   const luft = WELTEN[welt()].luft.filter(l => l.length <= 3).concat("💛");
   for (let i = 0; i < 5; i++) {
     const s = document.createElement("div"); s.className = "funke"; s.textContent = luft[i % luft.length]; s.style.cssText = `left:${e.clientX - 10}px;top:${e.clientY - 20}px`; document.body.append(s);
     s.animate([{ transform: "scale(.3)" }, { transform: `translate(${(i - 2) * 26}px,${-50 - i % 2 * 26}px) scale(1.1)`, opacity: 1, offset: .6 }, { transform: `translate(${(i - 2) * 32}px,-100px) scale(.6)`, opacity: 0 }], { duration: 900, easing: "ease-out" }).onfinish = () => s.remove();
   }
 });
+
+// Leben im Bild: ab und zu blinzelt jemand, im Zimmer hüpft ein Tierfreund. Nur kurze Bewegungen, damit das Handy dazwischen Pause hat.
+setInterval(() => {
+  if (document.hidden || ruhig() || zug) return;
+  const offen = [...document.querySelectorAll("dialog[open]")].at(-1), wer = q => { const a = (offen ?? document).querySelectorAll(q); return a[Math.random() * a.length | 0] };
+  for (let i = 0; i < 2; i++) wer(".blinzel,.blinzel2")?.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)" }, { transform: "scaleY(1)" }], 180);
+  if (offen === $("heim")) wer("#hraum .atmet")?.animate([{ transform: "scale(1)" }, { transform: "scale(1.06,.9)", offset: .25 }, { transform: "translateY(-12px) scale(.97,1.05)", offset: .55 }, { transform: "scale(1.04,.95)", offset: .85 }, { transform: "scale(1)" }], { duration: 550, easing: "ease-in-out" });
+}, 1100);

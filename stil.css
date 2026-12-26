@@ -10,25 +10,26 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 4px s
 
 /* Gemalter Hintergrund */
 #szene { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-#szene svg { position: absolute; left: 0; width: 100%; overflow: visible; }
-#szene .oben { top: 0; height: min(118vw, 460px); }
-#szene .unten { bottom: 0; height: min(75vw, 300px); }
+#szene .oben, #szene .unten { --w: min(100vw, 400px); position: absolute; left: calc(50% - var(--w) / 2 + var(--i) * var(--w)); width: var(--w); }
+#szene .oben { top: 0; aspect-ratio: 400 / 460; }
+#szene .unten { bottom: 0; aspect-ratio: 400 / 300; }
+#szene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* Hinter einem großen Fenster steht die Welt still, das spart Strom */
+body:has(dialog.gross[open]) #szene * { animation-play-state: paused; }
 #szene::after { content: ""; position: absolute; inset: 0; background: #2a1650; opacity: 0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #szene::after { opacity: .25; } }
 :root[data-theme="dark"] #szene::after { opacity: .25; }
-.schweb { animation: schweb 14s ease-in-out infinite alternate; }
-.wipp { animation: wipp 3.2s ease-in-out infinite alternate; }
-.jubel .wipp { animation: huepf .55s ease-in-out infinite alternate; }
-.funkel { animation: funkel 2.4s ease-in-out infinite alternate; }
-.blinzel { animation: blinzel 5s infinite; }
-.blinzel2 { transform-origin: 100px 106px; animation: blinzel 4.6s infinite; }
-.dreh { animation: dreh 30s linear infinite; }
-.atme { transform-origin: 0 27px; animation: atme 2.6s ease-in-out infinite alternate; }
+svg.schweb { animation: schweb 14s ease-in-out infinite alternate; }
+svg.wipp { animation: wipp 3.2s ease-in-out infinite alternate; }
+.jubel svg.wipp { animation: huepf .55s ease-in-out infinite alternate; }
+svg.funkel { animation: funkel 2.4s ease-in-out infinite alternate; }
+.blinzel2 { transform-origin: 100px 106px; }
+svg.dreh { animation: dreh 30s linear infinite; }
+svg.atme { animation: atme 2.6s ease-in-out infinite alternate; }
 @keyframes schweb { to { transform: translateX(22px); } }
 @keyframes wipp { from { transform: translateY(2px) rotate(-2deg); } to { transform: translateY(-5px) rotate(2deg); } }
 @keyframes huepf { from { transform: translateY(4px) scale(1.06, .93); } to { transform: translateY(-26px) rotate(5deg); } }
 @keyframes funkel { from { opacity: .35; } }
-@keyframes blinzel { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
 @keyframes dreh { to { transform: rotate(360deg); } }
 @keyframes atme { to { transform: scaleY(1.06); } }
 /* Schwebende Teilchen */
@@ -105,7 +106,7 @@ header .rund { width: 48px; padding: 0; flex: none; font-size: 1.35rem; }
 #extras small { position: absolute; top: -9px; right: -3px; min-width: 24px; padding: 2px 6px; border-radius: 12px; background: #cf6257; color: #fff; font-weight: 800; animation: puls .8s ease-in-out infinite alternate; } #extras small:empty { display: none; }
 #hraum { margin-bottom: 8px; } #hraum svg { display: block; } #hraum > svg { width: 100%; max-height: 52dvh; margin: auto; border: 3px solid #6b4032; border-radius: 20px; background: #efe6d5; user-select: none; }
 .ding { cursor: grab; touch-action: none; } .ding.an { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 5px 3px #6b403266); }
-.atmet { transform-origin: 0 76px; animation: atme 1.8s ease-in-out infinite alternate; }
+.atmet { transform-origin: 0 76px; }
 #hhinweis, #bregel { font-size: .88rem; } #hleer:empty { display: none; }
 #bliste h3 { margin: 14px 0 6px; font-size: 1rem; }
 .sache .tierbild { height: auto; }

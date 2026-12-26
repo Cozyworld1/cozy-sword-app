@@ -86,23 +86,27 @@ function zuegeVon(s, schloss = regel.schloss) {
   return z;
 }
 const schluessel = s => s.map(a => a.join("")).sort().join("|");
-// Mindestens so viele Züge fehlen noch: zusammenhängende Gruppen minus Sorten
-const rest = s => { let n = 0; const sorten = new Set(); for (const a of s) a.forEach((x, i) => { sorten.add(x); if (x !== a[i - 1]) n++ }); return n - sorten.size };
 // Strahlsuche: findet kurze Lösungen. "bombe" = { sorte, bis }: diese Sorte muss nach höchstens "bis" Zügen fertig sein.
+// Zusammenhängende Gruppen zählen: weniger ist besser, volle und leere Fächer geben einen Bonus
+const wertung = a => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== a[i - 1]) n++; return n - (sortiert(a) ? .4 : 0) - (a.length ? 0 : .3) };
 function loese(start, schloss = regel.schloss, bombe = null, breite = 90) {
   if (fertig(start)) return [];
-  let strahl = [{ s: start, weg: [] }];
+  let strahl = [{ s: start, n: start.map(a => a.join("")), r: 0, vor: null, zug: null }];
   const gesehen = new Set([schluessel(start)]);
   for (let tiefe = 1; tiefe <= 60 && strahl.length; tiefe++) {
     const neu = [];
-    for (const { s, weg } of strahl) for (const [i, j] of zuegeVon(s, schloss)) {
-      const t = zieh(s, i, j), k = schluessel(t);
+    for (const vor of strahl) for (const zug of zuegeVon(vor.s, schloss)) {
+      // Nur die zwei veränderten Fächer neu berechnen
+      const [i, j] = zug, s = vor.s.slice(), n = vor.n.slice(), a = s[i] = s[i].slice(), b = s[j] = s[j].slice(), x = a.at(-1);
+      do b.push(a.pop()); while (a.at(-1) === x && b.length < HOEHE);
+      n[i] = a.join(""); n[j] = b.join("");
+      const k = n.slice().sort().join("|");
       if (gesehen.has(k)) continue;
       gesehen.add(k);
-      if (bombe && tiefe >= bombe.bis && !t.some(a => sortiert(a) && a[0] === bombe.sorte)) continue;
-      const w = [...weg, [i, j]];
-      if (fertig(t)) return w;
-      neu.push({ s: t, weg: w, r: rest(t) - .4 * t.filter(sortiert).length - .3 * t.filter(a => !a.length).length });
+      if (bombe && tiefe >= bombe.bis && !s.some(a => sortiert(a) && a[0] === bombe.sorte)) continue;
+      const z = { s, n, vor, zug, r: vor.r + wertung(a) + wertung(b) - wertung(vor.s[i]) - wertung(vor.s[j]) };
+      if (fertig(s)) { const weg = []; for (let q = z; q.vor; q = q.vor) weg.unshift(q.zug); return weg }
+      neu.push(z);
     }
     strahl = neu.sort((a, b) => a.r - b.r).slice(0, breite);
   }
@@ -161,7 +165,10 @@ function stelle() {
   f = kopie(anfang); alt = []; zuege = extra = 0; zurueckRest = 5; gerettet = false; wahl = tippZug = null; plan = null; meldung = "";
   sichere(); zeig(); sageAn();
 }
-function mische() {
+// Level werden in einer ruhigen Sekunde vorbereitet, damit beim Wechsel nichts hakt
+const vorrat = new Map();
+const bereite = l => (window.requestIdleCallback ?? (f => setTimeout(f, 300)))(() => { if (!vorrat.has(l)) { if (vorrat.size > 3) vorrat.clear(); vorrat.set(l, baue(l)) } });
+function baue(level) {
   const n = sorten(level), art = levelArt(level);
   let b, p, schloss = art === "schloss";
   for (let versuch = 0; ; versuch++) {
@@ -169,8 +176,12 @@ function mische() {
     const x = Array.from({ length: n * HOEHE }, (_, i) => i % n);
     for (let i = x.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [x[i], x[j]] = [x[j], x[i]] }
     b = Array.from({ length: n }, (_, i) => x.slice(i * HOEHE, (i + 1) * HOEHE)); b.push([], []);
-    if (!b.some(sortiert) && (p = loese(b, schloss, null, versuch > 20 ? 40 : 90))) break;
+    if (!b.some(sortiert) && (p = loese(b, schloss, null, versuch > 20 ? 40 : 90))) return { b, p, schloss };
   }
+}
+function mische() {
+  const art = levelArt(level), { b, p, schloss } = vorrat.get(level) ?? baue(level);
+  vorrat.delete(level);
   const luft = Math.max(3, 8 - Math.floor(level / 15)); // mit der Zeit immer knapper
   regel = { ...RUHE(), art, par: p.length, schloss };
   const versteckt = art === "raetsel" || art === "boss";
@@ -182,6 +193,7 @@ function mische() {
     regel.bombe = { sorte: s.find(sortiert)[0], bis: k + Math.max(3, luft - 2) + (versteckt ? 3 : 0) };
   }
   anfang = b; stelle(); plan = p;
+  setTimeout(() => bereite(level), 1500);
 }
 const ansageText = () => {
   const t = TEXTE[lang].ansage[regel.art], x = regel.bombe && figuren()[regel.bombe.sorte];
@@ -467,7 +479,7 @@ function gewonnen(luft) {
   if (serie % 3 === 0) { tipps++; lohn.push("tipp") }
   neuFrei(level + 1).forEach(d => lohn.push({ d }));
   const n = WELTEN.findIndex((_, i) => freiAb(i) === level + 1); if (n > 0) lohn.push(n);
-  Musik.klang("sieg"); brumm([60, 50, 60]); regen(44, [...luft, ...figuren()]);
+  Musik.klang("sieg"); brumm([60, 50, 60]); setTimeout(() => bereite(level + 1), 1400); regen(24, [...luft, ...figuren()]);
 }
 $("zurueck").onclick = () => {
   if (!alt.length || !zurueckRest || ende() || tanzt) return;
@@ -510,13 +522,14 @@ $("vib").checked = vib; $("vib").onchange = e => { vib = e.target.checked; merk(
 function brumm(m) { if (vib && navigator.vibrate) navigator.vibrate(m) }
 function regen(n, was) {
   if (ruhig()) return;
-  for (let i = 0; i < n; i++) {
+  // In kleinen Portionen, damit nicht alle auf einmal gezeichnet werden müssen
+  for (let i = 0; i < n; i++) setTimeout(() => {
     const e = document.createElement("div");
     e.className = "flug"; setzeFigur(e, was[i % was.length]);
-    e.style.cssText = `left:${Math.random() * 94}vw;animation-delay:${Math.random() * .9}s;font-size:${1.1 + Math.random()}rem;--x:${Math.random() * 120 - 60}px`;
+    e.style.cssText = `left:${Math.random() * 94}vw;font-size:${1.1 + Math.random()}rem;--x:${Math.random() * 120 - 60}px`;
     e.onanimationend = () => e.remove();
     document.body.append(e);
-  }
+  }, i * 36);
 }
 // Volles Fach: Lob und Figuren, die herausspringen
 function lobe(r, figur) {

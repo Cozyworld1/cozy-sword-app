@@ -104,6 +104,17 @@ test("Aufgaben: Lohn nur einmal, alle drei geben eine Tüte, morgen neu", async 
   assert.equal(await wert(p, "muenzen"), vor + 45); assert.equal(await wert(p, "tueten"), 3); assert.equal(await p.locator("#aliste button:enabled").count(), 0);
   assert.equal(await wert(p, "heute.tag='2020-1-1';offeneLoehne()+''+heute.geholt.length"), "00"); assert.deepEqual(fehler, []);
 });
+test("läuft flüssig: nichts bewegt sich dauerhaft innerhalb eines Bildes, Tiere reagieren aufs Antippen", async () => {
+  const { p, fehler } = await start(NATIV, { bewegt: true });
+  await wert(p, "raum.push(['aquarium',90,330],['kamin',250,300])");
+  for (const auf of ["1", "$('heimauf').click()", "$('heim').close();oeffneProfil(1)", "$('profil').close();level=80;mische()"]) {
+    await wert(p, auf);
+    assert.equal(await wert(p, "document.getAnimations().filter(a=>a.effect.getTiming().iterations===Infinity&&a.effect.target.ownerSVGElement).length"), 0, auf);
+  }
+  assert.ok(await wert(p, "document.querySelectorAll('#szene svg.wipp').length") >= 3);
+  const r = await wert(p, "(()=>{const r=document.querySelector('#szene .unten .wipp .wipp').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()");
+  await p.mouse.click(...r); assert.ok(await wert(p, "document.querySelectorAll('.funke').length") > 0); assert.deepEqual(fehler, []);
+});
 test("fremder Code wird gesperrt", async () => {
   const { p } = await start();
   const r = await p.evaluate(async () => {
