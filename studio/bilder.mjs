@@ -12,4 +12,6 @@ const pfote = (g, x, y, d, a) => `<div style="position:absolute;left:${x}px;top:
 await bild("logo-512.png", 512, 512, `<div style="width:430px">${svg}</div>`);
 await bild("schriftzug.png", 1200, 420, `<div style="width:330px;margin-right:36px">${svg}</div>Plumpaw`, 2);
 await bild("kopfbild-4096x2304.jpg", 1024, 576, `<style>body{background:linear-gradient(#fbe9d6,#e3d0ec)}</style>${pfote(120, 60, 60, -18, .35)}${pfote(90, 850, 80, 20, .35)}${pfote(100, 120, 420, 14, .35)}${pfote(130, 800, 390, -14, .35)}<div style="width:210px;margin-right:24px">${svg}</div><span style="font-size:120px">Plumpaw</span>`, 4, { type: "jpeg", quality: 88 });
+// Profilbild: alles liegt innerhalb des Kreises, den Google, Instagram und TikTok ausschneiden
+await bild("profilbild-1024.png", 512, 512, `<style>body{flex-direction:column;background:linear-gradient(#fbe9d6,#e3d0ec)}</style><span style="font-size:92px;margin-top:-6px">Plumpaw</span><div style="width:226px;margin-top:16px">${svg}</div>`, 2);
 await b.close();
