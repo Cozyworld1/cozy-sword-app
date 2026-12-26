@@ -1,19 +1,19 @@
 "use strict";
 // Avatar-Fenster, Name, Rangliste, Shop und Münzen
 const PTEXTE = {
-  de: { name: "Dein Name", spieler: "Spieler", tabs: ["Profil", "Gestalten", "Rangliste"], typ: ["👧 Mädchen", "👦 Junge"], kat: ["Haut", "Frisur", "Haarfarbe", "Augen", "Mund", "Gesicht", "Kopf", "Outfit", "Schuhe", "Begleiter", "Zimmer"],
+  de: { name: "Dein Name", spieler: "Spieler", tabs: ["Profil", "Rangliste"], typ: ["👧 Mädchen", "👦 Junge"], kat: ["Haut", "Frisur", "Haarfarbe", "Augen", "Mund", "Gesicht", "Kopf", "Outfit", "Schuhe", "Begleiter", "Zimmer"],
     nummer: "Deine Spielernummer # bekommst du, sobald die Online-Rangliste startet.", ziel: (n, x) => `Noch ${n} Level bis: ${x}`, alles: "Du hast alles freigespielt!", stat: (l, s, b) => `Level ${l} · ⭐ ${s} · 🔥 Rekord ${b}`, fertig: "Fertig", ab: l => "🔒 Level " + l, meins: "✓",
     rang: "Hier siehst du bald, wie weit andere Spieler sind. Die Online-Rangliste ist noch nicht gestartet.", kaufe: (x, p) => `${x} für 🪙 ${p}`, zuwenig: n => `Dir fehlen noch ${n} Münzen.`, gekauft: x => `${x} gehört jetzt dir!`, frei: x => "Freigeschaltet: " + x, probe: "Nur Anprobe. Zum Behalten freischalten oder kaufen.",
     markt: "Shop", mtabs: ["Nur für Münzen", "Früher haben", "Münzen"], mtext: ["Diese Sachen gibt es nur hier.", "Die schaltest du auch beim Spielen frei. Wer nicht warten will, nimmt Münzen.", "Münzen bekommst du für jedes geschaffte Level. Hier gibt es mehr:"], stand: n => `Du hast 🪙 ${n}`, video: "Video ansehen", paket: n => `${n} Münzen`, mehr: p => `${p} % mehr`, anprobe: "Anziehen", muenzenplus: n => `+${n} Münzen`, namefehler: "Bitte 3 bis 16 Buchstaben oder Zahlen." },
-  pl: { name: "Twoja nazwa", spieler: "Gracz", tabs: ["Profil", "Wygląd", "Ranking"], typ: ["👧 Dziewczyna", "👦 Chłopak"], kat: ["Skóra", "Fryzura", "Kolor włosów", "Oczy", "Usta", "Twarz", "Głowa", "Strój", "Buty", "Zwierzak", "Pokój"],
+  pl: { name: "Twoja nazwa", spieler: "Gracz", tabs: ["Profil", "Ranking"], typ: ["👧 Dziewczyna", "👦 Chłopak"], kat: ["Skóra", "Fryzura", "Kolor włosów", "Oczy", "Usta", "Twarz", "Głowa", "Strój", "Buty", "Zwierzak", "Pokój"],
     nummer: "Numer gracza # dostaniesz, gdy ruszy ranking online.", ziel: (n, x) => `Do nagrody „${x}” brakuje poziomów: ${n}`, alles: "Masz już wszystkie nagrody!", stat: (l, s, b) => `Poziom ${l} · ⭐ ${s} · 🔥 Rekord ${b}`, fertig: "Gotowe", ab: l => "🔒 Poziom " + l, meins: "✓",
     rang: "Wkrótce zobaczysz tu postępy innych graczy. Ranking online jeszcze nie działa.", kaufe: (x, p) => `${x} za 🪙 ${p}`, zuwenig: n => `Brakuje Ci monet: ${n}.`, gekauft: x => `${x}: teraz to Twoje!`, frei: x => "Odblokowano: " + x, probe: "To tylko przymiarka. Odblokuj lub kup, żeby zatrzymać.",
     markt: "Sklep", mtabs: ["Tylko za monety", "Mieć wcześniej", "Monety"], mtext: ["Te rzeczy są tylko tutaj.", "Te rzeczy odblokujesz też podczas gry. Jeśli nie chcesz czekać, użyj monet.", "Monety dostajesz za każdy ukończony poziom. Tutaj znajdziesz więcej:"], stand: n => `Masz 🪙 ${n}`, video: "Obejrzyj film", paket: n => `Monety: ${n}`, mehr: p => `${p}% więcej`, anprobe: "Załóż", muenzenplus: n => `Monety: +${n}`, namefehler: "Wpisz od 3 do 16 liter lub cyfr." },
-  en: { name: "Your name", spieler: "Player", tabs: ["Profile", "Style", "Ranking"], typ: ["👧 Girl", "👦 Boy"], kat: ["Skin", "Hairstyle", "Hair colour", "Eyes", "Mouth", "Face", "Head", "Outfit", "Shoes", "Pet", "Room"],
+  en: { name: "Your name", spieler: "Player", tabs: ["Profile", "Ranking"], typ: ["👧 Girl", "👦 Boy"], kat: ["Skin", "Hairstyle", "Hair colour", "Eyes", "Mouth", "Face", "Head", "Outfit", "Shoes", "Pet", "Room"],
     nummer: "You'll get your player number # when the online ranking starts.", ziel: (n, x) => `${n} more ${n === 1 ? "level" : "levels"} until: ${x}`, alles: "You've unlocked everything!", stat: (l, s, b) => `Level ${l} · ⭐ ${s} · 🔥 Best ${b}`, fertig: "Done", ab: l => "🔒 Level " + l, meins: "✓",
     rang: "Soon you'll see how far other players are. The online ranking hasn't started yet.", kaufe: (x, p) => `${x} for 🪙 ${p}`, zuwenig: n => `You need ${n} more coins.`, gekauft: x => `${x} is now yours!`, frei: x => "Unlocked: " + x, probe: "Just trying it on. Unlock or buy it to keep it.",
     markt: "Shop", mtabs: ["Coins only", "Get it early", "Coins"], mtext: ["You can only get these here.", "You also unlock these by playing. Don't want to wait? Use coins.", "You earn coins for every level you finish. Get more here:"], stand: n => `You have 🪙 ${n}`, video: "Watch video", paket: n => `${n} coins`, mehr: p => `${p}% more`, anprobe: "Wear", muenzenplus: n => `+${n} coins`, namefehler: "Please use 3 to 16 letters or numbers." },
-  fr: { name: "Ton nom", spieler: "Joueur", tabs: ["Profil", "Style", "Classement"], typ: ["👧 Fille", "👦 Garçon"], kat: ["Peau", "Coiffure", "Couleur", "Yeux", "Bouche", "Visage", "Tête", "Tenue", "Chaussures", "Compagnon", "Chambre"],
+  fr: { name: "Ton nom", spieler: "Joueur", tabs: ["Profil", "Classement"], typ: ["👧 Fille", "👦 Garçon"], kat: ["Peau", "Coiffure", "Couleur", "Yeux", "Bouche", "Visage", "Tête", "Tenue", "Chaussures", "Compagnon", "Chambre"],
     nummer: "Tu recevras ton numéro de joueur # au lancement du classement en ligne.", ziel: (n, x) => `Encore ${n} ${n === 1 ? "niveau" : "niveaux"} avant : ${x}`, alles: "Tu as tout débloqué !", stat: (l, s, b) => `Niveau ${l} · ⭐ ${s} · 🔥 Record ${b}`, fertig: "Terminé", ab: l => "🔒 Niveau " + l, meins: "✓",
     rang: "Bientôt, tu verras ici où en sont les autres. Le classement en ligne n'est pas encore lancé.", kaufe: (x, p) => `${x} pour 🪙 ${p}`, zuwenig: n => `Il te manque ${n} pièces.`, gekauft: x => `${x} est à toi !`, frei: x => "Débloqué : " + x, probe: "Simple essayage. Débloque ou achète pour garder.",
     markt: "Boutique", mtabs: ["Pièces seulement", "Avant l'heure", "Pièces"], mtext: ["Ces objets n'existent qu'ici.", "Tu les débloques aussi en jouant. Pas envie d'attendre ? Utilise des pièces.", "Tu gagnes des pièces à chaque niveau réussi. En voici plus :"], stand: n => `Tu as 🪙 ${n}`, video: "Voir la vidéo", paket: n => `${n} pièces`, mehr: p => `${p} % en plus`, anprobe: "Porter", muenzenplus: n => `+${n} pièces`, namefehler: "Entre 3 et 16 lettres ou chiffres." } };
@@ -41,7 +41,7 @@ function kaufeDing(kat, d) {
 }
 
 // ---------- Profil ----------
-let pTab = 0, sKat = "frisur", pNotiz = "";
+let pTab = 0, pNotiz = "";
 const knopfReihe = (el, texte, an, f) => el.replaceChildren(...texte.map((x, i) => { const b = document.createElement("button"); b.textContent = x; b.setAttribute("aria-pressed", i === an); b.onclick = () => f(i); return b }));
 function karte(kat, d, an, zusatz, fern, f, basis = avatar) {
   const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("small");
@@ -53,8 +53,8 @@ const gesperrteWahl = () => { const k = KATS.find(k => !hat(k, ding(k, probe[k])
 function zeigProfil() {
   const t = pt();
   knopfReihe($("preiter"), t.tabs, pTab, i => { pTab = i; pNotiz = ""; zeigProfil() });
-  $("pich").hidden = pTab !== 0; $("pstil").hidden = pTab !== 1; $("prang").hidden = pTab !== 2;
-  $("pbild").innerHTML = avatarSvg(avatar, "ganz"); $("sbild").innerHTML = avatarSvg(probe, "ganz");
+  $("pich").hidden = pTab !== 0; $("prang").hidden = pTab !== 1;
+  $("pbild").innerHTML = avatarSvg(avatar, "ganz");
   if (document.activeElement !== $("pname")) $("pname").value = name; $("pname").placeholder = t.spieler; $("pnummer").textContent = t.nummer;
   knopfReihe($("ptyp"), t.typ, avatar.typ === "m" ? 1 : 0, i => {
     const alt = STANDARD[avatar.typ], neu = STANDARD[i ? "m" : "w"], r = { ...avatar, typ: neu.typ };
@@ -66,37 +66,21 @@ function zeigProfil() {
   if (naechste) { const b = document.createElement("div"), i = document.createElement("i"); b.className = "balken"; i.style.width = Math.round(level / naechste[3] * 100) + "%"; b.append(i); z.append(b) }
   $("pstat").textContent = t.stat(level, sterneGesamt, besteSerie);
   if (pTab === 1) {
-    knopfReihe($("skat"), t.kat, KATS.indexOf(sKat), i => { sKat = KATS[i]; probe = { ...avatar }; pNotiz = ""; zeigProfil() });
-    $("sliste").replaceChildren(...DINGE[sKat].map(d => {
-      const da = hat(sKat, d);
-      return karte(sKat, d, probe[sKat] === d[0], da ? "" : d[3] ? t.ab(d[3]) : "🪙 " + d[4], !da, () => {
-        probe = { ...avatar, [sKat]: d[0] }; pNotiz = da ? "" : t.probe;
-        if (da) { avatar = { ...probe }; sicherAvatar(); zeigIch(); Musik.klang("nimm") }
-        zeigProfil();
-      }, probe);
-    }));
-  }
-  if (pTab === 2) {
     const r = document.createElement("div"), x = document.createElement("div"), n = document.createElement("b"), s = document.createElement("small");
     r.className = "rang"; r.innerHTML = avatarSvg(avatar); n.textContent = name || t.spieler; s.textContent = t.stat(level, sterneGesamt, besteSerie); x.append(n, s); r.append(x);
     $("rliste").replaceChildren(r); $("rtext").textContent = "🌍 " + t.rang;
   }
-  const g = pTab === 1 && gesperrteWahl();
-  $("pkauf").hidden = !g; if (g) $("pkauf").textContent = t.kaufe(dingName(g[1]), g[1][4]);
   $("pmeldung").textContent = pNotiz; $("pfertig").textContent = t.fertig;
 }
-$("pkauf").onclick = () => {
-  const [k, d] = gesperrteWahl();
-  pNotiz = kaufeDing(k, d) ? pt().gekauft(dingName(d)) : pt().zuwenig(d[4] - muenzen);
-  zeigProfil();
-};
 $("pname").oninput = e => { const w = e.target.value; const ok = /^[\p{L}\p{N}_ -]{3,16}$/u.test(w.trim()); pNotiz = !w || ok ? "" : pt().namefehler; if (ok || !w) { name = w.trim(); merk("name", name) } $("pmeldung").textContent = pNotiz };
 function oeffneProfil(tab = 0) { pTab = tab; pNotiz = ""; probe = { ...avatar }; zeigProfil(); if (!$("profil").open) $("profil").showModal(); $("profil").scrollTop = 0 }
 $("ich").onclick = () => oeffneProfil();
 $("pfertig").onclick = () => $("profil").close();
 let nachProfil = null;
 $("profil").addEventListener("close", () => { merk("profil", 1); zeig(); const f = nachProfil; nachProfil = null; f?.() });
-function zeigIch() { $("ich").innerHTML = avatarSvg(avatar); $("ich").setAttribute("aria-label", pt().tabs[0]) }
+function zeigIch() { // Namensschild im Zimmer
+  const n = document.createElement("b"), s = document.createElement("small"); n.textContent = "✏️ " + (name || pt().spieler); s.textContent = `${TEXTE[lang].level} ${level} · ⭐ ${sterneGesamt}`; $("ich").replaceChildren(n, s);
+}
 
 // ---------- Shop ----------
 // Vorschau-Preise. In der App kommen die echten Preise von Google Play.
@@ -121,7 +105,7 @@ function zeigMarkt() {
 }
 $("mkauf").onclick = () => {
   const [k, d] = mWahl;
-  if (hat(k, d)) { avatar = { ...avatar, [k]: d[0] }; sicherAvatar(); zeigIch(); $("markt").close(); return oeffneProfil() }
+  if (hat(k, d)) { avatar = { ...avatar, [k]: d[0] }; sicherAvatar(); zeigIch(); $("markt").close(); zeigSeite(1); return bearbeite("stil") }
   mNotiz = kaufeDing(k, d) ? pt().gekauft(dingName(d)) : pt().zuwenig(d[4] - muenzen); zeigMarkt();
 };
 async function imMarkt(aktion) {
@@ -141,7 +125,7 @@ const kaufePaket = id => imMarkt(async () => {
   return r === "gekauft" ? pt().muenzenplus(PAKETE.find(p => p[0] === id)[1]) : r === "abgebrochen" ? "" : TEXTE[lang][r];
 });
 function gibMuenzen(n) { muenzen += n; sichere(); Musik.klang("geschenk"); regen(20, ["🪙", "✨"]); zeig() }
-$("boerse").onclick = () => { mTab = 0; mWahl = null; mNotiz = ""; zeigMarkt(); $("markt").showModal() };
+$("boerse").onclick = $("hboerse").onclick = () => { mTab = 0; mWahl = null; mNotiz = ""; zeigMarkt(); $("markt").showModal() };
 $("mzu").onclick = () => $("markt").close();
 $("markt").addEventListener("cancel", e => { if (beschaeftigt) e.preventDefault() });
 

@@ -19,8 +19,25 @@
 
 <main inert>
 <h1 class="unsichtbar">Snoozy Sort</h1>
+<div id="seiten">
+<section id="heim" inert>
+<div id="hraumfeld">
+<div id="hraum"></div>
+<div id="hkopf"><button class="knopf" id="ich"></button><button class="knopf gold" id="hboerse"></button></div>
+<div id="extras">
+<button class="knopf" id="albumauf"><i aria-hidden="true">📖</i><b></b><small></small></button>
+<button class="knopf" id="aufgabenauf"><i aria-hidden="true">📋</i><b></b><small></small></button>
+</div>
+<button class="knopf gold" id="hfertig" hidden></button>
+<div id="hfuss"><p class="notiz" id="hmeldung" role="status"></p><button class="knopf gold" id="hkauf" hidden></button><button class="knopf" id="hweg" hidden></button></div>
+</div>
+<div id="hpult">
+<nav id="hreiter" class="reiter"></nav>
+<div id="hauswahl" hidden><div id="skat" class="reiter"></div><p id="hhinweis"></p><div id="hliste"></div></div>
+</div>
+</section>
+<section id="spiel">
 <header>
-<button class="knopf rund" id="ich"></button>
 <button class="knopf gold" id="boerse"><span id="muenzen"></span><b aria-hidden="true">+</b></button>
 <button class="knopf gold" id="shop" aria-haspopup="dialog"><b>No Ads</b><small></small></button>
 <button class="knopf rund" id="zahn" aria-expanded="false" aria-controls="menue">⚙️</button>
@@ -35,11 +52,6 @@
 <button class="knopf" id="nochmal"><i aria-hidden="true">🔁</i><b></b></button>
 <button class="knopf" id="neu"><i aria-hidden="true">🐾</i><b></b></button>
 </div>
-<div id="extras">
-<button class="knopf" id="heimauf"><i aria-hidden="true">🏠</i> <b></b></button>
-<button class="knopf" id="albumauf"><i aria-hidden="true">📖</i> <b></b><small></small></button>
-<button class="knopf" id="aufgabenauf"><i aria-hidden="true">📋</i> <b></b><small></small></button>
-</div>
 <div id="menue" hidden>
 <label><span data-t="sprache"></span><select id="sprache"><option value="de">Deutsch</option><option value="pl">Polski</option><option value="en">English</option><option value="fr">Français</option></select></label>
 <label><span data-t="liedwahl"></span><select id="lied"><option value="auto"></option></select></label>
@@ -49,6 +61,10 @@
 <button class="still" id="werbewahl" hidden></button>
 <nav id="recht" hidden><a class="still" id="datenschutz" href="datenschutz.html"></a><a class="still" id="impressum" href="impressum.html"></a><a class="still" id="nutzung" href="nutzung.html"></a></nav>
 </div>
+</section>
+</div>
+<p id="wischtipp" hidden></p>
+<nav id="leiste"><button id="heimauf"><i aria-hidden="true">🏠</i> <b></b><small></small></button><button id="zumspiel"><i aria-hidden="true">🧩</i> <b></b></button></nav>
 </main>
 <div id="ansage" role="status"></div>
 
@@ -89,14 +105,8 @@
 <div id="pziel"></div>
 <div id="pstat"></div>
 </section>
-<section id="pstil">
-<div id="sbild"></div>
-<div id="skat" class="reiter"></div>
-<div id="sliste" class="gitter"></div>
-</section>
 <section id="prang"><div id="rliste"></div><p id="rtext"></p></section>
 <div class="fuss"><p class="notiz" id="pmeldung" role="status"></p>
-<button class="knopf gold" id="pkauf" hidden></button>
 <button class="knopf" id="pfertig"></button></div>
 </dialog>
 
@@ -108,15 +118,6 @@
 <div class="fuss"><p class="notiz" id="mmeldung" role="status"></p>
 <button class="knopf gold" id="mkauf" hidden></button>
 <button class="still" id="mzu"></button></div>
-</dialog>
-
-<dialog id="heim" class="gross" aria-labelledby="htitel">
-<h2 id="htitel"></h2><p id="hstand"></p>
-<div id="hraum"></div>
-<p id="hhinweis"></p>
-<nav id="hreiter" class="reiter"></nav>
-<div id="hliste" class="gitter"></div><p id="hleer"></p>
-<div class="fuss"><p class="notiz" id="hmeldung" role="status"></p><button class="knopf gold" id="hkauf" hidden></button><button class="knopf" id="hweg" hidden></button><button class="still" id="hzu"></button></div>
 </dialog>
 
 <dialog id="album" class="gross" aria-labelledby="btitel">

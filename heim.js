@@ -1,16 +1,16 @@
 "use strict";
 // Zuhause zum Einrichten, Sticker-Album mit Überraschungstüten und tägliche Aufgaben
 const HTEXTE = {
-  de: { knoepfe: ["Zuhause", "Album", "Aufgaben"], reiter: ["Möbel", "Tierfreunde"], hinweis: "Zieh alles dorthin, wo du es haben willst.", weg: "Wegräumen", leer: "Tierfreunde findest du in Überraschungstüten.", drin: "steht im Zimmer", voll: "Das Zimmer ist voll. Räum erst etwas weg.",
+  de: { tabs: ["Spielen", "Zuhause"], wisch: "👈 Wische nach links zum Spielen", knoepfe: ["Album", "Aufgaben"], reiter: ["👗 Anziehen", "🛋️ Möbel", "🐻 Tiere"], hinweis: "Zieh alles dorthin, wo du es haben willst.", weg: "Wegräumen", leer: "Tierfreunde findest du in Überraschungstüten.", drin: "steht im Zimmer", voll: "Das Zimmer ist voll. Räum erst etwas weg.",
     album: "Sticker-Album", stand: (n, g) => `${n} von ${g} gesammelt`, oeffne: n => `Tüte öffnen (${n})`, keine: "Gerade keine Tüte da", regel: "Tüten bekommst du alle 3 Siege, für jeden Boss und für alle Tagesaufgaben. Man kann sie nicht kaufen.", neu: "Neuer Sticker!", doppelt: n => `Den hast du schon. Dafür gibt es ${n} Münzen.`, seite: n => `Seite voll! +${n} Münzen`, seiten: ["Kuscheltiere", "Bauernhof & Wald", "Am Wasser", "Dschungel & Wüste", "Fabelwesen & Dinos", "Katzenbande"],
     auf: "Aufgaben für heute", art: { siege: n => `Schaffe ${n} Level`, sterne: n => `Sammle ${n} Sterne`, faecher: n => `Fülle ${n} Fächer`, ohne: n => `Schaffe ${n} Level ohne „Zurück“`, serie: n => `Gewinne ${n}-mal hintereinander` }, holen: n => `+${n} 🪙 abholen`, fertig: "Erledigt", bonus: "Alle drei geschafft: 1 Überraschungstüte", morgen: "Morgen gibt es neue Aufgaben.", tuete: "+1 Überraschungstüte", zu: "Schließen", album2: "Ab ins Album" },
-  pl: { knoepfe: ["Dom", "Album", "Zadania"], reiter: ["Meble", "Zwierzaki"], hinweis: "Przeciągnij wszystko tam, gdzie chcesz.", weg: "Schowaj", leer: "Zwierzaki znajdziesz w torebkach niespodziankach.", drin: "stoi w pokoju", voll: "Pokój jest pełny. Najpierw coś schowaj.",
+  pl: { tabs: ["Graj", "Dom"], wisch: "👈 Przesuń w lewo, żeby grać", knoepfe: ["Album", "Zadania"], reiter: ["👗 Strój", "🛋️ Meble", "🐻 Zwierzaki"], hinweis: "Przeciągnij wszystko tam, gdzie chcesz.", weg: "Schowaj", leer: "Zwierzaki znajdziesz w torebkach niespodziankach.", drin: "stoi w pokoju", voll: "Pokój jest pełny. Najpierw coś schowaj.",
     album: "Album z naklejkami", stand: (n, g) => `Zebrane: ${n} z ${g}`, oeffne: n => `Otwórz torebkę (${n})`, keine: "Teraz nie masz torebki", regel: "Torebkę dostajesz co 3 wygrane, za każdego bossa i za wszystkie zadania dnia. Nie można ich kupić.", neu: "Nowa naklejka!", doppelt: n => `Tę już masz. Dostajesz monety: ${n}.`, seite: n => `Strona pełna! Monety: +${n}`, seiten: ["Przytulanki", "Farma i las", "Nad wodą", "Dżungla i pustynia", "Bajkowe i dinozaury", "Kocia banda"],
     auf: "Zadania na dziś", art: { siege: n => `Ukończ poziomy: ${n}`, sterne: n => `Zbierz gwiazdki: ${n}`, faecher: n => `Zapełnij przegródki: ${n}`, ohne: n => `Ukończ bez cofania: ${n}`, serie: n => `Wygraj z rzędu: ${n}` }, holen: n => `Odbierz +${n} 🪙`, fertig: "Zrobione", bonus: "Wszystkie trzy: 1 torebka niespodzianka", morgen: "Jutro będą nowe zadania.", tuete: "+1 torebka niespodzianka", zu: "Zamknij", album2: "Do albumu" },
-  en: { knoepfe: ["Home", "Album", "Tasks"], reiter: ["Furniture", "Animal friends"], hinweis: "Drag everything to where you like it.", weg: "Put away", leer: "You find animal friends in surprise bags.", drin: "in your room", voll: "Your room is full. Put something away first.",
+  en: { tabs: ["Play", "Home"], wisch: "👈 Swipe left to play", knoepfe: ["Album", "Tasks"], reiter: ["👗 Dress up", "🛋️ Furniture", "🐻 Animals"], hinweis: "Drag everything to where you like it.", weg: "Put away", leer: "You find animal friends in surprise bags.", drin: "in your room", voll: "Your room is full. Put something away first.",
     album: "Sticker album", stand: (n, g) => `${n} of ${g} collected`, oeffne: n => `Open a bag (${n})`, keine: "No bag right now", regel: "You get a bag every 3 wins, for every boss and for finishing all daily tasks. Bags can't be bought.", neu: "New sticker!", doppelt: n => `You already have this one. You get ${n} coins instead.`, seite: n => `Page complete! +${n} coins`, seiten: ["Cuddly friends", "Farm & forest", "By the water", "Jungle & desert", "Fantasy & dinos", "Cat gang"],
     auf: "Today's tasks", art: { siege: n => `Finish ${n} levels`, sterne: n => `Collect ${n} stars`, faecher: n => `Complete ${n} shelves`, ohne: n => `Finish ${n} levels without undo`, serie: n => `Win ${n} times in a row` }, holen: n => `Collect +${n} 🪙`, fertig: "Done", bonus: "Finish all three: 1 surprise bag", morgen: "New tasks tomorrow.", tuete: "+1 surprise bag", zu: "Close", album2: "Add to album" },
-  fr: { knoepfe: ["Maison", "Album", "Missions"], reiter: ["Meubles", "Animaux"], hinweis: "Fais glisser chaque objet où tu veux.", weg: "Ranger", leer: "Tu trouves les animaux dans les pochettes surprises.", drin: "dans ta chambre", voll: "La chambre est pleine. Range d'abord quelque chose.",
+  fr: { tabs: ["Jouer", "Maison"], wisch: "👈 Glisse à gauche pour jouer", knoepfe: ["Album", "Missions"], reiter: ["👗 Tenue", "🛋️ Meubles", "🐻 Animaux"], hinweis: "Fais glisser chaque objet où tu veux.", weg: "Ranger", leer: "Tu trouves les animaux dans les pochettes surprises.", drin: "dans ta chambre", voll: "La chambre est pleine. Range d'abord quelque chose.",
     album: "Album d'autocollants", stand: (n, g) => `${n} sur ${g} trouvés`, oeffne: n => `Ouvrir une pochette (${n})`, keine: "Pas de pochette pour l'instant", regel: "Tu reçois une pochette toutes les 3 victoires, pour chaque boss et pour toutes les missions du jour. Elles ne s'achètent pas.", neu: "Nouvel autocollant !", doppelt: n => `Tu l'as déjà. Tu reçois ${n} pièces.`, seite: n => `Page complète ! +${n} pièces`, seiten: ["Peluches", "Ferme et forêt", "Au bord de l'eau", "Jungle et désert", "Fantastiques et dinos", "La bande des chats"],
     auf: "Missions du jour", art: { siege: n => `Réussis ${n} niveaux`, sterne: n => `Gagne ${n} étoiles`, faecher: n => `Remplis ${n} cases`, ohne: n => `Réussis ${n} niveaux sans annuler`, serie: n => `Gagne ${n} fois de suite` }, holen: n => `Récupérer +${n} 🪙`, fertig: "Terminé", bonus: "Les trois réussies : 1 pochette surprise", morgen: "Nouvelles missions demain.", tuete: "+1 pochette surprise", zu: "Fermer", album2: "Dans l'album" } };
 const ht = () => HTEXTE[lang];
@@ -50,10 +50,14 @@ const sticker = new Set([].concat(liesJson("sticker", [])).filter(z => ALLE.incl
 let tueten = zahl("tueten", 1, 999), siegeGesamt = zahl("siege", 0);
 const hatMoebel = k => MOEBEL[k][1] === 0 || moebel.has(k), istTier = id => ALLE.includes(id), lageVon = id => istTier(id) || id === "ich" ? "boden" : MOEBEL[id][2];
 // Im Zimmer: [id, x, y]. Nur Bekanntes und Eigenes wird geladen, "ich" ist der Avatar.
-const klemme = (id, x, y) => [Math.round(Math.min(340, Math.max(20, x))), Math.round(lageVon(id) === "wand" ? Math.min(225, Math.max(40, y)) : Math.min(392, Math.max(262, y)))];
-let raum = [].concat(liesJson("raum", [["bild", 262, 90], ["teppich", 178, 352], ["pflanze", 304, 296], ["ich", 178, 356]])).filter((r, i, a) => Array.isArray(r) && (r[0] === "ich" || (typeof r[0] === "string" && ((Object.hasOwn(MOEBEL, r[0]) && hatMoebel(r[0])) || sticker.has(r[0])))) && Number.isFinite(r[1]) && Number.isFinite(r[2]) && a.findIndex(q => q?.[0] === r[0]) === i).slice(0, HOECHSTENS).map(([id, x, y]) => [id, ...klemme(id, x, y)]);
-if (!raum.some(r => r[0] === "ich")) raum.push(["ich", 178, 356]);
-const sichereHeim = () => { merk("moebel", JSON.stringify([...moebel])); merk("sticker", JSON.stringify([...sticker])); merk("raum", JSON.stringify(raum)); merk("tueten", tueten); merk("siege", siegeGesamt) };
+const klemme = (id, x, y) => [Math.round(Math.min(340, Math.max(20, x))), Math.round(lageVon(id) === "wand" ? Math.min(285, Math.max(50, y)) : Math.min(490, Math.max(328, y)))];
+const START_RAUM = [["bild", 262, 130], ["teppich", 180, 440], ["pflanze", 312, 352], ["ich", 180, 446]];
+let altRaum = liesJson("raum", null);
+// Das Zimmer war früher niedriger (400 statt 500): alte Plätze einmal umrechnen
+if (Array.isArray(altRaum) && lies("raumart") !== "2") altRaum = altRaum.map(r => Array.isArray(r) && Number.isFinite(r[2]) ? [r[0], r[1], r[2] < 240 ? 50 + (r[2] - 40) * 1.27 : 328 + (r[2] - 262) * 1.24] : r);
+let raum = [].concat(altRaum ?? START_RAUM).filter((r, i, a) => Array.isArray(r) && (r[0] === "ich" || (typeof r[0] === "string" && ((Object.hasOwn(MOEBEL, r[0]) && hatMoebel(r[0])) || sticker.has(r[0])))) && Number.isFinite(r[1]) && Number.isFinite(r[2]) && a.findIndex(q => q?.[0] === r[0]) === i).slice(0, HOECHSTENS).map(([id, x, y]) => [id, ...klemme(id, x, y)]);
+if (!raum.some(r => r[0] === "ich")) raum.push(["ich", 180, 446]);
+const sichereHeim = () => { merk("moebel", JSON.stringify([...moebel])); merk("sticker", JSON.stringify([...sticker])); merk("raum", JSON.stringify(raum)); merk("raumart", 2); merk("tueten", tueten); merk("siege", siegeGesamt) };
 
 // ---------- Tagesaufgaben ----------
 const AUFGABEN = [["siege", 3], ["sterne", 8], ["faecher", 15], ["ohne", 2], ["serie", 3]], TAG_LOHN = 15;
@@ -73,9 +77,16 @@ function siegZaehlen() {
   const neu = siegeGesamt % 3 === 0 || regel.art === "boss"; if (neu) tueten++;
   sichereHeim(); return neu;
 }
+// Alles, was sich beim Spielen ändert: Schilder, Münzen, Zähler
+let gezeichnet = "";
 function zeigHeimKnoepfe() {
-  ["heimauf", "albumauf", "aufgabenauf"].forEach((id, i) => { $(id).querySelector("b").textContent = ht().knoepfe[i] });
-  $("albumauf").querySelector("small").textContent = tueten || ""; $("aufgabenauf").querySelector("small").textContent = offeneLoehne() || "";
+  const t = ht(), n = offeneLoehne();
+  ["albumauf", "aufgabenauf"].forEach((id, i) => { $(id).querySelector("b").textContent = t.knoepfe[i] });
+  ["zumspiel", "heimauf"].forEach((id, i) => { $(id).querySelector("b").textContent = t.tabs[i] });
+  $("albumauf").querySelector("small").textContent = tueten || ""; $("aufgabenauf").querySelector("small").textContent = n || ""; $("heimauf").querySelector("small").textContent = tueten + n || "";
+  $("wischtipp").textContent = t.wisch; $("wischtipp").hidden = seite === 0 || !!lies("gewischt");
+  $("hboerse").textContent = "🪙 " + muenzen; $("hboerse").setAttribute("aria-label", pt().markt + ", " + pt().stand(muenzen));
+  zeigIch(); if (gezeichnet !== zustand()) zeigHeim();
 }
 function zeigAufgaben() {
   const t = ht(), liste = tagesstand(), alle = liste.every(a => heute.geholt.includes(a[0]));
@@ -127,50 +138,126 @@ $("albumauf").onclick = () => { zeigAlbum(); $("album").showModal(); $("album").
 $("bauf").onclick = oeffneTuete; $("bzu").onclick = () => $("album").close(); $("uok").onclick = () => $("ueberraschung").close();
 $("ueberraschung").addEventListener("cancel", e => { if (oeffnet) e.preventDefault() });
 
+// ---------- Seiten wechseln ----------
+// Zuhause liegt links und kommt zuerst, das Spiel liegt rechts. seite: 0 = Spiel, 1 = Zuhause
+let seite = 1, seitenUhr = 0;
+function zeigSeite(n, sofort = ruhig()) { $("seiten").scrollTo({ left: n ? 0 : $("seiten").clientWidth, behavior: sofort ? "instant" : "smooth" }) }
+function seiteDa() {
+  const n = Math.round($("seiten").scrollLeft / $("seiten").clientWidth) ? 0 : 1;
+  if (n !== seite) {
+    seite = n; $("menue").hidden = true; $("zahn").setAttribute("aria-expanded", false); $("ansage").classList.remove("an");
+    if (!n) merk("gewischt", 1);
+    $("wischtipp").hidden = !n || !!lies("gewischt"); seitenLage();
+  }
+  // Erst wenn das Wischen fertig ist, das Zimmer wieder aufräumen
+  clearTimeout(seitenUhr); seitenUhr = setTimeout(() => { document.body.classList.toggle("daheim", seite === 1); if (!seite) { if (hModus) bearbeite(null); if ($("start").hidden) spielDa() } }, 150);
+}
+function seitenLage() {
+  $("spiel").inert = seite === 1; $("heim").inert = seite === 0;
+  ["zumspiel", "heimauf"].forEach((id, i) => i === seite ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current"));
+}
+$("seiten").addEventListener("scroll", seiteDa, { passive: true });
+$("zumspiel").onclick = () => zeigSeite(0); $("heimauf").onclick = () => zeigSeite(1);
+seitenLage(); document.body.classList.add("daheim"); zeigSeite(1, true);
+// Beim ersten Blick aufs Spiel: Level ansagen und ein offenes Ergebnis zeigen
+let angesagt = false;
+function spielDa() { if (angesagt) return; angesagt = true; zeigAnfang(); if (tippZug) zeig(); else sageAn(); pruefeEnde(300) }
+// Zurück-Taste am Handy: erst Fenster schließen, dann Bearbeiten beenden, dann nach Hause. false = App verlassen
+window.SnoozyZurueck = () => {
+  const d = [...document.querySelectorAll("dialog[open]")].at(-1);
+  if (d) { if (d.dispatchEvent(new Event("cancel", { cancelable: true }))) d.close(); return true }
+  if (!$("menue").hidden) { $("menue").hidden = true; return true }
+  if (hModus) { bearbeite(null); return true }
+  if (!seite && $("start").hidden) { zeigSeite(1); return true }
+  return false;
+};
+
 // ---------- Zuhause ----------
-let hTab = 0, hWahl = null, hGewaehlt = null, hNotiz = "";
-const zeichne = id => id === "ich" ? avatarSvg(avatar, "figur").replace("<svg ", '<svg x="-62" y="-170" width="124" height="176" ') : istTier(id) ? `<g transform="translate(0 ${TIERE[id].form ? -26 : -59}) scale(.76)"><g class="atmet">${TIERE[id].form ?? ganzTier(TIERE[id])}</g></g>` : MOEBEL[id][3];
+const MODI = ["stil", "moebel", "tiere"];
+let hModus = null, sKat = "frisur", hWahl = null, hGewaehlt = null, hNotiz = ""; // hModus: null = nur ansehen
+const zustand = () => JSON.stringify([avatar, raum, lang, muenzen, level, hModus]);
+const GROESSE = id => id === "ich" ? 1.5 : lageVon(id) === "flach" ? 1.35 : 1.2;
+const zeichne = id => id === "ich" ? avatarSvg(hModus === "stil" ? probe : avatar, "figur").replace("<svg ", '<svg x="-62" y="-170" width="124" height="176" ').replace(/^/, '<g class="atmet" style="transform-origin:0 0">') + "</g>" : istTier(id) ? `<g transform="translate(0 ${TIERE[id].form ? -26 : -59}) scale(.76)"><g class="atmet">${TIERE[id].form ?? ganzTier(TIERE[id])}</g></g>` : MOEBEL[id][3];
 const ebene = r => lageVon(r[0]) === "wand" ? r[2] - 1000 : lageVon(r[0]) === "flach" ? r[2] - 500 : r[2];
+const lage = r => `translate(${r[1]} ${r[2]}) scale(${GROESSE(r[0])})`;
+// Das Zimmer ist 360 x 500 groß. Ist mehr Platz da, sieht man mehr Wand und Boden. Beim Anziehen rückt die Figur näher.
+function ausschnitt() {
+  const s = $("hraum").firstElementChild, w = $("hraum").clientWidth || 390, h = $("hraum").clientHeight || 600; if (!s) return;
+  const [, x, y] = raum.find(r => r[0] === "ich");
+  if (hModus === "stil") { const hoch = Math.max(370, 250 * h / w), breit = hoch * w / h; return s.setAttribute("viewBox", `${x - breit / 2} ${y - 140 - hoch / 2} ${breit} ${hoch}`) }
+  const breit = Math.max(360, 500 * w / h), hoch = breit * h / w;
+  s.setAttribute("viewBox", `${180 - breit / 2} ${(500 - hoch) * .55} ${breit} ${hoch}`);
+}
 function zeigRaum() {
-  const [wand, holz] = ding("grund", avatar.grund)[2];
-  $("hraum").innerHTML = `<svg viewBox="0 0 360 400"><rect width="360" height="400" fill="${wand}"/>${[20, 80, 140, 200, 260, 320].map(x => `<rect x="${x}" width="24" height="258" fill="#fff" opacity=".25"/>`).join("")}<rect y="258" width="360" height="142" fill="${holz}"/><path d="M0 258H360M0 304H360M0 352H360M70 258V304M230 258V304M140 304V352M300 304V352M60 352V400M210 352V400" fill="none" stroke="${TINTE}" stroke-opacity=".2" stroke-width="3"/><rect y="250" width="360" height="10" fill="#fff" opacity=".45"/>${[...raum].sort((a, b) => ebene(a) - ebene(b)).map(([id, x, y]) => `<g class="ding${hGewaehlt === id ? " an" : ""}" data-id="${id}" transform="translate(${x} ${y})">${zeichne(id)}</g>`).join("")}</svg>`;
+  const [wand, holz] = ding("grund", (hModus === "stil" ? probe : avatar).grund)[2], reihen = [...Array(14).keys()];
+  $("hraum").innerHTML = `<svg viewBox="0 0 360 500" preserveAspectRatio="xMidYMid slice"><rect x="-900" y="-700" width="2160" height="1022" fill="${wand}"/><path d="${[...Array(36).keys()].map(i => `M${i * 60 - 880}-700h24V320h-24Z`).join("")}" fill="#fff" opacity=".25"/><rect x="-900" y="320" width="2160" height="900" fill="${holz}"/><path d="${reihen.map(i => `M-900 ${320 + i * 54}H1260` + [...Array(14).keys()].map(k => `M${k * 160 - 850 + i % 3 * 55} ${320 + i * 54}v54`).join("")).join("")}" fill="none" stroke="${TINTE}" stroke-opacity=".2" stroke-width="3"/><rect x="-900" y="310" width="2160" height="12" fill="#fff" opacity=".45"/>${[...raum].sort((a, b) => ebene(a) - ebene(b)).map(r => `<g class="ding${hGewaehlt === r[0] ? " an" : ""}" data-id="${r[0]}" transform="${lage(r)}">${zeichne(r[0])}</g>`).join("")}</svg>`;
+  ausschnitt();
 }
+new ResizeObserver(ausschnitt).observe($("hraum"));
+const sprachTeil = x => x.split("|")[SPRACHEN.indexOf(lang)];
 function zeigHeim() {
-  const t = ht();
-  $("htitel").textContent = "🏠 " + t.knoepfe[0]; $("hstand").textContent = pt().stand(muenzen); $("hhinweis").textContent = t.hinweis; $("hzu").textContent = t.zu;
-  knopfReihe($("hreiter"), t.reiter, hTab, i => { hTab = i; hWahl = null; hNotiz = ""; zeigHeim() });
+  const t = ht(), stil = hModus === "stil", tiere = hModus === "tiere";
+  knopfReihe($("hreiter"), t.reiter, MODI.indexOf(hModus), i => bearbeite(hModus === MODI[i] ? null : MODI[i]));
+  $("hraum").classList.toggle("zieh", !!hModus && !stil);
+  $("hauswahl").hidden = !hModus; $("skat").hidden = !stil; $("extras").hidden = !!hModus; $("hfertig").hidden = !hModus; $("hfertig").textContent = "✓ " + pt().fertig;
   zeigRaum();
-  const ids = hTab ? ALLE.filter(z => sticker.has(z)) : Object.keys(MOEBEL).sort((a, b) => MOEBEL[a][1] - MOEBEL[b][1]);
-  $("hliste").replaceChildren(...ids.map(id => {
-    const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("small"), da = hTab || hatMoebel(id), drin = raum.some(r => r[0] === id);
-    b.className = "sache" + (hWahl === id || (drin && da) ? " wahl" : ""); b.setAttribute("aria-pressed", drin);
-    b.innerHTML = hTab ? bildVon(id) : `<svg viewBox="${MOEBEL[id][2] === "boden" ? "-76 -128 152 134" : "-90 -58 180 116"}" aria-hidden="true">${MOEBEL[id][3]}</svg>`;
-    if (!hTab) n.textContent = MOEBEL[id][0].split("|")[SPRACHEN.indexOf(lang)]; else b.setAttribute("aria-label", id === "🥔" ? "Capybara" : id);
-    s.textContent = da ? (drin ? "✓" : "") : "🪙 " + MOEBEL[id][1]; b.append(n, s);
-    b.onclick = () => { hNotiz = ""; if (!da) { hWahl = id; return zeigHeim() } hWahl = null; drin ? raeumeWeg(id) : stelleHin(id) };
-    return b;
-  }));
-  $("hleer").textContent = hTab && !ids.length ? t.leer : "";
-  $("hkauf").hidden = !hWahl; if (hWahl) $("hkauf").textContent = pt().kaufe(MOEBEL[hWahl][0].split("|")[SPRACHEN.indexOf(lang)], MOEBEL[hWahl][1]);
-  $("hweg").hidden = !hGewaehlt || hGewaehlt === "ich"; $("hweg").textContent = t.weg; $("hmeldung").textContent = hNotiz;
+  if (stil) {
+    knopfReihe($("skat"), pt().kat, KATS.indexOf(sKat), i => { sKat = KATS[i]; probe = { ...avatar }; hNotiz = ""; zeigHeim(); $("hliste").scrollLeft = 0 });
+    $("hliste").replaceChildren(...DINGE[sKat].map(d => {
+      const da = hat(sKat, d);
+      return karte(sKat, d, probe[sKat] === d[0], da ? "" : d[3] ? pt().ab(d[3]) : "🪙 " + d[4], !da, () => {
+        probe = { ...avatar, [sKat]: d[0] }; hNotiz = da ? "" : pt().probe;
+        if (da) { avatar = { ...probe }; sicherAvatar(); Musik.klang("nimm") }
+        zeigHeim();
+      }, probe);
+    }));
+  } else if (hModus) {
+    const ids = tiere ? ALLE.filter(z => sticker.has(z)) : Object.keys(MOEBEL).sort((a, b) => MOEBEL[a][1] - MOEBEL[b][1]);
+    $("hliste").replaceChildren(...ids.map(id => {
+      const b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("small"), da = tiere || hatMoebel(id), drin = raum.some(r => r[0] === id);
+      b.className = "sache" + (hWahl === id || (drin && da) ? " wahl" : ""); b.setAttribute("aria-pressed", drin);
+      b.innerHTML = tiere ? bildVon(id) : `<svg viewBox="${MOEBEL[id][2] === "boden" ? "-76 -128 152 134" : "-90 -58 180 116"}" aria-hidden="true">${MOEBEL[id][3]}</svg>`;
+      if (!tiere) n.textContent = sprachTeil(MOEBEL[id][0]); else b.setAttribute("aria-label", id === "🥔" ? "Capybara" : id);
+      s.textContent = da ? (drin ? "✓" : "") : "🪙 " + MOEBEL[id][1]; b.append(n, s);
+      b.onclick = () => { hNotiz = ""; if (!da) { hWahl = id; return zeigHeim() } hWahl = null; drin ? raeumeWeg(id) : stelleHin(id) };
+      return b;
+    }));
+  }
+  $("hhinweis").textContent = !hModus || stil ? "" : tiere && !sticker.size ? t.leer : t.hinweis;
+  const zu = stil && gesperrteWahl();
+  $("hkauf").hidden = !zu && !hWahl; if (zu) $("hkauf").textContent = pt().kaufe(dingName(zu[1]), zu[1][4]); else if (hWahl) $("hkauf").textContent = pt().kaufe(sprachTeil(MOEBEL[hWahl][0]), MOEBEL[hWahl][1]);
+  $("hweg").hidden = !hModus || stil || !hGewaehlt || hGewaehlt === "ich"; $("hweg").textContent = t.weg; $("hmeldung").textContent = hNotiz;
+  gezeichnet = zustand();
 }
+// Öffnet das Pult zum Anziehen, für Möbel oder Tiere. null = nur ansehen
+function bearbeite(modus, id = null) { hModus = modus; hWahl = null; hGewaehlt = id; hNotiz = ""; probe = { ...avatar }; zeigHeim(); $("hliste").scrollLeft = 0 }
 function stelleHin(id) {
   if (raum.length >= HOECHSTENS) { hNotiz = ht().voll; return zeigHeim() }
-  const l = lageVon(id); raum.push([id, ...klemme(id, 60 + Math.random() * 240, l === "wand" ? 60 + Math.random() * 110 : l === "flach" ? 350 : 290 + Math.random() * 90)]);
-  hGewaehlt = id; Musik.klang("leg"); sichereHeim(); zeigHeim(); $("heim").scrollTo({ top: 0, behavior: ruhig() ? "auto" : "smooth" });
+  const l = lageVon(id); raum.push([id, ...klemme(id, 60 + Math.random() * 240, l === "wand" ? 80 + Math.random() * 150 : l === "flach" ? 440 : 350 + Math.random() * 120)]);
+  hGewaehlt = id; Musik.klang("leg"); sichereHeim(); zeigHeim();
 }
 function raeumeWeg(id) { raum = raum.filter(r => r[0] !== id); hGewaehlt = null; Musik.klang("nimm"); sichereHeim(); zeigHeim() }
 $("hkauf").onclick = () => {
-  const id = hWahl, preis = MOEBEL[id][1];
-  if (hatMoebel(id)) return;
+  const zu = hModus === "stil" && gesperrteWahl();
+  if (zu) { const [k, d] = zu; hNotiz = kaufeDing(k, d) ? pt().gekauft(dingName(d)) : pt().zuwenig(d[4] - muenzen); return zeigHeim() }
+  const id = hWahl; if (!id || hatMoebel(id)) return;
+  const preis = MOEBEL[id][1];
   if (muenzen < preis) { hNotiz = pt().zuwenig(preis - muenzen); return zeigHeim() }
   muenzen -= preis; moebel.add(id); hWahl = null; sichere(); Musik.klang("geschenk"); regen(14, ["🪙", "✨"]); stelleHin(id); sichereHeim(); zeig();
 };
 $("hweg").onclick = () => hGewaehlt && raeumeWeg(hGewaehlt);
-// Ziehen mit Finger oder Maus
+$("hfertig").onclick = () => bearbeite(null);
+// Beim Ansehen: Figur antippen zum Anziehen, Sachen antippen zum Umstellen
+$("hraum").addEventListener("click", e => {
+  const id = e.target.closest(".ding")?.dataset.id;
+  if (!id || hModus) return;
+  Musik.klang("kicher"); id === "ich" ? bearbeite("stil") : bearbeite(istTier(id) ? "tiere" : "moebel", id);
+});
+// Ziehen mit Finger oder Maus, nur bei Möbeln und Tieren. Sonst gehört das Wischen dem Seitenwechsel.
 let zug = null;
-const imRaum = e => { const r = $("hraum").firstChild.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 360, (e.clientY - r.top) / r.height * 400] };
+const imRaum = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($("hraum").firstElementChild.getScreenCTM().inverse()); return [p.x, p.y] };
 $("hraum").addEventListener("pointerdown", e => {
+  if (!hModus || hModus === "stil" || zug) return;
   const g = e.target.closest(".ding"); if (!g) { if (hGewaehlt) { hGewaehlt = null; zeigHeim() } return }
   const r = raum.find(r => r[0] === g.dataset.id), [x, y] = imRaum(e);
   zug = { g, r, dx: r[1] - x, dy: r[2] - y, weit: false, id: e.pointerId }; $("hraum").setPointerCapture(e.pointerId); g.classList.add("an"); Musik.klang("nimm");
@@ -178,18 +265,16 @@ $("hraum").addEventListener("pointerdown", e => {
 $("hraum").addEventListener("pointermove", e => {
   if (!zug || e.pointerId !== zug.id) return;
   const [x, y] = imRaum(e), n = klemme(zug.r[0], x + zug.dx, y + zug.dy);
-  zug.r[1] = n[0]; zug.r[2] = n[1]; zug.weit = true; zug.g.setAttribute("transform", `translate(${n[0]} ${n[1]})`);
+  zug.r[1] = n[0]; zug.r[2] = n[1]; zug.weit = true; zug.g.setAttribute("transform", lage(zug.r));
 });
 for (const art of ["pointerup", "pointercancel"]) $("hraum").addEventListener(art, e => {
   if (!zug || e.pointerId !== zug.id) return;
   hGewaehlt = zug.r[0]; if (zug.weit) Musik.klang("leg"); zug = null; sichereHeim(); zeigHeim();
 });
-$("heimauf").onclick = () => { hGewaehlt = hWahl = null; hNotiz = ""; hTab = 0; zeigHeim(); $("heim").showModal(); $("heim").scrollTop = 0 };
-$("hzu").onclick = () => $("heim").close();
 
 // ---------- Figuren im Hintergrund kitzeln ----------
 document.addEventListener("pointerdown", e => {
-  if (!$("start").hidden || e.target.closest("button,dialog,#menue,.fach") || document.querySelector("dialog[open]")) return;
+  if (!$("start").hidden || e.target.closest("button,dialog,#menue,.fach,#heim,#leiste") || document.querySelector("dialog[open]")) return;
   const w = [...document.querySelectorAll("#szene .unten .wipp .wipp")].reverse().find(w => { const r = w.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom });
   if (!w) return;
   Musik.klang("kicher"); brumm(15);
@@ -205,7 +290,7 @@ document.addEventListener("pointerdown", e => {
 // Leben im Bild: ab und zu blinzelt jemand, im Zimmer hüpft ein Tierfreund. Nur kurze Bewegungen, damit das Handy dazwischen Pause hat.
 setInterval(() => {
   if (document.hidden || ruhig() || zug) return;
-  const offen = [...document.querySelectorAll("dialog[open]")].at(-1), wer = q => { const a = (offen ?? document).querySelectorAll(q); return a[Math.random() * a.length | 0] };
+  const offen = [...document.querySelectorAll("dialog[open]")].at(-1), wer = q => { const a = (offen ?? $(seite ? "heim" : "spiel")).querySelectorAll(q); return a[Math.random() * a.length | 0] };
   for (let i = 0; i < 2; i++) wer(".blinzel,.blinzel2")?.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)" }, { transform: "scaleY(1)" }], 180);
-  if (offen === $("heim")) wer("#hraum .atmet")?.animate([{ transform: "scale(1)" }, { transform: "scale(1.06,.9)", offset: .25 }, { transform: "translateY(-12px) scale(.97,1.05)", offset: .55 }, { transform: "scale(1.04,.95)", offset: .85 }, { transform: "scale(1)" }], { duration: 550, easing: "ease-in-out" });
+  if (!offen && seite) wer("#hraum .atmet")?.animate([{ transform: "scale(1)" }, { transform: "scale(1.06,.9)", offset: .25 }, { transform: "translateY(-12px) scale(.97,1.05)", offset: .55 }, { transform: "scale(1.04,.95)", offset: .85 }, { transform: "scale(1)" }], { duration: 550, easing: "ease-in-out" });
 }, 1100);

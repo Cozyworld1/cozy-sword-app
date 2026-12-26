@@ -195,12 +195,16 @@ function mische() {
   anfang = b; stelle(); plan = p;
   setTimeout(() => bereite(level), 1500);
 }
+// Allererstes Level: die ersten drei Züge zeigt das Spiel kostenlos vor
+const ANFANG = { de: "Tippe erst auf das eine, dann auf das andere markierte Fach. Gleiche kommen zusammen!", pl: "Dotknij najpierw jednej, potem drugiej zaznaczonej przegródki. Łącz takie same!", en: "Tap one marked shelf, then the other. Put matching ones together!", fr: "Touche une case marquée, puis l'autre. Mets ensemble les mêmes !" };
+for (const l in ANFANG) TEXTE[l].anfang = ANFANG[l];
+function zeigAnfang() { if (level === 1 && zuege < 3 && !ende() && (plan ??= loese(f))?.length) { tippZug = plan[0]; meldung = "anfang" } }
 const ansageText = () => {
   const t = TEXTE[lang].ansage[regel.art], x = regel.bombe && figuren()[regel.bombe.sorte];
   return typeof t !== "function" ? t : regel.bombe ? t(x, regel.bombe.bis + extra) : t(maxZuege());
 };
 function sageAn() {
-  if (!$("start").hidden) return;
+  if (!$("start").hidden || seite) return;
   const a = $("ansage"); a.textContent = ansageText(); a.classList.remove("an"); void a.offsetWidth; a.classList.add("an");
 }
 
@@ -274,7 +278,7 @@ let ergebnisUhr = 0, lohn = [];
 // Öffnet nach kurzer Pause das passende Fenster, damit man die Animation noch sieht
 function pruefeEnde(ms = 900) {
   clearTimeout(ergebnisUhr);
-  if (ende() && $("start").hidden) ergebnisUhr = setTimeout(() => { if (ende()) { zeigErgebnis(); if (!$("ergebnis").open) $("ergebnis").showModal() } }, ms);
+  if (ende() && $("start").hidden) ergebnisUhr = setTimeout(() => { if (ende() && seite) angesagt = false; else if (ende()) { zeigErgebnis(); if (!$("ergebnis").open) $("ergebnis").showModal() } }, ms);
 }
 function zeigErgebnis(notiz = "") {
   const e = ende(), t = TEXTE[lang], sieg = e === "sieg", wf = werbefrei();
@@ -390,7 +394,7 @@ function zeig() {
   $("meldung").textContent = meldung ? t[meldung] : "";
   $("zurueck").disabled = !alt.length || !zurueckRest || !!e; $("nochmal").disabled = !alt.length; $("hilfe").disabled = !!e;
   $("muenzen").textContent = "🪙 " + muenzen; $("boerse").setAttribute("aria-label", pt().markt + ", " + pt().stand(muenzen));
-  zeigIch(); zeigLaden(); zeigHeimKnoepfe();
+  zeigLaden(); zeigHeimKnoepfe();
   if ($("ergebnis").open) zeigErgebnis();
 }
 // Lässt die verschobenen Figuren im Bogen von Fach zu Fach hüpfen
@@ -466,7 +470,7 @@ function tippe(i) {
   else if (voll) { Musik.klang("fach"); brumm(40) }
   else { Musik.klang("leg"); brumm(15) }
   if (!e && !zuegeVon(f).length) meldung = "fest";
-  sichere(); zeig(); huepfe(von);
+  zeigAnfang(); sichere(); zeig(); huepfe(von);
   if (voll) { const r = $("brett").children[i].getBoundingClientRect(); lobe(r, figuren()[x]) }
   if (sperreVorher >= 0 && gesperrtesFach(f, regel.schloss) < 0) { $("brett").lastElementChild.classList.add("auf"); Musik.klang("geschenk") }
   pruefeEnde(e === "sieg" ? 1300 : 900);
@@ -557,7 +561,7 @@ $("los").onclick = () => {
   const h = new Date().getHours();
   if (h >= 22 || h < 5) meldung = "nacht";
   zeig();
-  const los = () => { sageAn(); pruefeTag(); pruefeEnde(300) };
+  const los = pruefeTag; // Level-Ansage und Ergebnis kommen, sobald man zum Spiel wischt
   if (lies("profil")) los(); else { nachProfil = los; oeffneProfil() }
 };
 document.addEventListener("visibilitychange", () => document.hidden ? Musik.pause() : Musik.weiter());

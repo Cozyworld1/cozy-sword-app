@@ -8,6 +8,8 @@
 - Eigenes Zimmer: 21 Möbel und Deko zum Kaufen mit Münzen, frei verschiebbar
 - Sticker-Album mit Überraschungstüten. **Verkaufe die Tüten nie für Geld oder Münzen:** Zufallskäufe können die Altersfreigabe erhöhen und sind in manchen Ländern verboten
 - Drei Tagesaufgaben
+- Zwei Seiten zum Wischen: links dein Zuhause (dort startet die App), rechts das Spiel
+- Im Ordner `store/`: Titelbild, je 6 Bilder auf Deutsch und Englisch und die Texte für die Store-Seite. Das App-Symbol liegt in `icons/play-store-512.png`
 - 3 Level frei, danach ein Belohnungsvideo für 3 weitere
 - „No Ads“ als einmaliger Kauf für 1,99 €, mit Wiederherstellen und Rücknahme bei Erstattung
 - Vier Münzpakete als Käufe. Jede Zahlung wird genau einmal gutgeschrieben, auch nach einem Absturz
