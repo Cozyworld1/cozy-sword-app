@@ -2,11 +2,12 @@
   "name": "[BITTE VOR- UND NACHNAMEN EINTRAGEN]",
   "strasse": "[BITTE STRASSE UND HAUSNUMMER EINTRAGEN]",
   "ort": "[BITTE PLZ, ORT UND LAND EINTRAGEN]",
-  "email": "[BITTE E-MAIL EINTRAGEN]",
+  "email": "hallo@plumpaw.app",
   "kontakt2": "[BITTE TELEFON ODER ZWEITEN KONTAKTWEG EINTRAGEN]",
   "ustId": "",
   "stand": "[BITTE DATUM EINTRAGEN]",
   "hoster": "GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA)",
+  "domain": "plumpaw.app",
   "playStoreLink": "",
   "admobPublisherId": ""
 }

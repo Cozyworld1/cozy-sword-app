@@ -43,6 +43,7 @@ raus("privacy.html", seite("Privacy | Plumpaw", "Privacy policy for Plumpaw and 
 <h2>Purchases</h2><p>Google Play handles all payments. We never see card or bank details. The app only asks Google Play whether a purchase exists.</p>
 <h2>This website</h2><p>This website sets no cookies and uses no analytics. It is hosted by ${e(a.hoster)}. The host processes technical data such as your IP address to deliver and protect the site. If you email us, we use your details only to reply.</p>
 <h2>Your rights</h2><p>You have the right to access, correct, delete, restrict and transfer your data, and to object to its use. You can also complain to a data protection authority.</p></div>`, "en"));
+if (a.domain) raus("CNAME", a.domain + "\n"); // sagt GitHub, unter welcher Adresse die Seite läuft
 if (a.admobPublisherId) raus("app-ads.txt", `google.com, ${a.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`);
 for (const [von, nach] of [["website/seite.css", "seite.css"], ["studio/plumpaw.svg", "plumpaw.svg"], ["store/de-1.png", "bild-1.png"], ["store/de-2.png", "bild-2.png"], ["node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2", "titel.woff2"], ["node_modules/@fontsource/nunito/files/nunito-latin-600-normal.woff2", "text.woff2"]]) copyFileSync(von, ziel + nach);
 const offen = ["index", "datenschutz", "impressum", "nutzung", "privacy"].filter(n => readFileSync(ziel + n + ".html", "utf8").includes("[BITTE"));
