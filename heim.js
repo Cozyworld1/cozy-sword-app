@@ -163,7 +163,7 @@ seitenLage(); document.body.classList.add("daheim"); zeigSeite(1, true);
 let angesagt = false;
 function spielDa() { if (angesagt) return; angesagt = true; zeigAnfang(); if (tippZug) zeig(); else sageAn(); pruefeEnde(300) }
 // Zurück-Taste am Handy: erst Fenster schließen, dann Bearbeiten beenden, dann nach Hause. false = App verlassen
-window.SnoozyZurueck = () => {
+window.DozyZurueck = () => {
   const d = [...document.querySelectorAll("dialog[open]")].at(-1);
   if (d) { if (d.dispatchEvent(new Event("cancel", { cancelable: true }))) d.close(); return true }
   if (!$("menue").hidden) { $("menue").hidden = true; return true }

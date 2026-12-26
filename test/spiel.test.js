@@ -141,7 +141,7 @@ test("Wischen: Zuhause links, Spiel rechts, im Bearbeiten verschiebt der Finger 
   await p.tap("#hfertig"); await wisch(330, 200, 60, 200); assert.equal(await wert(p, "seite"), 0); assert.deepEqual(fehler, []); await c.close();
 });
 test("Zurück-Taste: Fenster zu, dann nach Hause, dann App verlassen", async () => {
-  const { p, fehler } = await start(NATIV); const z = () => wert(p, "SnoozyZurueck()");
+  const { p, fehler } = await start(NATIV); const z = () => wert(p, "DozyZurueck()");
   await p.click("#boerse"); assert.equal(await z(), true); assert.equal(await p.locator("dialog[open]").count(), 0);
   assert.equal(await z(), true); await p.waitForFunction(() => seite === 1); await wert(p, "bearbeite('stil')"); assert.equal(await z(), true); assert.equal(await wert(p, "hModus"), null); assert.equal(await z(), false); assert.deepEqual(fehler, []);
 });

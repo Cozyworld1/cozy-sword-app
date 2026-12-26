@@ -1,6 +1,6 @@
 # cozy-sword-app
 
-Snoozy Sort: ein gemütliches Sortier-Puzzle für Android und den Browser.
+Dozy Sort: ein gemütliches Sortier-Puzzle für Android und den Browser.
 
 - `index.html`, `stil.css`: Seite und Aussehen, direkt im Browser spielbar
 - `spiel.js`: Level, Regeln, Serien, Tipps

@@ -152,6 +152,6 @@ App.addListener("resume", () => {
   if (!Object.keys(nativ.preise).length) ladePaketPreise().catch(() => {});
 });
 // Zurück-Taste: erst Fenster schließen, dann nach Hause, dann App in den Hintergrund
-App.addListener("backButton", () => { if (!window.SnoozyZurueck?.()) App.minimizeApp() });
+App.addListener("backButton", () => { if (!window.DozyZurueck?.()) App.minimizeApp() });
 window.CozyNativ = nativ;
 start();

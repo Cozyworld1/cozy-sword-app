@@ -1,4 +1,4 @@
-package app.snoozysort.game;
+package app.dozysort.game;
 
 import com.getcapacitor.BridgeActivity;
 

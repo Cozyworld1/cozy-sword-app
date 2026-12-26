@@ -1,4 +1,4 @@
-# Snoozy Sort: So kommt die App in den Play Store
+# Dozy Sort: So kommt die App in den Play Store
 
 ## Was schon fertig ist
 - Endlose Level, 20 gemalte Welten mit eigener Musik, 4 Sprachen
@@ -24,7 +24,7 @@ Belohnungsvideos dürfen nur laufen, wenn der Spieler selbst auf „Video ansehe
 **Wichtig:** Klick nie auf deine eigene echte Werbung. Google kann dafür dein Konto sperren.
 
 ## Was nur du machen kannst
-1. **Namen prüfen.** „Cozy Sort“ war schon vergeben, deshalb heißt das Spiel jetzt „Snoozy Sort“. Ich habe kein anderes Spiel mit diesem Namen gefunden, eine Markenprüfung ist das aber nicht. Schau vor dem Start beim [DPMA](https://register.dpma.de) und beim [EUIPO](https://euipo.europa.eu) nach.
+1. **Name.** Das Spiel heißt „Dozy Sort“. Im DPMA-Register (deutsche, EU- und internationale Marken) gab es am 26.12.2026 keinen „Dozy“-Treffer in den Klassen 9, 41 und 42. „Snoozy“ und „Snoozi“ sind dort mehrfach geschützt. Eine Anwältin oder ein Anwalt für Markenrecht kann das verbindlich prüfen.
 2. **Gewerbe anmelden** und das Finanzamt nach Kleinunternehmerregelung und USt-IdNr. fragen.
 3. **Google Play Console** öffnen: einmalig 25 $. Für Geld brauchst du dort ein Zahlungsprofil. Bei Apps mit Verkäufen kann deine Anschrift öffentlich sichtbar sein.
 4. **Produkte anlegen:** fünf einmalige Produkte. `no_ads` für 1,99 €, `muenzen_200` für 1,99 €, `muenzen_600` für 3,99 €, `muenzen_1300` für 6,99 €, `muenzen_2800` für 11,99 €. Die App zeigt die Preise an, die du dort einträgst. Änderst du sie, passt „50 % mehr“ im Shop eventuell nicht mehr.
@@ -125,7 +125,7 @@ npm run android:test          # Test-App mit Test-Werbung
 npm run android:release       # Fassung für den Play Store
 ```
 
-Die Release-Fassung bricht ab, solange IDs oder Datenschutz-Angaben fehlen. Zum Signieren `android/keystore.properties` mit `storeFile`, `storePassword`, `keyAlias` und `keyPassword` anlegen. Die App-ID `app.snoozysort.game` lässt sich nach der ersten Veröffentlichung nicht mehr ändern. Für iPhone braucht es zusätzlich einen Mac, 99 $ im Jahr und Anpassungen am Kauf-Code.
+Die Release-Fassung bricht ab, solange IDs oder Datenschutz-Angaben fehlen. Zum Signieren `android/keystore.properties` mit `storeFile`, `storePassword`, `keyAlias` und `keyPassword` anlegen. Die App-ID `app.dozysort.game` lässt sich nach der ersten Veröffentlichung nicht mehr ändern. Für iPhone braucht es zusätzlich einen Mac, 99 $ im Jahr und Anpassungen am Kauf-Code.
 
 ## Quellen
 - [Google-Play-Gebühren im EWR](https://support.google.com/googleplay/android-developer/answer/14659200)

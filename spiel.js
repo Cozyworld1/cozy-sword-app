@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const HOEHE = 4; // Figuren pro Fach
-const NAME = "Snoozy Sort";
+const NAME = "Dozy Sort";
 const KATZEN = "😺 😻 🙀 😹 😼 😽".split(" ");
 const BUNT = ["#eea79d", "#efc08a", "#f2df97", "#b5d09a", "#a6cbdb", "#c9b0db"];
 

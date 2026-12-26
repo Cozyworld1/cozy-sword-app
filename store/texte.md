@@ -1,12 +1,12 @@
 # Texte für die Store-Seite
 
 ## Deutsch
-**App-Name (höchstens 30 Zeichen):** Snoozy Sort: Süßes Puzzle
+**App-Name (höchstens 30 Zeichen):** Dozy Sort: Süßes Puzzle
 
 **Kurzbeschreibung (höchstens 80 Zeichen):** Sortiere süße Tiere, richte dein Zimmer ein und sammle Sticker. Ganz gemütlich!
 
 **Beschreibung:**
-Mach es dir gemütlich! In Snoozy Sort sortierst du süße Tiere und Leckereien, bis jedes Fach nur eine Sorte hat. Mit jedem Level verdienst du Münzen für dein eigenes kleines Zuhause.
+Mach es dir gemütlich! In Dozy Sort sortierst du süße Tiere und Leckereien, bis jedes Fach nur eine Sorte hat. Mit jedem Level verdienst du Münzen für dein eigenes kleines Zuhause.
 
 🧩 Endlose Level: mal entspannt, mal mit Schlössern, Bomben und Boss-Leveln
 🏠 Dein Zuhause: Möbel, Deko und Tierfreunde frei hinstellen
@@ -18,12 +18,12 @@ Mach es dir gemütlich! In Snoozy Sort sortierst du süße Tiere und Leckereien,
 Das Spiel ist kostenlos und enthält Werbung sowie freiwillige Käufe. Alle drei Level schaltet ein kurzes Video die nächsten frei. Mit „No Ads“ spielst du ohne Werbung.
 
 ## English
-**App name:** Snoozy Sort: Cute Puzzle
+**App name:** Dozy Sort: Cute Puzzle
 
 **Short description:** Sort cute animals, decorate your room and collect stickers. So cosy!
 
 **Description:**
-Get cosy! In Snoozy Sort you sort cute animals and treats until every shelf holds just one kind. Every level earns you coins for your own little home.
+Get cosy! In Dozy Sort you sort cute animals and treats until every shelf holds just one kind. Every level earns you coins for your own little home.
 
 🧩 Endless levels: some relaxed, some with locks, bombs and boss levels
 🏠 Your home: place furniture, decorations and animal friends anywhere
