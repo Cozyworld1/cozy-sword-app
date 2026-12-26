@@ -28,7 +28,7 @@ raus("index.html", seite("Plumpaw: gemütliche Spiele", "Plumpaw macht süße, g
 <section class="mail"><h2>Schreib uns</h2><p>Fragen, Ideen oder ein Fehler im Spiel? ${mail}</p></section>`));
 // Die Rechtstexte kommen aus der App, damit beide Stellen immer gleich sind
 const fuell = t => t.replace("[BITTE VOR- UND NACHNAMEN ODER FIRMA EINTRAGEN]<br>[BITTE STRASSE UND HAUSNUMMER EINTRAGEN, KEIN POSTFACH]<br>[BITTE PLZ, ORT UND LAND EINTRAGEN]", adresse).replace("[BITTE NAMEN ODER FIRMA EINTRAGEN]<br>[BITTE ANSCHRIFT EINTRAGEN]", adresse)
-  .replaceAll("[BITTE E-MAIL EINTRAGEN]", mail).replace("<br>Telefon oder zweiter schneller Kontaktweg: [BITTE EINTRAGEN]", a.kontakt2 ? "<br>Zweiter Kontaktweg: " + e(a.kontakt2) : "").replaceAll("[BITTE DATUM EINTRAGEN]", e(a.stand))
+  .replaceAll("[BITTE E-MAIL EINTRAGEN]", mail).replace("<br>Telefon oder zweiter schneller Kontaktweg: [BITTE EINTRAGEN]", a.kontakt2 ? "<br>Telefon: " + e(a.kontakt2) : "").replaceAll("[BITTE DATUM EINTRAGEN]", e(a.stand))
   .replace(/<h2>Umsatzsteuer<\/h2>\n<p>[^\n]*<\/p>\n/, a.ustId ? `<h2>Umsatzsteuer</h2>\n<p>Umsatzsteuer-Identifikationsnummer: ${e(a.ustId)}</p>\n` : "");
 const website = `<h2>Diese Website</h2>\n<p>Diese Website setzt keine Cookies und nutzt keine Analyse-Dienste. Sie liegt bei ${e(a.hoster)}. Beim Aufruf verarbeitet der Anbieter technisch nötige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 f DSGVO). Daten können dabei auch in die USA übertragen werden.</p>\n<p>Wenn du uns eine E-Mail schreibst, nutzen wir deine Angaben nur, um dir zu antworten.</p>\n`;
 for (const [n, titel] of [["datenschutz", "Datenschutz"], ["impressum", "Impressum"], ["nutzung", "Nutzungsbedingungen"]]) {
