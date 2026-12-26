@@ -1,9 +1,13 @@
-# Cozy Sort: So kommt die App in den Play Store
+# Snoozy Sort: So kommt die App in den Play Store
 
 ## Was schon fertig ist
-- Spiel mit 6 gemalten Welten, 4 Sprachen, Tipp, Neustart und gespeichertem Spielstand
+- Endlose Level, 20 gemalte Welten mit eigener Musik, 4 Sprachen
+- Hindernisse, an denen man scheitern kann: Zuglimit, Bomben, Schlösser, verdeckte Figuren, Boss alle 10 Level
+- Siegesserie, Tagesserie, Sterne, Tipps und Rettung
+- Avatar mit Freischaltungen, Profilname, Münzen und Shop
 - 3 Level frei, danach ein Belohnungsvideo für 3 weitere
 - „No Ads“ als einmaliger Kauf für 1,99 €, mit Wiederherstellen und Rücknahme bei Erstattung
+- Vier Münzpakete als Käufe. Jede Zahlung wird genau einmal gutgeschrieben, auch nach einem Absturz
 - Einwilligungsabfrage für Werbung (in der EU Pflicht)
 - Schutzmaßnahmen (siehe unten) und automatische Tests
 
@@ -15,10 +19,10 @@ Belohnungsvideos dürfen nur laufen, wenn der Spieler selbst auf „Video ansehe
 **Wichtig:** Klick nie auf deine eigene echte Werbung. Google kann dafür dein Konto sperren.
 
 ## Was nur du machen kannst
-1. **Namen klären.** „Cozy Sort“ heißen schon mindestens zwei andere Spiele (Hitapps und Matchala Games). Such dir am besten einen eigenen Namen.
+1. **Namen prüfen.** „Cozy Sort“ war schon vergeben, deshalb heißt das Spiel jetzt „Snoozy Sort“. Ich habe kein anderes Spiel mit diesem Namen gefunden, eine Markenprüfung ist das aber nicht. Schau vor dem Start beim [DPMA](https://register.dpma.de) und beim [EUIPO](https://euipo.europa.eu) nach.
 2. **Gewerbe anmelden** und das Finanzamt nach Kleinunternehmerregelung und USt-IdNr. fragen.
 3. **Google Play Console** öffnen: einmalig 25 $. Für Geld brauchst du dort ein Zahlungsprofil. Bei Apps mit Verkäufen kann deine Anschrift öffentlich sichtbar sein.
-4. **Produkt anlegen:** Einmaliges Produkt mit der ID `no_ads`, Preis 1,99 €.
+4. **Produkte anlegen:** fünf einmalige Produkte. `no_ads` für 1,99 €, `muenzen_200` für 1,99 €, `muenzen_600` für 3,99 €, `muenzen_1300` für 6,99 €, `muenzen_2800` für 11,99 €. Die App zeigt die Preise an, die du dort einträgst. Änderst du sie, passt „50 % mehr“ im Shop eventuell nicht mehr.
 5. **AdMob-Konto** öffnen, App anlegen und einen Anzeigenblock „Mit Prämie“ (Rewarded) erstellen. Unter „Datenschutz und Mitteilungen“ die DSGVO-Mitteilung einschalten.
 6. Beide AdMob-IDs in `config.json` eintragen.
 7. In `datenschutz.html`, `impressum.html` und `nutzung.html` alle `[BITTE …]`-Stellen ausfüllen. Die Datenschutzseite muss auch im Internet stehen, dazu die Datei `app-ads.txt` von AdMob. Eine kleine kostenlose Website reicht.
@@ -76,6 +80,27 @@ Berechnet Google die Gebühr auf den Preis mit Mehrwertsteuer, sind es 1,37 € 
 
 AdMob zahlt erst ab 70 € Guthaben aus. Diese Rechnung ersetzt keine Steuerberatung.
 
+## Münzen
+Pro Level gibt es 5 Münzen, dazu 2 je Stern und 15 extra für einen Boss, also meist rund 10. Ein Video bringt 15. Sachen kosten 80 bis 900 Münzen: Die günstigste schafft man in etwa 8 Leveln, die Goldkrone in etwa 80.
+
+| Paket | Preis | Münzen pro Euro | Auszahlung an dich |
+|---|---|---|---|
+| 200 | 1,99 € | 101 | 1,42 € |
+| 600 | 3,99 € | 150 (50 % mehr) | 2,85 € |
+| 1300 | 6,99 € | 186 (85 % mehr) | 4,99 € |
+| 2800 | 11,99 € | 234 (über 130 % mehr) | 8,56 € |
+
+**Vor dem Start prüfen lassen:** Für Spielwährungen gibt es in der EU strengere Verbraucherregeln, zum Beispiel zu klaren Preisen in Euro und zum Widerruf. Sprich das zusammen mit den Rechtstexten an.
+
+Die Münzen liegen nur auf dem Handy. Wer die App-Daten löscht, verliert sie, und Bastler können sie fälschen. Das ändert sich erst mit einem Server.
+
+## Online-Rangliste (späterer Schritt)
+Der Platz dafür ist im Profil schon da und sagt ehrlich, dass sie noch nicht gestartet ist. Nötig sind dann:
+- ein Server mit Datenbank, der jedem Spieler eine eindeutige Nummer wie #20 gibt
+- eine Prüfung der gemeldeten Level, damit niemand schummelt
+- ein Filter und eine Meldefunktion für Namen
+- neue Angaben in Datenschutz und Datensicherheit, dazu das Löschen des Kontos auf Wunsch
+
 ## Schutz
 - Die App lädt keinen fremden Programmcode. Eingeschleuste Skripte werden gesperrt.
 - Nur verschlüsselte Verbindungen.
@@ -95,7 +120,7 @@ npm run android:test          # Test-App mit Test-Werbung
 npm run android:release       # Fassung für den Play Store
 ```
 
-Die Release-Fassung bricht ab, solange IDs oder Datenschutz-Angaben fehlen. Zum Signieren `android/keystore.properties` mit `storeFile`, `storePassword`, `keyAlias` und `keyPassword` anlegen. Die App-ID `app.cozysort.puzzle` lässt sich nach der ersten Veröffentlichung nicht mehr ändern. Für iPhone braucht es zusätzlich einen Mac, 99 $ im Jahr und Anpassungen am Kauf-Code.
+Die Release-Fassung bricht ab, solange IDs oder Datenschutz-Angaben fehlen. Zum Signieren `android/keystore.properties` mit `storeFile`, `storePassword`, `keyAlias` und `keyPassword` anlegen. Die App-ID `app.snoozysort.game` lässt sich nach der ersten Veröffentlichung nicht mehr ändern. Für iPhone braucht es zusätzlich einen Mac, 99 $ im Jahr und Anpassungen am Kauf-Code.
 
 ## Quellen
 - [Google-Play-Gebühren im EWR](https://support.google.com/googleplay/android-developer/answer/14659200)

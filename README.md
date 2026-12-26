@@ -1,9 +1,13 @@
 # cozy-sword-app
 
-Cozy Sort: ein gemütliches Sortier-Puzzle für Android und den Browser.
+Snoozy Sort: ein gemütliches Sortier-Puzzle für Android und den Browser.
 
-- `index.html`: das ganze Spiel, direkt im Browser spielbar
-- `src/nativ.js`: Werbung (AdMob) und Kauf „No Ads“ in der Android-App
+- `index.html`, `stil.css`: Seite und Aussehen, direkt im Browser spielbar
+- `spiel.js`: Level, Regeln, Serien, Tipps
+- `tiere.js`, `welten.js`: gezeichnete Tiere und die 20 Welten
+- `avatar.js`, `profil.js`: Avatar, Profil, Münzen, Shop
+- `musik.js`: Musik und Klänge
+- `src/nativ.js`: Werbung (AdMob) und Käufe in der Android-App
 - `android/`: Android-Projekt (Capacitor)
 - `test/`: automatische Tests
 

@@ -1,6 +1,6 @@
 {
-  "appId": "app.cozysort.puzzle",
-  "appName": "Cozy Sort",
+  "appId": "app.snoozysort.game",
+  "appName": "Snoozy Sort",
   "webDir": "www",
   "loggingBehavior": "debug",
   "android": {"allowMixedContent": false, "minWebViewVersion": 92},

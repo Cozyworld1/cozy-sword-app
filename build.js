@@ -1,6 +1,6 @@
 // Baut www/ für die Android-App. "test" nutzt Googles Test-Werbung, "release" deine echten IDs aus config.json.
 import { build } from "esbuild";
-import { readFileSync as lies, writeFileSync as schreib, mkdirSync, rmSync, copyFileSync } from "node:fs";
+import { readFileSync as lies, writeFileSync as schreib, mkdirSync, rmSync, copyFileSync, cpSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
@@ -27,25 +27,23 @@ const fonts = [
     font("@fontsource/nunito", `nunito-${t}-${g}-normal.woff2`, `Nunito ${t}`, g))),
   font("@fontsource/bricolage-grotesque", "bricolage-grotesque-latin-800-normal.woff2", "Bricolage Grotesque", 800)].join("\n");
 
-// Skript in eine eigene Datei, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
-let html = lies("index.html", "utf8");
-const skript = html.match(/<script>\n([\s\S]*?)<\/script>/);
-if (!skript) throw new Error("Skript in index.html nicht gefunden");
-schreib("www/spiel.js", `"use strict";\n${skript[1]}`);
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
-html = html.replace(skript[0], () => `<script src="nativ.js"></script>\n<script src="spiel.js"></script>`)
-  .replace(/<link href="https:\/\/fonts[^>]*>\n/, "")
-  .replace("<style>", () => `<style>\n${fonts}`)
-  .replaceAll('"Nunito"', '"Nunito latin","Nunito latin-ext"')
+// Alles liegt in eigenen Dateien, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
+for (const d of ["tiere.js", "welten.js", "musik.js", "avatar.js", "spiel.js", "profil.js"]) copyFileSync(d, "www/" + d);
+if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true });
+const schrift = t => t.replaceAll('"Nunito"', '"Nunito latin","Nunito latin-ext"');
+schreib("www/stil.css", fonts + "\n" + schrift(lies("stil.css", "utf8")));
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
+const html = lies("index.html", "utf8").replace(/<link href="https:\/\/fonts[^>]*>\n/, "")
+  .replace('<script src="tiere.js">', '<script src="nativ.js"></script>\n<script src="tiere.js">')
   .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">`);
-if (/(src|href)="https?:/.test(html)) throw new Error("index.html lädt noch etwas aus dem Internet");
+if (/(src|href)="https?:|<script>/.test(html) || !html.includes("nativ.js")) throw new Error("index.html lädt etwas aus dem Internet oder enthält Skript");
 schreib("www/index.html", html);
 for (const s of RECHT) copyFileSync(s, "www/" + s);
 
 await build({
   entryPoints: ["src/nativ.js"], outfile: "www/nativ.js", bundle: true, format: "iife", target: "chrome92", minify: release,
   define: {
-    __PRODUKT__: JSON.stringify(c.produkt), __TEST__: String(!release),
+    __PAKETE__: JSON.stringify(c.muenzpakete), __PRODUKT__: JSON.stringify(c.produkt), __TEST__: String(!release),
     __VIDEO_ID__: JSON.stringify(release ? c.admobVideoId : "ca-app-pub-3940256099942544/5224354917"),
   },
 });

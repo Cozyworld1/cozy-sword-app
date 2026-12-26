@@ -1,5 +1,5 @@
 // Spielt die gebaute App (www/) mit Sicherheitsregeln im echten Browser durch
-import { test, before, after } from "node:test";
+import { test as t, describe, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
@@ -10,52 +10,61 @@ before(async () => {
   srv = createServer((q, a) => {
     const p = q.url === "/" ? "/index.html" : q.url;
     if (p === "/nativ.js") return a.setHeader("content-type", "text/javascript"), a.end("");
-    try { a.setHeader("content-type", p.endsWith("js") ? "text/javascript" : p.endsWith("html") ? "text/html" : "font/woff2"); a.end(readFileSync("www" + p)) } catch { a.statusCode = 404; a.end() }
+    try { a.setHeader("content-type", p.endsWith("js") ? "text/javascript" : p.endsWith("html") ? "text/html" : p.endsWith("css") ? "text/css" : "font/woff2"); a.end(readFileSync("www" + p)) } catch { a.statusCode = 404; a.end() }
   }).listen(0);
   url = `http://localhost:${srv.address().port}/`; b = await chromium.launch();
 });
 after(async () => { await b.close(); srv.close() });
-async function start(nativ) {
-  const c = await b.newContext({ viewport: { width: 390, height: 844 }, locale: "de-DE" }), p = await c.newPage(), fehler = [];
+
+// neu = true: allererster Start mit Avatar-Fenster und Tagesgeschenk
+async function start(nativ, { neu = false, bewegt = false, breite = 390, vorher = "" } = {}) {
+  const c = await b.newContext({ viewport: { width: breite, height: breite === 390 ? 844 : 640 }, locale: "de-DE", reducedMotion: bewegt ? "no-preference" : "reduce" }), p = await c.newPage(), fehler = [];
+  p.setDefaultTimeout(8000);
   p.on("pageerror", e => fehler.push(e.message)); p.on("console", m => m.type() === "error" && !/favicon/.test(m.text() + m.location().url) && fehler.push(m.text()));
-  if (nativ) await p.addInitScript(nativ);
-  await p.goto(url); await p.click("#los");
-  return { p, fehler };
+  if (!neu) await p.addInitScript(() => { const d = new Date(); localStorage.profil ??= "1"; localStorage.tag ??= `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; localStorage.tipps ??= "900" });
+  await p.addInitScript(vorher + ";" + (nativ ?? ""));
+  await p.goto(url); await p.click("#los", { force: bewegt });
+  if (!neu) await p.evaluate(() => { if ($("tag").open) $("tholen").click() });
+  return { p, c, fehler };
 }
-const NATIV = `window.CozyNativ={werbefrei:false,preis:"1,99 €",wahlNoetig:true,r:"belohnt",beiAenderung(f){this.f=f;f()},async video(){return this.r},
-  async kaufe(){this.werbefrei=true;this.f();return "gekauft"},async wiederherstellen(){return false},async werbewahl(){}}`;
+const NATIV = `window.CozyNativ={werbefrei:false,preis:"1,99 €",preise:{muenzen_200:"1,99 €"},wahlNoetig:true,r:"belohnt",beiAenderung(f){this.f=f;f()},beiMuenzen(f){this.m=f},async video(){return this.r},
+  async kaufe(){this.werbefrei=true;this.f();return "gekauft"},async kaufeMuenzen(){this.m(200);return "gekauft"},async wiederherstellen(){return false},async werbewahl(){}}`;
+// Löst das Level mit den Tipps des Spiels
 async function gewinne(p) {
-  for (let i = 0; i < 150 && await p.locator("#weiter").isHidden(); i++) {
-    await p.click("#hilfe"); await p.locator(".fach").nth(await p.evaluate(() => tippZug[1])).click();
-  }
-  assert.ok(await p.locator("#weiter").isVisible());
+  const ok = await p.evaluate(async () => {
+    for (let i = 0; i < 250 && !fertig(f); i++) { $("hilfe").click(); if (!tippZug) return "kein Tipp: " + ende(); const [von, nach] = tippZug; wahl = null; tippe(von); tippe(nach); if (ende() && !fertig(f)) return "verloren: " + ende() }
+    return fertig(f);
+  });
+  assert.equal(ok, true); await p.locator("#weiter").waitFor();
 }
-const level = p => p.evaluate(() => level);
+const wert = (p, a) => p.evaluate(a), level = p => wert(p, "level");
 async function drei(p) { for (let i = 0; i < 3; i++) { await gewinne(p); await p.click("#weiter") } }
 
+describe("Spiel", { concurrency: 4 }, () => {
+const test = t;
 test("3 Level frei, dann Sperre, Video gibt 3 weitere", async () => {
   const { p, fehler } = await start(NATIV);
   await drei(p); assert.equal(await level(p), 3); assert.ok(await p.locator("#laden").isVisible());
-  for (const [r, l] of [["abbruch", 3], ["offline", 3]]) {
-    await p.evaluate(r => { CozyNativ.r = r }, r); await p.click("#video"); assert.equal(await level(p), l); assert.notEqual(await p.innerText("#lmeldung"), "");
+  for (const r of ["abbruch", "offline"]) {
+    await wert(p, `CozyNativ.r="${r}"`); await p.click("#video"); assert.equal(await level(p), 3); assert.notEqual(await p.innerText("#lmeldung"), "");
   }
   await p.click("#lzu"); await p.reload(); await p.click("#los"); await p.click("#weiter"); // Neustart umgeht die Sperre nicht
-  assert.equal(await level(p), 3); await p.click("#video"); assert.equal(await level(p), 4); assert.equal(await p.evaluate(() => frei), 3);
+  assert.equal(await level(p), 3); await p.click("#video"); await p.waitForFunction(() => level===4); assert.equal(await wert(p, "frei"), 3);
   await drei(p); assert.equal(await level(p), 6);
-  await p.evaluate(() => { CozyNativ.r = "keins" }); await p.click("#video"); assert.equal(await level(p), 7); assert.equal(await p.evaluate(() => frei), 1);
+  await wert(p, 'CozyNativ.r="keins"'); await p.click("#video"); await p.waitForFunction(() => level===7); assert.equal(await wert(p, "frei"), 1);
   assert.deepEqual(fehler, []);
 });
 test("No Ads: kaufen, Sperre verschwindet, alle Level offen", async () => {
   const { p, fehler } = await start(NATIV);
-  await drei(p); await p.click("#kauf"); await p.click("#lzu"); await p.waitForFunction(() => level === 4, null, { timeout: 3000 }); // "close" kommt kurz verzögert
- 
+  await drei(p); await p.click("#kauf"); await p.click("#lzu"); await p.waitForFunction(() => level===4);
   await drei(p); await gewinne(p); await p.click("#weiter"); assert.equal(await level(p), 8);
   assert.equal(await p.innerText("#shop small"), "werbefrei"); assert.deepEqual(fehler, []);
 });
-test("Browser-Vorschau verkauft nichts", async () => {
+test("Browser-Vorschau verkauft nichts, auch keine Münzen", async () => {
   const { p, fehler } = await start();
-  await p.click("#shop"); await p.click("#kauf"); assert.match(await p.innerText("#lmeldung"), /Vorschau/); assert.equal(await p.evaluate(() => werbefrei()), false);
-  assert.deepEqual(fehler, []);
+  await p.click("#shop"); await p.click("#kauf"); assert.match(await p.innerText("#lmeldung"), /Vorschau/); assert.equal(await wert(p, "werbefrei()"), false); await p.click("#lzu");
+  await p.click("#boerse"); await p.locator("#mreiter button").nth(2).click(); await p.locator(".paket").nth(1).click();
+  assert.match(await p.innerText("#mmeldung"), /Vorschau/); assert.equal(await wert(p, "muenzen"), 50); assert.deepEqual(fehler, []);
 });
 test("fremder Code wird gesperrt", async () => {
   const { p } = await start();
@@ -68,16 +77,81 @@ test("fremder Code wird gesperrt", async () => {
   assert.deepEqual(r, [undefined, "zu"]);
 });
 test("kaputter Spielstand stürzt nicht ab", async () => {
-  const { p, fehler } = await start(`localStorage.stand='{"level":1,"f":[[99]],"alt":5}';localStorage.frei="999";localStorage.wlevel="abc"`);
-  assert.equal(await p.evaluate(() => frei), 3); assert.equal(await level(p), 1); assert.deepEqual(fehler, []);
+  const { p, fehler } = await start("", { vorher: `localStorage.stand='{"level":1,"f":[[99]],"alt":5}';localStorage.frei="999";localStorage.wlevel="abc";localStorage.muenzen="-5";localStorage.besitz="{";localStorage.avatar='{"haut":"<img>","kopf":"krone","frisur":{}}'` });
+  assert.equal(await wert(p, "frei"), 3); assert.equal(await level(p), 1); assert.ok(await wert(p, "muenzen") >= 0);
+  assert.equal(await wert(p, "avatar.kopf"), "schleife", "nicht freigeschaltet"); assert.equal(await wert(p, "avatar.haut"), "h2"); assert.deepEqual(fehler, []);
+});
+test("Neuer Spieler: Avatar, Name, Geschenk, dann Level 1", async () => {
+  const { p, fehler } = await start("", { neu: true });
+  await p.fill("#pname", "<b>x"); assert.notEqual(await p.innerText("#pmeldung"), ""); assert.equal(await wert(p, "name"), "");
+  await p.fill("#pname", "Mia 20"); await p.locator("#ptyp button").nth(1).click(); assert.equal(await wert(p, "avatar.typ"), "m");
+  await p.locator("#preiter button").nth(2).click(); assert.match(await p.innerText("#rliste"), /Mia 20/);
+  await p.click("#pfertig"); await p.click("#tholen"); assert.equal(await wert(p, "tipps"), 6);
+  await p.reload(); await p.click("#los"); assert.equal(await wert(p, "name + avatar.typ"), "Mia 20m"); assert.equal(await p.locator("dialog[open]").count(), 0); assert.deepEqual(fehler, []);
+});
+test("Avatar: gesperrte Sachen nur Anprobe, Kauf mit Münzen, Freischaltung nach Level", async () => {
+  const { p, fehler } = await start("", { vorher: 'localStorage.muenzen??="300"' });
+  await wert(p, 'sKat="kopf";oeffneProfil(1)'); const nr = id => wert(p, `DINGE.kopf.findIndex(d=>d[0]==="${id}")`);
+  await p.locator("#sliste button").nth(await nr("frosch")).click(); assert.equal(await wert(p, "avatar.kopf"), "schleife");
+  await p.click("#pkauf"); assert.match(await p.innerText("#pmeldung"), /80/); assert.equal(await wert(p, "muenzen"), 300);
+  await wert(p, "gibMuenzen(100);zeigProfil()"); await p.click("#pkauf"); assert.equal(await wert(p, "avatar.kopf + muenzen"), "frosch20");
+  assert.equal(await wert(p, 'hat("kopf", ding("kopf","katzenohren"))'), false); await wert(p, "level=50"); assert.equal(await wert(p, 'hat("kopf", ding("kopf","katzenohren"))'), true);
+  await p.reload(); await p.click("#los"); assert.equal(await wert(p, "avatar.kopf + muenzen"), "frosch20"); assert.deepEqual(fehler, []);
+});
+test("Natürliche Hautfarben sind alle kostenlos", async () => {
+  const { p } = await start(); assert.equal(await wert(p, 'DINGE.haut.filter(d=>/^h\\d/.test(d[0])).every(d=>hat("haut",d))'), true);
+  assert.equal(await wert(p, "Object.values(DINGE).flat().every(d => d[1].split('|').length===4 && (d[3]===0 || d[4]>0))"), true);
+});
+test("Münzen: Lohn pro Level, Video und Paket", async () => {
+  const { p, fehler } = await start(NATIV);
+  await gewinne(p); const nach = await wert(p, "muenzen"); assert.ok(nach >= 57 && nach <= 61, "" + nach); await p.click("#weiter");
+  await p.click("#boerse"); await p.locator("#mreiter button").nth(2).click();
+  await p.locator(".paket").nth(0).click(); await p.waitForFunction(n => muenzen === n + 15, nach);
+  await wert(p, 'CozyNativ.r="keins"'); await p.locator(".paket").nth(0).click(); await p.waitForTimeout(100); assert.equal(await wert(p, "muenzen"), nach + 15);
+  await p.locator(".paket").nth(1).click(); await p.waitForFunction(n => muenzen === n + 215, nach); assert.ok(await p.locator(".paket").nth(2).isDisabled(), "ohne Preis von Google kein Kauf");
+  assert.deepEqual(fehler, []);
+});
+test("Verlieren: Züge aus, Rettung einmal, danach Serie weg", async () => {
+  const { p, fehler } = await start(NATIV, { vorher: 'localStorage.serie??="4"' });
+  await wert(p, `level=[...Array(60).keys()].slice(4).find(l=>levelArt(l)==="zuege");mische();zuege=maxZuege();sichere();zeig();pruefeEnde(0)`);
+  await p.locator("#rettung").waitFor(); assert.ok(await p.locator("#weiter").isHidden()); await p.click("#rettung"); await p.waitForFunction(() => extra===5); assert.equal(await wert(p, "serie"), 4);
+  await wert(p, "zuege=maxZuege();sichere();zeig();pruefeEnde(0)"); await p.locator("#versuch").waitFor(); assert.ok(await p.locator("#rettung").isHidden());
+  await p.click("#versuch"); assert.equal(await wert(p, "serie+zuege"), 0); assert.deepEqual(fehler, []);
+});
+test("Mischen mit Animation: neues Brett, danach wieder spielbar", async () => {
+  const { p, fehler } = await start(NATIV, { bewegt: true });
+  const alt = await wert(p, "JSON.stringify(f)"); await p.click("#neu"); await p.waitForFunction(() => tanzt); assert.equal(await p.locator(".helfer svg").count(), 1);
+  await p.waitForFunction(() => !tanzt); assert.notEqual(await wert(p, "JSON.stringify(f)"), alt); await p.click("#hilfe"); assert.ok(await wert(p, "tippZug")); await p.waitForTimeout(1500); assert.equal(await p.locator(".helfer").count(), 0);
+  await gewinne(p); assert.deepEqual(fehler, []);
+});
+for (const teil of [0, 1, 2, 3]) test(`Level ${teil}, ${teil + 4}, … bis 60 und weit darüber sind lösbar`, async () => {
+  const { p, fehler } = await start(NATIV.replace("werbefrei:false", "werbefrei:true"));
+  const r = await p.evaluate(async teil => {
+    const aus = []; let langsam = 0;
+    for (const l of [...Array(60).keys()].map(x => x + 1).concat(99, 250, 1000, 5000)) {
+      if (l % 4 !== teil) continue;
+      level = l; let t = performance.now(); mische(); langsam = Math.max(langsam, performance.now() - t); await new Promise(r => setTimeout(r));
+      for (let i = 0; i < 250 && !fertig(f) && !ende(); i++) { tipps = 9; $("hilfe").click(); if (!tippZug) break; const [a, b] = tippZug; wahl = null; tippe(a); tippe(b) }
+      if (!fertig(f)) aus.push(l + " " + regel.art + " " + ende()); document.querySelectorAll("dialog[open]").forEach(d => d.close());
+    }
+    return { aus, langsam: Math.round(langsam) };
+  }, teil);
+  assert.deepEqual(r.aus, []); assert.ok(r.langsam < 2500, "Mischen dauert " + r.langsam + " ms"); assert.deepEqual(fehler, []);
 });
 test("kein Überlauf auf kleinen Handys in allen Sprachen", async () => {
-  const { p } = await start(NATIV);
-  await p.setViewportSize({ width: 320, height: 640 });
-  for (const l of ["de", "pl", "en", "fr"]) {
-    await p.evaluate(l => { lang = l; zeig(); oeffneLaden(true) }, l);
-    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && $("laden").scrollWidth <= $("laden").clientWidth + 1), l);
-  }
+  const { p } = await start(NATIV, { breite: 320 });
+  const eng = await p.evaluate(async () => {
+    const aus = [], prf = wo => { if (document.documentElement.scrollWidth > innerWidth) aus.push(wo + " Seite"); for (const d of document.querySelectorAll("dialog[open]")) { if (d.scrollWidth > d.clientWidth + 1) aus.push(wo + " " + d.id); for (const e of d.querySelectorAll(".knopf,.sache,.welt")) if (e.scrollWidth > e.clientWidth + 1) aus.push(wo + " " + d.id + ": " + e.textContent) }
+      for (const e of document.querySelectorAll("header .knopf,#knoepfe b")) if (e.scrollWidth > e.clientWidth + 1) aus.push(wo + " Knopf: " + e.textContent) };
+    for (const l of SPRACHEN) {
+      lang = l; muenzen = 12345; level = 100; mische(); prf(l); oeffneLaden("tipp"); prf(l); $("laden").close(); $("info").click(); prf(l); $("welten").close();
+      for (let i = 0; i < 3; i++) { mTab = i; mWahl = null; zeigMarkt(); if (!$("markt").open) $("markt").showModal(); prf(l + i) } $("markt").close();
+      for (const k of KATS) { sKat = k; oeffneProfil(1); prf(l + k) } oeffneProfil(0); prf(l); oeffneProfil(2); prf(l); $("profil").close();
+      zeigErgebnis?.("");
+    }
+    return aus;
+  });
+  assert.deepEqual(eng, []);
 });
 test("Datenschutz, Impressum und Nutzungsbedingungen sind erreichbar", async () => {
   const { p, fehler } = await start(NATIV);
@@ -86,4 +160,5 @@ test("Datenschutz, Impressum und Nutzungsbedingungen sind erreichbar", async () 
     assert.ok(await p.locator("h1").isVisible()); await p.click("text=Zurück zum Spiel"); await p.click("#los");
   }
   assert.deepEqual(fehler, []);
+});
 });

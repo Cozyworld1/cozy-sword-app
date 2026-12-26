@@ -4,10 +4,10 @@ def werte = new groovy.json.JsonSlurper().parse(rootProject.file('../config.json
 def schluesselDatei = rootProject.file('keystore.properties')
 
 android {
-    namespace = "app.cozysort.puzzle"
+    namespace = "app.snoozysort.game"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.cozysort.puzzle"
+        applicationId "app.snoozysort.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

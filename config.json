@@ -2,5 +2,11 @@
   "admobAppId": "",
   "admobVideoId": "",
   "produkt": "no_ads",
-  "datenschutzUrl": ""
+  "datenschutzUrl": "",
+  "muenzpakete": {
+    "muenzen_200": 200,
+    "muenzen_600": 600,
+    "muenzen_1300": 1300,
+    "muenzen_2800": 2800
+  }
 }

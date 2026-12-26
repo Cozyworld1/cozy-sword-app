@@ -5,16 +5,19 @@ import { NativePurchases, PURCHASE_TYPE } from "@capgo/native-purchases";
 import { App } from "@capacitor/app";
 
 const PRODUKT = __PRODUKT__, VIDEO_ID = __VIDEO_ID__, TEST = __TEST__;
+const PAKETE = __PAKETE__; // { muenzen_200: 200, … }
 const inapp = { productType: PURCHASE_TYPE.INAPP };
-let melde = () => {}, bereit = false, geladen = null;
+let gutschrift = null, melde = () => {}, bereit = false, geladen = null;
 
 const lies = () => { try { return localStorage.getItem("werbefrei") === "1" } catch { return false } };
 const nativ = {
   werbefrei: lies(), // nur Zwischenspeicher für offline, maßgeblich ist Google Play
   preis: null,
+  preise: {}, // Münzpakete: ID -> Preis
   wahlNoetig: false,
   beiAenderung(f) { melde = f; f() },
-  video, kaufe, wiederherstellen, werbewahl,
+  video, kaufe, wiederherstellen, werbewahl, kaufeMuenzen,
+  beiMuenzen(f) { gutschrift = f; loeseMuenzenEin().catch(() => {}) },
 };
 
 function setze(an) {
@@ -48,6 +51,44 @@ async function kaufe() {
     return /cancel/i.test(`${e?.code} ${e?.message}`) ? "abgebrochen" : "kauffehler";
   }
   return await pruefeKauf() ? "gekauft" : "kauffehler";
+}
+// ---------- Münzpakete ----------
+const eingeloest = () => { try { return [].concat(JSON.parse(localStorage.getItem("eingeloest")) ?? []) } catch { return [] } };
+// Erst gutschreiben, dann bei Google verbrauchen. Stürzt die App dazwischen ab, verhindert die Liste eine doppelte
+// Gutschrift, und ein bezahltes, noch nicht gutgeschriebenes Paket wird beim nächsten Start nachgeholt.
+async function loeseMuenzenEin() {
+  if (!gutschrift) return 0;
+  const { purchases } = await NativePurchases.getPurchases(inapp);
+  let summe = 0;
+  for (const k of purchases) {
+    const n = Object.hasOwn(PAKETE, k.productIdentifier) && k.purchaseState === "1" && PAKETE[k.productIdentifier];
+    if (!n || !k.purchaseToken) continue;
+    const alt = eingeloest();
+    if (!alt.includes(k.purchaseToken)) {
+      gutschrift(n); summe += n;
+      localStorage.setItem("eingeloest", JSON.stringify([...alt, k.purchaseToken].slice(-50)));
+    }
+    await NativePurchases.consumePurchase({ purchaseToken: k.purchaseToken }).catch(() => {}); // sonst beim nächsten Start
+  }
+  return summe;
+}
+async function kaufeMuenzen(id) {
+  if (!Object.hasOwn(PAKETE, id)) return "kauffehler";
+  let k;
+  try {
+    k = await NativePurchases.purchaseProduct({ productIdentifier: id, quantity: 1, isConsumable: false, autoAcknowledgePurchases: false, ...inapp });
+  } catch (e) {
+    if (await loeseMuenzenEin().catch(() => 0)) return "gekauft"; // ein früher bezahltes Paket hing noch fest
+    return /cancel/i.test(`${e?.code} ${e?.message}`) ? "abgebrochen" : "kauffehler";
+  }
+  if (k.purchaseState === "2") return "offen";
+  try { await loeseMuenzenEin() } catch { return "kauffehler" }
+  return eingeloest().includes(k.purchaseToken) ? "gekauft" : "kauffehler";
+}
+async function ladePaketPreise() {
+  const { products } = await NativePurchases.getProducts({ productIdentifiers: Object.keys(PAKETE), ...inapp });
+  for (const p of products) nativ.preise[p.identifier] = p.priceString;
+  melde();
 }
 async function wiederherstellen() {
   await NativePurchases.restorePurchases();
@@ -101,11 +142,14 @@ async function werbewahl() { await AdMob.showPrivacyOptionsForm(); bereit = fals
 async function start() {
   await pruefeKauf().catch(() => {});
   ladePreis().catch(() => {});
+  ladePaketPreise().catch(() => {});
   if (!nativ.werbefrei) starteWerbung().then(ok => ok && lade()).catch(() => {});
 }
 App.addListener("resume", () => {
   pruefeKauf().catch(() => {});
+  loeseMuenzenEin().catch(() => {}); // z. B. eine erst später bestätigte Zahlung
   if (!nativ.preis) ladePreis().catch(() => {});
+  if (!Object.keys(nativ.preise).length) ladePaketPreise().catch(() => {});
 });
 window.CozyNativ = nativ;
 start();

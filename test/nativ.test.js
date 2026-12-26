@@ -9,7 +9,7 @@ const mock = { name: "mock", setup(b) {
   b.onLoad({ filter: /.*/, namespace: "m" }, () => ({ contents: `module.exports = globalThis.G` }));
 } };
 const { outputFiles: [{ text: code }] } = await build({ entryPoints: ["src/nativ.js"], bundle: true, write: false, format: "iife", plugins: [mock],
-  define: { __PRODUKT__: '"no_ads"', __VIDEO_ID__: '"v"', __TEST__: "true" } });
+  define: { __PRODUKT__: '"no_ads"', __VIDEO_ID__: '"v"', __TEST__: "true", __PAKETE__: '{"muenzen_200":200}' } });
 
 async function app({ kaeufe = [], kauf, anzeige = "belohnt", laden = true, einwilligung = true, online = true, speicher = {} } = {}) {
   const hoerer = {}, log = [], z = { kaeufe, laden, playOk: true };
@@ -31,6 +31,8 @@ async function app({ kaeufe = [], kauf, anzeige = "belohnt", laden = true, einwi
     NativePurchases: {
       getPurchases: async () => { if (!z.playOk) throw Error("offline"); return { purchases: z.kaeufe } },
       getProduct: async () => ({ product: { priceString: "1,99 €" } }),
+      getProducts: async () => ({ products: [{ identifier: "muenzen_200", priceString: "1,99 €" }] }),
+      consumePurchase: async ({ purchaseToken: t }) => { if (z.klemmt) throw Error("offline"); z.kaeufe = z.kaeufe.filter(k => k.purchaseToken !== t); log.push("verbraucht") },
       acknowledgePurchase: async () => log.push("bestaetigt"),
       restorePurchases: async () => {},
       purchaseProduct: async () => kauf(z),
@@ -86,4 +88,29 @@ test("gefälschter Speicher wird von Google Play überstimmt, offline bleibt ein
   z.kaeufe = [bezahlt]; hoerer.resume(); await new Promise(r => setTimeout(r, 5)); assert.equal(n.werbefrei, true);
   z.playOk = false; hoerer.resume(); await new Promise(r => setTimeout(r, 5)); assert.equal(n.werbefrei, true);
   z.playOk = true; z.kaeufe = []; hoerer.resume(); await new Promise(r => setTimeout(r, 5)); assert.equal(n.werbefrei, false, "Erstattung");
+});
+
+const paket = { productIdentifier: "muenzen_200", purchaseState: "1", isAcknowledged: false, purchaseToken: "t1" };
+const kurz = () => new Promise(r => setTimeout(r, 10));
+test("Münzpaket: genau einmal gutgeschrieben, danach wieder kaufbar", async () => {
+  let konto = 0, nr = 0;
+  const { n, z, hoerer } = await app({ kauf: z => { const k = { ...paket, purchaseToken: "t" + nr++ }; z.kaeufe.push(k); return k } });
+  assert.equal(n.preise.muenzen_200, "1,99 €"); n.beiMuenzen(x => { konto += x });
+  assert.equal(await n.kaufeMuenzen("muenzen_200"), "gekauft"); assert.equal(konto, 200); assert.equal(z.kaeufe.length, 0);
+  assert.equal(await n.kaufeMuenzen("muenzen_200"), "gekauft"); assert.equal(konto, 400);
+  hoerer.resume(); await kurz(); assert.equal(konto, 400); assert.equal(await n.kaufeMuenzen("gibtsnicht"), "kauffehler");
+});
+test("Münzpaket: Absturz vor oder nach der Gutschrift verliert und verdoppelt nichts", async () => {
+  let konto = 0; const a = await app({ kaeufe: [paket] }); // bezahlt, aber die App war weg
+  a.z.klemmt = true; a.n.beiMuenzen(x => { konto += x }); await kurz(); assert.equal(konto, 200);
+  a.hoerer.resume(); await kurz(); assert.equal(konto, 200);
+  const b = await app({ kaeufe: [paket], speicher: a.speicher }); b.n.beiMuenzen(x => { konto += x }); await kurz();
+  assert.equal(konto, 200); assert.ok(b.log.includes("verbraucht"));
+});
+test("Münzpaket: Abbruch und offene Zahlung geben nichts, spätere Bestätigung schon", async () => {
+  let konto = 0; const a = await app({ kauf: () => { throw Object.assign(Error("x"), { code: "USER_CANCELED" }) } });
+  a.n.beiMuenzen(x => { konto += x }); assert.equal(await a.n.kaufeMuenzen("muenzen_200"), "abgebrochen");
+  const b = await app({ kauf: z => (z.kaeufe = [{ ...paket, purchaseState: "2" }], z.kaeufe[0]) });
+  b.n.beiMuenzen(x => { konto += x }); assert.equal(await b.n.kaufeMuenzen("muenzen_200"), "offen"); assert.equal(konto, 0);
+  b.z.kaeufe = [paket]; b.hoerer.resume(); await kurz(); assert.equal(konto, 200);
 });

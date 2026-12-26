@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Cozy Sort</string>
-    <string name="title_activity_main">Cozy Sort</string>
-    <string name="package_name">app.cozysort.puzzle</string>
-    <string name="custom_url_scheme">app.cozysort.puzzle</string>
+    <string name="app_name">Snoozy Sort</string>
+    <string name="title_activity_main">Snoozy Sort</string>
+    <string name="package_name">app.snoozysort.game</string>
+    <string name="custom_url_scheme">app.snoozysort.game</string>
 </resources>

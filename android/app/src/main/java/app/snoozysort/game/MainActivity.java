@@ -1,4 +1,4 @@
-package app.cozysort.puzzle;
+package app.snoozysort.game;
 
 import com.getcapacitor.BridgeActivity;
 
