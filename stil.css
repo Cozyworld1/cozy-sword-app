@@ -1,4 +1,4 @@
-:root { color-scheme: light; --k: clamp(34px, calc((100dvh - 330px) / 9.6), 46px); }
+:root { color-scheme: light; --k: clamp(30px, calc((100dvh - 428px) / 9.6), 46px); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-height: 100dvh; color: #6b4032; font: 16px "Nunito", ui-rounded, system-ui, sans-serif; text-align: center; overflow-x: clip;
@@ -99,6 +99,26 @@ header .rund { width: 48px; padding: 0; flex: none; font-size: 1.35rem; }
 #knoepfe i { display: block; font-style: normal; font-size: 1.3rem; line-height: 1.3; }
 #knoepfe b { display: block; font-size: .8rem; line-height: 1.2; }
 #knoepfe small { position: absolute; top: -8px; right: -4px; min-width: 24px; padding: 2px 6px; border-radius: 12px; background: #7d6a9c; color: #fff; font-weight: 800; }
+#extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+#extras .knopf { position: relative; margin: 0; padding: 4px 2px; min-width: 0; min-height: 44px; background: #fbf4e6; font-size: .82rem; white-space: nowrap; }
+#extras i { font-style: normal; font-size: 1.1rem; }
+#extras small { position: absolute; top: -9px; right: -3px; min-width: 24px; padding: 2px 6px; border-radius: 12px; background: #cf6257; color: #fff; font-weight: 800; animation: puls .8s ease-in-out infinite alternate; } #extras small:empty { display: none; }
+#hraum { margin-bottom: 8px; } #hraum svg { display: block; } #hraum > svg { width: 100%; max-height: 52dvh; margin: auto; border: 3px solid #6b4032; border-radius: 20px; background: #efe6d5; user-select: none; }
+.ding { cursor: grab; touch-action: none; } .ding.an { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 5px 3px #6b403266); }
+.atmet { transform-origin: 0 76px; animation: atme 1.8s ease-in-out infinite alternate; }
+#hhinweis, #bregel { font-size: .88rem; } #hleer:empty { display: none; }
+#bliste h3 { margin: 14px 0 6px; font-size: 1rem; }
+.sache .tierbild { height: auto; }
+dialog:focus { outline: none; }
+.seite { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 8px; border-radius: 18px; background: #efe6d5; }
+.sticker { padding: 5px; border-radius: 14px; background: #fff; box-shadow: 0 2px 0 #6b403233; } .sticker svg { width: 100%; height: auto; }
+.sticker:nth-child(odd) { transform: rotate(-3deg); } .sticker:nth-child(even) { transform: rotate(2deg); }
+.sticker.fehlt { background: #e2d6c2; box-shadow: none; } .sticker.fehlt svg { filter: brightness(0); opacity: .13; }
+#ubild svg { display: block; width: 190px; height: 220px; margin: 0 auto 10px; } #utext { min-height: 3em; font-weight: 800; }
+.tuete { animation: ruettel .22s linear infinite alternate; } .treffer { animation: treffer .7s cubic-bezier(.3, 1.7, .6, 1); }
+@keyframes ruettel { from { transform: rotate(-7deg) scale(.98); } to { transform: rotate(7deg) scale(1.05); } }
+@keyframes treffer { from { transform: scale(0) rotate(-200deg); } }
+.aufgabe { margin-bottom: 12px; padding: 12px; border-radius: 18px; background: #fff; } .aufgabe .balken { margin: 8px 0; } .aufgabe .knopf { margin: 0; padding: 6px 16px; }
 #menue { position: absolute; top: 64px; right: 10px; z-index: 4; width: 260px; padding: 14px; text-align: left; background: #fbf4e6; border-radius: 22px; box-shadow: 0 8px 24px #0004; }
 #menue label { display: block; margin: 8px 0; }
 #menue input[type="range"] { width: 100%; accent-color: #e08a7c; }

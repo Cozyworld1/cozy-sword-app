@@ -271,7 +271,7 @@ function zeigErgebnis(notiz = "") {
   $("esterne").replaceChildren(...(sieg ? [0, 1, 2] : []).map(i => { const s = document.createElement("span"); s.textContent = "⭐"; s.className = i < sterne3() ? "an" : ""; s.style.setProperty("--i", i); return s }));
   $("etitel").textContent = sieg ? t.sieg : t.aus[e];
   $("etext").textContent = sieg ? `${t.level} ${level}, ${t.rekord(zuege)}` : t.austext;
-  $("elohn").replaceChildren(...(sieg ? [["🔥", t.serie(serie)], ...lohn.map(l => l.m ? ["🪙", pt().muenzenplus(l.m)] : l.d ? ["🎀", pt().frei(dingName(l.d))] : l === "tipp" ? ["💡", t.plustipp] : ["🗺️", t.neuewelt(WELTEN[l].namen[SPRACHEN.indexOf(lang)])])] : serie ? [["🔥", t.serieweg(serie)]] : [])
+  $("elohn").replaceChildren(...(sieg ? [["🔥", t.serie(serie)], ...lohn.map(l => l.m ? ["🪙", pt().muenzenplus(l.m)] : l.d ? ["🎀", pt().frei(dingName(l.d))] : l === "tuete" ? ["🎒", ht().tuete] : l === "tipp" ? ["💡", t.plustipp] : ["🗺️", t.neuewelt(WELTEN[l].namen[SPRACHEN.indexOf(lang)])])] : serie ? [["🔥", t.serieweg(serie)]] : [])
     .map(([i, x]) => { const p = document.createElement("p"); p.textContent = i + " " + x; return p }));
   $("emeldung").textContent = notiz && t[notiz];
   $("weiter").textContent = t.weiter; $("weiter").hidden = !sieg;
@@ -378,7 +378,7 @@ function zeig() {
   $("meldung").textContent = meldung ? t[meldung] : "";
   $("zurueck").disabled = !alt.length || !zurueckRest || !!e; $("nochmal").disabled = !alt.length; $("hilfe").disabled = !!e;
   $("muenzen").textContent = "🪙 " + muenzen; $("boerse").setAttribute("aria-label", pt().markt + ", " + pt().stand(muenzen));
-  zeigIch(); zeigLaden();
+  zeigIch(); zeigLaden(); zeigHeimKnoepfe();
   if ($("ergebnis").open) zeigErgebnis();
 }
 // Lässt die verschobenen Figuren im Bogen von Fach zu Fach hüpfen
@@ -448,6 +448,7 @@ function tippe(i) {
   f = nach; zuege++; wahl = tippZug = null;
   if (zu[quelle] >= f[quelle].length) zu[quelle] = Math.max(0, f[quelle].length - 1); // oberste Figur aufdecken
   const e = ende(), x = f[i][0], voll = sortiert(f[i]), luft = WELTEN[welt()].luft.filter(l => l.length <= 3);
+  if (voll) zaehle("faecher");
   if (e === "sieg") gewonnen(luft);
   else if (e) { Musik.klang(e === "bombe" ? "bumm" : "aus"); brumm([120, 60, 200]); wackle(e === "bombe") }
   else if (voll) { Musik.klang("fach"); brumm(40) }
@@ -462,6 +463,7 @@ function gewonnen(luft) {
   frei = Math.max(0, frei - 1); serie++; besteSerie = Math.max(besteSerie, serie); sterneGesamt += sterne3(); lohn = [];
   // Münzen: 5 pro Level, 2 je Stern, 15 extra für einen Boss
   const m = 5 + 2 * sterne3() + (regel.art === "boss" ? 15 : 0); muenzen += m; lohn.push({ m });
+  if (siegZaehlen()) lohn.push("tuete");
   if (serie % 3 === 0) { tipps++; lohn.push("tipp") }
   neuFrei(level + 1).forEach(d => lohn.push({ d }));
   const n = WELTEN.findIndex((_, i) => freiAb(i) === level + 1); if (n > 0) lohn.push(n);

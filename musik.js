@@ -162,6 +162,7 @@ const Musik = (() => {
       ({ nimm: () => s(3, 0, .14), leg: () => { s(1, 0, .14); s(5, .07, .16) }, fach: () => [1, 3, 5, 8].forEach((x, i) => s(x, i * .07, .2, "glocke")),
         sieg: () => { [1, 3, 5, 8, 5, 8, 10].forEach((x, i) => s(x, i * .11, .22, "glocke")); [1, 3, 5].forEach(x => s(x, .8, .12, "klavier")) },
         tipp: () => { s(8, 0, .12, "glocke"); s(10, .08, .12, "glocke") }, geschenk: () => [5, 8, 10, 12].forEach((x, i) => s(x, i * .09, .16, "glocke")),
+        kicher: () => { s(8, 0, .13, "glocke"); s(10, .07, .13, "glocke"); s(9, .14, .1, "glocke") },
         wirbel: () => { for (let i = 0; i < 12; i++) s(1 + [0, 2, 4, 7, 4, 2][i % 6] + (i > 5 ? 3 : 0), i * .075, .13, "zupf") },
         aus: () => [5, 4, 3, 1].forEach((x, i) => SPIEL.klavier(tonBus, ton(L, x) - 7, t + i * .2, .3, .22)),
         bumm: () => { schlag(tonBus, "kick", t, .9); schlag(tonBus, "snare", t, .5); schlag(tonBus, "tom", t + .06, .6) } })[art]?.();

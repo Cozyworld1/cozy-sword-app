@@ -89,6 +89,7 @@ function avatarSvg(roh, art = "rund") {
   const mensch = kopf + p("M91 126H109V140H91Z", haut) + beine + SCHUHE[a.schuhe] + haende + OUTFIT[a.outfit]() + gesichtTeil;
   const defs = `<defs><linearGradient id="${n}h" gradientUnits="userSpaceOnUse" x1="40" x2="160" y1="30" y2="150">${["#eda3ae", "#f0cf9a", "#b4cf9c", "#9cc3d8", "#c0a8d4"].map((f, i) => `<stop offset="${i / 4}" stop-color="${f}"/>`).join("")}</linearGradient><clipPath id="${n}s"><path d="${HEMD}"/></clipPath><clipPath id="${n}c"><circle cx="100" cy="66" r="96"/></clipPath></defs>`;
   const sterne = a.grund === "galaxie" ? [[-20, 20], [28, 6], [180, 14], [216, 60], [-10, 90], [172, -14], [60, -16]].map(([x, y]) => stern(x, y, .5, "#f3e6b8")).join("") : "";
+  if (art === "figur") return `<svg viewBox="0 -24 200 284" aria-hidden="true">${defs}${mensch}</svg>`;
   if (art !== "ganz") return `<svg viewBox="${art === "rund" ? "4 -30 192 192" : "14 -28 172 172"}" aria-hidden="true">${defs}<g ${art === "rund" ? `clip-path="url(#${n}c)"` : ""}>${art === "rund" ? `<rect x="-10" y="-40" width="220" height="220" fill="${wand}"/>` + sterne : ""}${mensch}</g></svg>`;
   // Kleines Zimmer mit Fenster, Teppich und Begleiter
   const heller = f => `<path d="${f}" fill="#fff" opacity=".28"/>`, tier = wert("freund");

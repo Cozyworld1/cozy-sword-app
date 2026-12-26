@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Snoozy Sort</title>
-<meta name="claude:search" content="Snoozy Sort (früher Cozy Sort) ist ein gemütliches Kawaii-Sortierpuzzle mit endlosen Leveln, ähnlich wie Water Sort. Man verschiebt Figuren zwischen Fächern, bis jedes nur eine Sorte enthält. 20 gemalte Welten mit Musik, Avatar zum Gestalten, Münzen, Shop, Siegesserien und vier Sprachen.">
+<meta name="claude:search" content="Snoozy Sort (früher Cozy Sort) ist ein gemütliches Kawaii-Sortierpuzzle mit endlosen Leveln, ähnlich wie Water Sort. Man verschiebt Figuren zwischen Fächern, bis jedes nur eine Sorte enthält. 20 gemalte Welten mit Musik, Avatar zum Gestalten, eigenes Zimmer zum Einrichten, Sticker-Album, Tagesaufgaben, Münzen, Shop, Siegesserien und vier Sprachen.">
 <meta name="description" content="Gemütliches Kawaii-Sortierpuzzle mit endlosen Leveln, 20 Welten und eigenem Avatar.">
 <meta name="theme-color" content="#f3d9c4">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -34,6 +34,11 @@
 <button class="knopf" id="hilfe"><i aria-hidden="true">💡</i><b></b><small></small></button>
 <button class="knopf" id="nochmal"><i aria-hidden="true">🔁</i><b></b></button>
 <button class="knopf" id="neu"><i aria-hidden="true">🐾</i><b></b></button>
+</div>
+<div id="extras">
+<button class="knopf" id="heimauf"><i aria-hidden="true">🏠</i> <b></b></button>
+<button class="knopf" id="albumauf"><i aria-hidden="true">📖</i> <b></b><small></small></button>
+<button class="knopf" id="aufgabenauf"><i aria-hidden="true">📋</i> <b></b><small></small></button>
 </div>
 <div id="menue" hidden>
 <label><span data-t="sprache"></span><select id="sprache"><option value="de">Deutsch</option><option value="pl">Polski</option><option value="en">English</option><option value="fr">Français</option></select></label>
@@ -105,11 +110,31 @@
 <button class="still" id="mzu"></button></div>
 </dialog>
 
+<dialog id="heim" class="gross" aria-labelledby="htitel">
+<h2 id="htitel"></h2><p id="hstand"></p>
+<div id="hraum"></div>
+<p id="hhinweis"></p>
+<nav id="hreiter" class="reiter"></nav>
+<div id="hliste" class="gitter"></div><p id="hleer"></p>
+<div class="fuss"><p class="notiz" id="hmeldung" role="status"></p><button class="knopf gold" id="hkauf" hidden></button><button class="knopf" id="hweg" hidden></button><button class="still" id="hzu"></button></div>
+</dialog>
+
+<dialog id="album" class="gross" aria-labelledby="btitel">
+<h2 id="btitel"></h2><p id="bstand"></p>
+<div id="bliste"></div><p id="bregel"></p>
+<div class="fuss"><button class="knopf gold" id="bauf"></button><button class="still" id="bzu"></button></div>
+</dialog>
+
+<dialog id="ueberraschung" aria-labelledby="utext"><div id="ubild"></div><p id="utext" role="status"></p><button class="knopf" id="uok"></button></dialog>
+
+<dialog id="aufgaben" aria-labelledby="atitel"><h2 id="atitel"></h2><div id="aliste"></div><p id="abonus"></p><button class="still" id="azu"></button></dialog>
+
 <script src="tiere.js"></script>
 <script src="welten.js"></script>
 <script src="musik.js"></script>
 <script src="avatar.js"></script>
 <script src="spiel.js"></script>
+<script src="heim.js"></script>
 <script src="profil.js"></script>
 </body>
 </html>
