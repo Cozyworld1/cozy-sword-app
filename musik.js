@@ -18,8 +18,19 @@ const LIEDER = {
   zauber:    { name: "Feenlicht", bpm: 90, grund: 66, leiter: "lydisch", akk: ["1265", "6215"], a: "3-5-a-c-|b-6-4---|a-6-3-6-|7---5---", b: "c---a-6-|b---6-4-|5-a-c---|d-b-7---", lead: "glocke", zwei: "floete", begl: "harfe", drum: "sanft", hall: .5 },
   jahrmarkt: { name: "Karussell", bpm: 132, grund: 60, leiter: "dur", akk: ["1254", "1564"], a: "5.3.5.a.|6.4.2.4.|7.5.7.b.|a.6.4---", b: "c.c.a.5.|b.b.7.5.|a.6.3.6.|a.a.6---", lead: "orgel", zwei: "glocke", begl: "chip", drum: "tanz" },
 };
-// Gemeinfreie Stücke (CC0) aus musik/: Schlüssel -> { name, datei }
-const STUECKE = {};
+// Gemeinfreie Stücke (CC0), Urheber siehe musik/QUELLEN.md. "sonst" ist das eigene Lied, falls die Datei nicht lädt.
+const STUECKE = {
+  morgensonne: { name: "Morgensonne", datei: "musik/morgensonne.ogg", sonst: "sonne" },
+  werkbank: { name: "Kleine Werkbank", datei: "musik/werkbank.ogg", sonst: "lofi" },
+  zuckerwatte: { name: "Zuckerwatte", datei: "musik/zuckerwatte.ogg", sonst: "zucker" },
+  katzenpause: { name: "Katzenpause", datei: "musik/katzenpause.ogg", sonst: "lofi" },
+  melodie: { name: "Kuschelmelodie", datei: "musik/melodie.ogg", sonst: "jahrmarkt" },
+  schneeweg: { name: "Schneeweg", datei: "musik/schneeweg.ogg", sonst: "schnee" },
+  wintertraum: { name: "Wintertraum", datei: "musik/wintertraum.ogg", sonst: "schnee" },
+  sternenflug: { name: "Sternenflug", datei: "musik/sternenflug.ogg", sonst: "sterne" },
+  tiefsee: { name: "Tiefsee", datei: "musik/tiefsee.ogg", sonst: "ozean" },
+  geisterstunde: { name: "Geisterstunde", datei: "musik/geisterstunde.ogg", sonst: "geister" },
+};
 
 const Musik = (() => {
   let ac, aus, musikBus, tonBus, hall, rauschen, lied = null, laut = .7, tonLaut = .8, schritt = 0, zeit = 0, uhr = 0, quelle = null, bus = null, wunsch = null;
@@ -123,30 +134,31 @@ const Musik = (() => {
     while (zeit < ac.currentTime + .35) { if (laut > 0) spieleSchritt(L, schritt, zeit, bus); schritt++; zeit += 30 / L.bpm }
   }
   function eigenes(k) { lied = k; schritt = 0; zeit = ac.currentTime + .25; bus = neuerBus(LIEDER[k].hall ?? .18); uhr = setInterval(plane, 90) }
-  async function stueck(k, ersatz) {
+  async function stueck(k) {
     lied = k;
     try {
-      puffer[k] ??= fetch(STUECKE[k].datei).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() }).then(b => ac.decodeAudioData(b));
+      puffer[k] ??= fetch(STUECKE[k].datei).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() }).then(b => new OfflineAudioContext(2, 1, 32000).decodeAudioData(b)); // 32 kHz spart auf kleinen Handys Speicher
       const b = await puffer[k];
       if (lied !== k || bus) return;
       bus = ac.createGain(); bus.gain.value = STUECKE[k].laut ?? .8; bus.connect(musikBus);
       quelle = ac.createBufferSource(); quelle.buffer = b; quelle.loop = true; quelle.connect(bus); quelle.start();
       for (const a of Object.keys(puffer)) if (a !== k) delete puffer[a]; // nur ein Stück im Speicher halten
-    } catch { delete puffer[k]; if (lied === k && !bus) eigenes(ersatz) }
+    } catch { delete puffer[k]; if (lied === k && !bus) eigenes(STUECKE[k].sonst) }
   }
   return {
     start() { const A = window.AudioContext || window.webkitAudioContext; if (!ac && A) { baue(new A()); if (wunsch) this.lied(...wunsch) } },
     lied(k, ersatz = "sonne") {
       wunsch = [k, ersatz];
       if (!ac || k === lied) return;
-      stopp(); STUECKE[k] ? stueck(k, ersatz) : eigenes(LIEDER[k] ? k : ersatz);
+      stopp(); if (!STUECKE[k] && !LIEDER[k]) k = ersatz;
+      STUECKE[k] ? stueck(k) : eigenes(k);
     },
     laut(m, t) { laut = m; tonLaut = t; if (ac) { musikBus.gain.setTargetAtTime(m, ac.currentTime, .05); tonBus.gain.setTargetAtTime(t, ac.currentTime, .05) } },
     pause() { ac?.suspend() }, weiter() { ac?.resume() },
     // Kurze Klänge, passend zur Tonleiter des laufenden Liedes
     klang(art) {
       if (!ac || !tonLaut) return;
-      const L = LIEDER[lied] ?? LIEDER.sonne, t = ac.currentTime, s = (st, d, l = .2, i = "marimba", v = 0) => SPIEL[i](tonBus, ton(L, st) + 12, t + d, .2, l, v);
+      const L = LIEDER[lied] ?? LIEDER[STUECKE[lied]?.sonst] ?? LIEDER.sonne, t = ac.currentTime, s = (st, d, l = .2, i = "marimba", v = 0) => SPIEL[i](tonBus, ton(L, st) + 12, t + d, .2, l, v);
       ({ nimm: () => s(3, 0, .14), leg: () => { s(1, 0, .14); s(5, .07, .16) }, fach: () => [1, 3, 5, 8].forEach((x, i) => s(x, i * .07, .2, "glocke")),
         sieg: () => { [1, 3, 5, 8, 5, 8, 10].forEach((x, i) => s(x, i * .11, .22, "glocke")); [1, 3, 5].forEach(x => s(x, .8, .12, "klavier")) },
         tipp: () => { s(8, 0, .12, "glocke"); s(10, .08, .12, "glocke") }, geschenk: () => [5, 8, 10, 12].forEach((x, i) => s(x, i * .09, .16, "glocke")),
@@ -154,6 +166,7 @@ const Musik = (() => {
         aus: () => [5, 4, 3, 1].forEach((x, i) => SPIEL.klavier(tonBus, ton(L, x) - 7, t + i * .2, .3, .22)),
         bumm: () => { schlag(tonBus, "kick", t, .9); schlag(tonBus, "snare", t, .5); schlag(tonBus, "tom", t + .06, .6) } })[art]?.();
     },
+    laeuft: () => [lied, !!quelle],
     // Für Tests: rendert ein Lied ohne Lautsprecher
     async probe(k, sek = 20) {
       const o = new OfflineAudioContext(2, 24000 * sek, 24000), alt = [ac, aus, musikBus, tonBus, hall, rauschen];

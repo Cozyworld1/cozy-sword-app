@@ -6,7 +6,7 @@ Snoozy Sort: ein gemütliches Sortier-Puzzle für Android und den Browser.
 - `spiel.js`: Level, Regeln, Serien, Tipps
 - `tiere.js`, `welten.js`: gezeichnete Tiere und die 20 Welten
 - `avatar.js`, `profil.js`: Avatar, Profil, Münzen, Shop
-- `musik.js`: Musik und Klänge
+- `musik.js`: eigene Lieder und Klänge, `musik/`: gemeinfreie Stücke mit Quellen
 - `src/nativ.js`: Werbung (AdMob) und Käufe in der Android-App
 - `android/`: Android-Projekt (Capacitor)
 - `test/`: automatische Tests

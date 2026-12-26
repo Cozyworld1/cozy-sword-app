@@ -66,6 +66,19 @@ test("Browser-Vorschau verkauft nichts, auch keine Münzen", async () => {
   await p.click("#boerse"); await p.locator("#mreiter button").nth(2).click(); await p.locator(".paket").nth(1).click();
   assert.match(await p.innerText("#mmeldung"), /Vorschau/); assert.equal(await wert(p, "muenzen"), 50); assert.deepEqual(fehler, []);
 });
+test("Alle freien Lieder laden, fehlende werden ersetzt", async () => {
+  const { p, fehler } = await start(NATIV);
+  const lauf = async k => { await p.evaluate(k => Musik.lied(k), k); await p.waitForFunction(k => { const [l, d] = Musik.laeuft(); return d ? l === k : l === STUECKE[k].sonst }, k, { timeout: 15000 }); return p.evaluate(() => Musik.laeuft()) };
+  for (const k of await wert(p, "Object.keys(STUECKE)")) assert.deepEqual(await lauf(k), [k, true]);
+  assert.deepEqual(fehler, []); assert.equal(await wert(p, "WELTEN.every(w => STUECKE[w.lied] || LIEDER[w.lied])"), true);
+  await wert(p, 'STUECKE.morgensonne.datei="musik/fehlt.ogg"'); assert.deepEqual(await lauf("morgensonne"), ["sonne", false]);
+});
+test("Schnelles Tippen beim Laden friert nichts ein", async () => {
+  const { p, c, fehler } = await start(NATIV);
+  await c.route("**/profil.js", async r => { await new Promise(f => setTimeout(f, 600)); await r.continue() });
+  p.reload({ waitUntil: "commit" }); await p.waitForFunction(() => typeof zeig === "function" && $("los") && !$("los").hidden && typeof KATS === "undefined"); await p.evaluate(() => $("los").click());
+  await p.click("#los"); await p.click("#zahn"); assert.ok(await p.locator("#menue").isVisible()); assert.deepEqual(fehler, []);
+});
 test("fremder Code wird gesperrt", async () => {
   const { p } = await start();
   const r = await p.evaluate(async () => {

@@ -204,26 +204,26 @@ SZENEN.push(
 
 // ---------- Welten: Name [de, pl, en, fr], sechs Figuren, Lied (siehe musik.js) ----------
 const WELTEN = [
-  ["Obstkorb|Kosz owoców|Fruit basket|Corbeille de fruits", "🍓 🍋 🍇 🍊 🍉 🥝", "sonne"],
+  ["Obstkorb|Kosz owoców|Fruit basket|Corbeille de fruits", "🍓 🍋 🍇 🍊 🍉 🥝", "morgensonne"],
   ["Tierfreunde|Zwierzaki|Animal friends|Amis animaux", "🐶 🦊 🐸 🐼 🐰 🐨", "wiese"],
-  ["Zuckerland|Kraina słodyczy|Candy land|Pays des bonbons", "🍭 🥮 🍮 🍯 🥐 🍩", "zucker"],
-  ["Unterwasser|Pod wodą|Under the sea|Sous la mer", "🐙 🐠 🦀 🐳 🐚 🐢", "ozean"],
+  ["Zuckerland|Kraina słodyczy|Candy land|Pays des bonbons", "🍭 🥮 🍮 🍯 🥐 🍩", "zuckerwatte"],
+  ["Unterwasser|Pod wodą|Under the sea|Sous la mer", "🐙 🐠 🦀 🐳 🐚 🐢", "tiefsee"],
   ["Blumengarten|Ogród kwiatów|Flower garden|Jardin fleuri", "🌷 🌻 🍄 🌵 🍀 🌸", "abend"],
-  ["Werkstatt|Warsztat|Workshop|Atelier", "🔨 🔧 ✂️ 📏 🔑 🔩", "lofi"],
-  ["Weltall|Kosmos|Outer space|Espace", "🚀 🌍 ⭐ 👽 🛸 🌙", "sterne"],
-  ["Winterwald|Zimowy las|Winter woods|Forêt d'hiver", "⛄ ❄️ 🧣 🧤 🐧 🎿", "schnee"],
+  ["Werkstatt|Warsztat|Workshop|Atelier", "🔨 🔧 ✂️ 📏 🔑 🔩", "werkbank"],
+  ["Weltall|Kosmos|Outer space|Espace", "🚀 🌍 ⭐ 👽 🛸 🌙", "sternenflug"],
+  ["Winterwald|Zimowy las|Winter woods|Forêt d'hiver", "⛄ ❄️ 🧣 🧤 🐧 🎿", "schneeweg"],
   ["Sonnenstrand|Słoneczna plaża|Sunny beach|Plage au soleil", "⛱️ 🍦 🥥 🌴 👙 🏄", "strand"],
-  ["Geisternacht|Noc duchów|Ghost night|Nuit des fantômes", "🎃 👻 🦇 🕷️ 🍬 💀", "geister"],
+  ["Geisternacht|Noc duchów|Ghost night|Nuit des fantômes", "🎃 👻 🦇 🕷️ 🍬 💀", "geisterstunde"],
   ["Dschungel|Dżungla|Jungle|Jungle", "🐒 🦜 🐯 🐍 🍌 🐘", "trommel"],
-  ["Katzencafé|Kocia kawiarnia|Cat café|Café des chats", "☕ 🧁 🍪 🥨 🍰 🍵", "lofi"],
+  ["Katzencafé|Kocia kawiarnia|Cat café|Café des chats", "☕ 🧁 🍪 🥨 🍰 🍵", "katzenpause"],
   ["Regentag|Deszczowy dzień|Rainy day|Jour de pluie", "☔ 🌧️ 🐌 🦆 🌈 👢", "regen"],
   ["Wüstenoase|Pustynna oaza|Desert oasis|Oasis du désert", "🐪 🦊 🌵 🦎 🏺 ☀️", "wueste"],
   ["Zauberwald|Zaczarowany las|Magic forest|Forêt magique", "🦄 🧚 🔮 🏰 🐉 👑", "zauber"],
   ["Dinotal|Dolina dinozaurów|Dino valley|Vallée des dinos", "🦕 🦖 🥚 🌋 🍖 🌿", "trommel"],
-  ["Weihnachtsdorf|Świąteczna wioska|Christmas village|Village de Noël", "🎄 🎁 🔔 🦌 🎅 🍪", "schnee"],
+  ["Weihnachtsdorf|Świąteczna wioska|Christmas village|Village de Noël", "🎄 🎁 🔔 🦌 🎅 🍪", "wintertraum"],
   ["Bauernhof|Farma|Farm|La ferme", "🐮 🐷 🐔 🐑 🌽 🚜", "wiese"],
   ["Jahrmarkt|Wesołe miasteczko|Funfair|Fête foraine", "🎈 🎪 🎠 🎡 🍿 🤡", "jahrmarkt"],
-  ["Musikzimmer|Pokój muzyczny|Music room|Salle de musique", "🎸 🎹 🥁 🎺 🎻 🎤", "jahrmarkt"],
+  ["Musikzimmer|Pokój muzyczny|Music room|Salle de musique", "🎸 🎹 🥁 🎺 🎻 🎤", "melodie"],
 ].map(([namen, figuren, lied], i) => ({ namen: namen.split("|"), figuren: figuren.split(" "), lied, ...SZENEN[i] }));
 [["🍃", "🌸", "🍓"], ["🦋", "🌼", "🍃"], ["🍬", "💗", "🍭"], ["blase", "blase", "🐟"], ["🌸", "🦋", "🌸"], ["✨", "⚙️", "💛"]].forEach((l, i) => { WELTEN[i].luft = l });
 ["fall", "quer", "fall", "steig", "fall", "steig"].forEach((a, i) => { WELTEN[i].art = a });
