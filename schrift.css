@@ -1,0 +1,5 @@
+/* Nunito, SIL Open Font License 1.1. Liegt hier, damit nichts von fremden Servern geladen wird */
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(nunito-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(nunito-latin-ext-800.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+2020,U+20A0-20C0}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(nunito-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191-2193}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(nunito-latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02DC,U+2000-206F,U+20AC,U+2122,U+2191-2193}

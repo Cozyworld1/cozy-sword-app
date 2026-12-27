@@ -236,7 +236,7 @@ function zeigHeim() {
   zeigRaum();
   if (stil) {
     knopfReihe($("skat"), pt().kat, KATS.indexOf(sKat), i => { sKat = KATS[i]; probe = { ...avatar }; hNotiz = ""; zeigHeim(); $("hliste").scrollLeft = 0 });
-    $("hliste").replaceChildren(...DINGE[sKat].map(d => {
+    $("hliste").replaceChildren(...DINGE[sKat].filter(d => d[4] !== -1 || hat(sKat, d)).map(d => {
       const da = hat(sKat, d);
       return karte(sKat, d, probe[sKat] === d[0], da ? "" : d[3] ? pt().ab(d[3]) : "🪙 " + d[4], !da, () => {
         probe = { ...avatar, [sKat]: d[0] }; hNotiz = da ? "" : pt().probe;

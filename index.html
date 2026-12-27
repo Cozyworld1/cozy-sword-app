@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Dozy Sort ist ein gemütliches Kawaii-Sortierpuzzle mit endlosen Leveln, ähnlich wie Water Sort. Man verschiebt Figuren zwischen Fächern, bis jedes nur eine Sorte enthält. 20 gemalte Welten mit Musik, Avatar zum Gestalten, eigenes Zimmer zum Einrichten, Sticker-Album, Tagesaufgaben, Münzen, Shop, Siegesserien und vier Sprachen.">
 <meta name="description" content="Gemütliches Kawaii-Sortierpuzzle mit endlosen Leveln, 20 Welten und eigenem Avatar.">
 <meta name="theme-color" content="#ffe3cf">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="schrift.css">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
@@ -60,6 +60,7 @@
 <label><span data-t="klaenge"></span><input type="range" id="vt" min="0" max="1" step="0.1"></label>
 <label><input type="checkbox" id="vib"> <span data-t="vibration"></span></label>
 <button class="still" id="werbewahl" hidden></button>
+<button class="still" id="briefwahl" hidden></button>
 <nav id="recht" hidden><a class="still" id="datenschutz" href="datenschutz.html"></a><a class="still" id="impressum" href="impressum.html"></a><a class="still" id="nutzung" href="nutzung.html"></a></nav>
 </div>
 </section>
@@ -133,6 +134,7 @@
 <dialog id="aufgaben" aria-labelledby="atitel"><h2 id="atitel"></h2><div id="aliste"></div><p id="abonus"></p><button class="still" id="azu"></button></dialog>
 
 <script src="tiere.js"></script>
+<script src="dank.js"></script>
 <script src="symbole.js"></script>
 <script src="zeichen.js"></script>
 <script src="welten.js"></script>

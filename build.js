@@ -27,12 +27,12 @@ const fonts = [
     font("@fontsource/nunito", `nunito-${t}-${g}-normal.woff2`, `Nunito ${t}`, g)))].join("\n");
 
 // Alles liegt in eigenen Dateien, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
-for (const d of ["tiere.js", "symbole.js", "zeichen.js", "titel.woff2", "welten.js", "musik.js", "avatar.js", "spiel.js", "heim.js", "profil.js"]) copyFileSync(d, "www/" + d);
+for (const d of ["dank.js", "tiere.js", "symbole.js", "zeichen.js", "titel.woff2", "welten.js", "musik.js", "avatar.js", "spiel.js", "heim.js", "profil.js"]) copyFileSync(d, "www/" + d);
 if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true, filter: d => !d.endsWith(".md") });
 const schrift = t => t.replaceAll('"Nunito"', '"Nunito latin","Nunito latin-ext"');
 schreib("www/stil.css", fonts + "\n" + schrift(lies("stil.css", "utf8")));
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
-const html = lies("index.html", "utf8").replace(/<link href="https:\/\/fonts[^>]*>\n/, "")
+const html = lies("index.html", "utf8").replace('<link rel="stylesheet" href="schrift.css">\n', "")
   .replace('<script src="tiere.js">', '<script src="nativ.js"></script>\n<script src="tiere.js">')
   .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">`);
 if (/(src|href)="https?:|<script>/.test(html) || !html.includes("nativ.js")) throw new Error("index.html lädt etwas aus dem Internet oder enthält Skript");

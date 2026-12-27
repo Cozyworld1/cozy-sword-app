@@ -33,7 +33,7 @@ const sicherAvatar = () => merk("avatar", JSON.stringify(avatar));
 const neuFrei = l => KATS.flatMap(k => DINGE[k].filter(d => d[3] === l && !besitz.has(k + ":" + d[0])).map(d => d));
 
 function kaufeDing(kat, d) {
-  if (hat(kat, d) || muenzen < d[4]) return false;
+  if (hat(kat, d) || !(d[4] >= 0) || muenzen < d[4]) return false;
   muenzen -= d[4]; besitz.add(kat + ":" + d[0]); merk("besitz", JSON.stringify([...besitz])); sichere();
   avatar = { ...avatar, [kat]: d[0] }; probe = { ...avatar }; sicherAvatar();
   Musik.klang("geschenk"); regen(18, ["🪙", "✨", "💖"]); zeig();
@@ -92,7 +92,7 @@ function zeigMarkt() {
   $("mtitel").textContent = "🛍️ " + t.markt; $("mstand").textContent = t.stand(muenzen); $("mzu").textContent = TEXTE[lang].lzu; $("mtext").textContent = t.mtext[mTab];
   knopfReihe($("mreiter"), t.mtabs, mTab, i => { mTab = i; mWahl = null; mNotiz = ""; zeigMarkt() });
   if (mTab < 2) {
-    const liste = KATS.flatMap(k => DINGE[k].filter(d => mTab ? d[3] > 0 : d[3] === null).map(d => [k, d])).sort((a, b) => a[1][4] - b[1][4]);
+    const liste = KATS.flatMap(k => DINGE[k].filter(d => mTab ? d[3] > 0 : d[3] === null && d[4] >= 0).map(d => [k, d])).sort((a, b) => a[1][4] - b[1][4]);
     $("mliste").replaceChildren(...liste.map(([k, d]) => karte(k, d, mWahl?.[1] === d, hat(k, d) ? t.meins : (d[3] ? `🪙 ${d[4]} · Lv ${d[3]}` : "🪙 " + d[4]), false, () => { mWahl = [k, d]; mNotiz = ""; zeigMarkt() })));
   } else {
     const paket = (bild, titel, preis, zusatz, f, aus) => { const b = document.createElement("button"); b.className = "sache paket"; b.disabled = aus || beschaeftigt; for (const [e, x] of [["i", bild], ["b", titel], ["small", zusatz], ["small", preis]]) { const n = document.createElement(e); n.textContent = x; b.append(n) } b.onclick = f; return b };
@@ -128,6 +128,21 @@ function gibMuenzen(n) { muenzen += n; sichere(); Musik.klang("geschenk"); regen
 $("boerse").onclick = $("hboerse").onclick = () => { mTab = 0; mWahl = null; mNotiz = ""; zeigMarkt(); $("markt").showModal() };
 $("mzu").onclick = () => $("markt").close();
 $("markt").addEventListener("cancel", e => { if (beschaeftigt) e.preventDefault() });
+
+// ---------- Die Überraschung für alle, die wirklich alles geschafft haben ----------
+const DANK = {
+  de: { brief: "Der müde Kater ist extra für dich wach geblieben. Alle Tiere aus deinem Album sind gekommen, leise auf Zehenspitzen. Du hast so viel Ordnung in ihre Träume gebracht, dass jetzt alle gut schlafen.", p: (l, s, m) => [`Level ${l} erreicht`, `${s} Mal gewonnen`, `${m} Möbel gesammelt`], g: "Der Traumkranz für deinen Avatar. Den kann man nicht kaufen." },
+  en: { brief: "The sleepy cat stayed awake just for you. Every animal from your album has come, quietly on tiptoe. You brought so much order into their dreams that everyone sleeps well now.", p: (l, s, m) => [`Reached level ${l}`, `Won ${s} times`, `Collected ${m} pieces of furniture`], g: "The dream wreath for your avatar. Nobody can buy it." },
+  fr: { brief: "Le chat endormi est resté éveillé rien que pour toi. Tous les animaux de ton album sont venus, sur la pointe des pattes. Tu as si bien rangé leurs rêves que tout le monde dort bien maintenant.", p: (l, s, m) => [`Niveau atteint : ${l}`, `Victoires : ${s}`, `Meubles réunis : ${m}`], g: "La couronne de rêve pour ton avatar. Elle ne s'achète pas." },
+  pl: { brief: "Senny kot nie zasnął specjalnie dla Ciebie. Przyszły wszystkie zwierzęta z Twojego albumu, cichutko na paluszkach. W ich snach jest teraz taki porządek, że wszyscy śpią spokojnie.", p: (l, s, m) => [`Poziom: ${l}`, `Wygrane: ${s}`, `Zebrane meble: ${m}`], g: "Senny wianek dla Twojego awatara. Nie można go kupić." }
+};
+const wirklichAlles = () => level >= freiAb(WELTEN.length - 1) && sticker.size === ALLE.length && Object.keys(MOEBEL).every(hatMoebel) && KATS.every(k => DINGE[k].every(d => d[4] === -1 || hat(k, d)));
+function dank() {
+  besitz.add("kopf:traumkranz"); merk("besitz", JSON.stringify([...besitz])); merk("dank", 1); const t = DANK[lang], n = x => x.toLocaleString(lang), freunde = [...sticker], wahl = [3, 11, 24, 37, 48].map(i => bildVon(freunde[i % freunde.length]));
+  Dank.zeig({ sprache: lang, name, setzName: x => { name = x; merk("name", x) }, spiel: "Dozy Sort", brief: t.brief, punkte: t.p(n(level), n(siegeGesamt), n(Object.keys(MOEBEL).length)), wer: [...wahl.slice(0, 3), avatarSvg({ ...avatar, kopf: "traumkranz" }, "figur"), `<svg viewBox="-62 -64 124 148" aria-hidden="true">${ganzTier({ ...SCHLAF, hut: "muetze" })}</svg>`, ...wahl.slice(3)], geschenk: { bild: avatarSvg({ ...avatar, kopf: "traumkranz" }, "kopf"), text: t.g }, farben: { oben: "#3d3560", unten: "#c78f9c", papier: "#fffaf0", tinte: "#6b4a4e", knopf: "#ffd978", knopftext: "#6b4a4e" }, ton: k => Musik.klang(k === "auf" ? "kicher" : "sieg"), zu: () => zeig() });
+}
+$("briefwahl").onclick = dank;
+setInterval(() => { $("briefwahl").hidden = !lies("dank"); $("briefwahl").textContent = Dank.wort(lang); if (!lies("dank") && !document.hidden && !document.querySelector("dialog[open],.dank") && !tanzt && !hModus && wirklichAlles()) dank() }, 2500);
 
 // ---------- Los geht's ----------
 $("logo").innerHTML = `<svg viewBox="0 0 400 372" aria-hidden="true"><g font-family="'Dozy Titel','Nunito',system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#fffaf0" stroke="${TINTE}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"><text x="200" y="84" font-size="88">Dozy</text><text x="200" y="164" font-size="88" fill="#ffb1ab">Sort</text></g>
