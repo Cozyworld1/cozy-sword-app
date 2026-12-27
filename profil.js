@@ -89,7 +89,7 @@ const VIDEO_MUENZEN = 15;
 let mTab = 0, mWahl = null, mNotiz = "";
 function zeigMarkt() {
   const t = pt();
-  $("mtitel").textContent = "🛍️ " + t.markt; $("mstand").textContent = t.stand(muenzen); $("mzu").textContent = TEXTE[lang].lzu; $("mtext").textContent = t.mtext[mTab];
+  $("mtitel").textContent = "🛍️ " + t.markt; $("mstand").textContent = t.stand(muenzen); $("mzu").textContent = TEXTE[lang].lzu; $("mtext").textContent = t.mtext[mTab]; $("mkaufinfo").textContent = Recht.kauf(lang); $("mkaufinfo").hidden = mTab !== 2;
   knopfReihe($("mreiter"), t.mtabs, mTab, i => { mTab = i; mWahl = null; mNotiz = ""; zeigMarkt() });
   if (mTab < 2) {
     const liste = KATS.flatMap(k => DINGE[k].filter(d => mTab ? d[3] > 0 : d[3] === null && d[4] >= 0).map(d => [k, d])).sort((a, b) => a[1][4] - b[1][4]);
@@ -142,6 +142,11 @@ function dank() {
   Dank.zeig({ sprache: lang, name, setzName: x => { name = x; merk("name", x) }, spiel: "Dozy Sort", brief: t.brief, punkte: t.p(n(level), n(siegeGesamt), n(Object.keys(MOEBEL).length)), wer: [...wahl.slice(0, 3), avatarSvg({ ...avatar, kopf: "traumkranz" }, "figur"), `<svg viewBox="-62 -64 124 148" aria-hidden="true">${ganzTier({ ...SCHLAF, hut: "muetze" })}</svg>`, ...wahl.slice(3)], geschenk: { bild: avatarSvg({ ...avatar, kopf: "traumkranz" }, "kopf"), text: t.g }, farben: { oben: "#3d3560", unten: "#c78f9c", papier: "#fffaf0", tinte: "#6b4a4e", knopf: "#ffd978", knopftext: "#6b4a4e" }, ton: k => Musik.klang(k === "auf" ? "kicher" : "sieg"), zu: () => zeig() });
 }
 $("briefwahl").onclick = dank;
+$("rechtwahl").onclick = () => Recht.zeig({ sprache: lang, spiel: "Dozy Sort", admob: !!nativ, farben: { papier: "#fffaf0", tinte: "#6b4032" }, quellen: ["Musik: OpenGameArt.org, CC0. MintoDog (Cozy Puzzle), CleytonKauffman (Snow Theme, Underwater Theme II), yd (Short Loop: winter theme, Space Music: Out There), epb9000 (Creepy Ambient Loop)", "DynaPuff, Nunito: SIL Open Font License 1.1", "Fluent Emoji (Microsoft): MIT"], loeschen() {
+  geloescht = true; // Was bei Google Play bezahlt wurde, bleibt erhalten
+  try { for (const k of Object.keys(localStorage)) if (k !== "werbefrei" && k !== "eingeloest") localStorage.removeItem(k) } catch {}
+  location.reload();
+} });
 setInterval(() => { $("briefwahl").hidden = !lies("dank"); $("briefwahl").textContent = Dank.wort(lang); if (!lies("dank") && !document.hidden && !document.querySelector("dialog[open],.dank") && !tanzt && !hModus && wirklichAlles()) dank() }, 2500);
 
 // ---------- Los geht's ----------

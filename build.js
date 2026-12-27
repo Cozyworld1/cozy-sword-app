@@ -27,7 +27,7 @@ const fonts = [
     font("@fontsource/nunito", `nunito-${t}-${g}-normal.woff2`, `Nunito ${t}`, g)))].join("\n");
 
 // Alles liegt in eigenen Dateien, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
-for (const d of ["dank.js", "tiere.js", "symbole.js", "zeichen.js", "titel.woff2", "welten.js", "musik.js", "avatar.js", "spiel.js", "heim.js", "profil.js"]) copyFileSync(d, "www/" + d);
+for (const d of ["dank.js", "recht.js", "tiere.js", "symbole.js", "zeichen.js", "titel.woff2", "welten.js", "musik.js", "avatar.js", "spiel.js", "heim.js", "profil.js"]) copyFileSync(d, "www/" + d);
 if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true, filter: d => !d.endsWith(".md") });
 const schrift = t => t.replaceAll('"Nunito"', '"Nunito latin","Nunito latin-ext"');
 schreib("www/stil.css", fonts + "\n" + schrift(lies("stil.css", "utf8")));

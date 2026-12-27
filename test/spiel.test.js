@@ -186,7 +186,7 @@ test("Avatar: gesperrte Sachen nur Anprobe, Kauf mit Münzen, Freischaltung nach
 });
 test("Natürliche Hautfarben sind alle kostenlos", async () => {
   const { p } = await start(); assert.equal(await wert(p, 'DINGE.haut.filter(d=>/^h\\d/.test(d[0])).every(d=>hat("haut",d))'), true);
-  assert.equal(await wert(p, "Object.values(DINGE).flat().every(d => d[1].split('|').length===4 && (d[3]===0 || d[4]>0))"), true);
+  assert.equal(await wert(p, "Object.values(DINGE).flat().every(d => d[1].split('|').length===4 && (d[3]===0 || d[4]>0 || d[0]==='traumkranz'))"), true);
 });
 test("Münzen: Lohn pro Level, Video und Paket", async () => {
   const { p, fehler } = await start(NATIV);

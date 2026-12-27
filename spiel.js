@@ -55,7 +55,7 @@ const SPRACHEN = Object.keys(TEXTE);
 
 // ---------- Speicher ----------
 const lies = k => { try { return localStorage.getItem(k) } catch { return null } };
-const merk = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+let geloescht = false; const merk = (k, v) => { if (geloescht) return; try { localStorage.setItem(k, v) } catch {} };
 const zahl = (k, sonst, max = 1e6) => { const n = parseInt(lies(k)); return n >= 0 && n <= max ? n : sonst };
 let lang = lies("lang") || (navigator.language || "en").slice(0, 2);
 if (!Object.hasOwn(TEXTE, lang)) lang = "en";
@@ -233,7 +233,7 @@ function zeigLaden() {
   $("video").textContent = grund === "tipp" ? t.video3 : t.video; $("video").hidden = wf || !grund;
   $("kauf").textContent = preis ? t.kauf(preis) : t.keinshop; $("kauf").hidden = wf;
   $("restore").textContent = t.restore; $("restore").hidden = wf || !nativ;
-  $("lzu").textContent = t.lzu;
+  $("lzu").textContent = t.lzu; $("lkaufinfo").textContent = Recht.kauf(lang); $("lkaufinfo").hidden = wf;
   $("lmeldung").textContent = ladenText && t[ladenText];
   for (const id of ["video", "restore", "lzu"]) $(id).disabled = beschaeftigt;
   $("kauf").disabled = beschaeftigt || !preis;
@@ -388,7 +388,7 @@ function zeig() {
   $("zahn").setAttribute("aria-label", t.einst);
   $("werbewahl").textContent = t.werbewahl; $("werbewahl").hidden = !nativ?.wahlNoetig || werbefrei();
   for (const id of ["datenschutz", "impressum", "nutzung"]) $(id).textContent = t[id];
-  $("recht").hidden = !nativ;
+  $("recht").hidden = !nativ; $("rechtwahl").textContent = Recht.wort(lang);
   $("info").textContent = `🗺️ ${katzen ? t.katzen : WELTEN[w].namen[SPRACHEN.indexOf(lang)]}, ${t.level} ${level}`;
   const knapp = maxZuege() && maxZuege() - zuege <= 3;
   $("status").replaceChildren(...[[`👣 ${t.zuege}: ${zuege}${maxZuege() ? "/" + maxZuege() : ""}`, knapp], bombe !== null && [`💣 ${fig[regel.bombe.sorte]} ${Math.max(0, bombe)}`, bombe <= 3], serie > 0 && [`🔥 ${serie}`]].filter(Boolean)
