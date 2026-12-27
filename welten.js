@@ -212,27 +212,26 @@ const WELTEN = [
   ["Werkstatt|Warsztat|Workshop|Atelier", "🔨 🔧 ✂️ 📏 🔑 🔩", "werkbank"],
   ["Weltall|Kosmos|Outer space|Espace", "🚀 🌍 ⭐ 👽 🛸 🌙", "sternenflug"],
   ["Winterwald|Zimowy las|Winter woods|Forêt d'hiver", "⛄ ❄️ 🧣 🧤 🐧 🎿", "schneeweg"],
-  ["Sonnenstrand|Słoneczna plaża|Sunny beach|Plage au soleil", "⛱️ 🍦 🥥 🌴 👙 🏄", "strand"],
+  ["Sonnenstrand|Słoneczna plaża|Sunny beach|Plage au soleil", "⛱️ 🍦 🥥 🌴 🛟 🐬", "strand"],
   ["Geisternacht|Noc duchów|Ghost night|Nuit des fantômes", "🎃 👻 🦇 🕷️ 🍬 💀", "geisterstunde"],
   ["Dschungel|Dżungla|Jungle|Jungle", "🐒 🦜 🐯 🐍 🍌 🐘", "trommel"],
   ["Katzencafé|Kocia kawiarnia|Cat café|Café des chats", "☕ 🧁 🍪 🥨 🍰 🍵", "katzenpause"],
   ["Regentag|Deszczowy dzień|Rainy day|Jour de pluie", "☔ 🌧️ 🐌 🦆 🌈 👢", "regen"],
   ["Wüstenoase|Pustynna oaza|Desert oasis|Oasis du désert", "🐪 🦊 🌵 🦎 🏺 ☀️", "wueste"],
-  ["Zauberwald|Zaczarowany las|Magic forest|Forêt magique", "🦄 🧚 🔮 🏰 🐉 👑", "zauber"],
+  ["Zauberwald|Zaczarowany las|Magic forest|Forêt magique", "🦄 🪄 🔮 🏰 🐉 👑", "zauber"],
   ["Dinotal|Dolina dinozaurów|Dino valley|Vallée des dinos", "🦕 🦖 🥚 🌋 🍖 🌿", "trommel"],
   ["Weihnachtsdorf|Świąteczna wioska|Christmas village|Village de Noël", "🎄 🎁 🔔 🦌 🎅 🍪", "wintertraum"],
   ["Bauernhof|Farma|Farm|La ferme", "🐮 🐷 🐔 🐑 🌽 🚜", "wiese"],
-  ["Jahrmarkt|Wesołe miasteczko|Funfair|Fête foraine", "🎈 🎪 🎠 🎡 🍿 🤡", "jahrmarkt"],
+  ["Jahrmarkt|Wesołe miasteczko|Funfair|Fête foraine", "🎈 🎪 🎠 🎡 🍿 🎟️", "jahrmarkt"],
   ["Musikzimmer|Pokój muzyczny|Music room|Salle de musique", "🎸 🎹 🥁 🎺 🎻 🎤", "melodie"],
 ].map(([namen, figuren, lied], i) => ({ namen: namen.split("|"), figuren: figuren.split(" "), lied, ...SZENEN[i] }));
 [["🍃", "🌸", "🍓"], ["🦋", "🌼", "🍃"], ["🍬", "💗", "🍭"], ["blase", "blase", "🐟"], ["🌸", "🦋", "🌸"], ["✨", "⚙️", "💛"]].forEach((l, i) => { WELTEN[i].luft = l });
 ["fall", "quer", "fall", "steig", "fall", "steig"].forEach((a, i) => { WELTEN[i].art = a });
 
-// Dämpft alle Farben leicht in Richtung Warm, damit Hintergrund und Figuren zusammenpassen
+// Gibt allen Farben einen Hauch Warm, damit Hintergrund und Figuren zusammenpassen. Kein Grau: Die Farben sollen leuchten
 const matt = t => t.replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (_, x) => {
   if (x.length === 3) x = [...x].map(z => z + z).join("");
-  const [r, g, b] = [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)), grau = .3 * r + .59 * g + .11 * b;
-  return "#" + [[r, 243], [g, 226], [b, 200]].map(([z, w]) => Math.round((z * .74 + grau * .26) * .88 + w * .12).toString(16).padStart(2, "0")).join("");
+  return "#" + [0, 2, 4].map((i, n) => Math.round(parseInt(x.slice(i, i + 2), 16) * .9 + [255, 232, 205][n] * .1).toString(16).padStart(2, "0")).join("");
 });
 for (const w of WELTEN) for (const k of ["himmel", "oben", "unten"]) w[k] = matt(w[k]).replaceAll(matt(TINTE), TINTE);
 

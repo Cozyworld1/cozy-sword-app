@@ -78,7 +78,9 @@ const TIERE = {
 HUT.horn = tw("M-7-32L0-60L7-32Z", "#ecc987") + tl("M-4-42L4-45", 2.500);
 const teilTier = s => s.form || kopfTier(s);
 const SCHLAF = { ...TIERE["😺"], g: tl("M-20-2Q-14 5-8-2M8-2Q14 5 20-2") + baeckchen() + nase("#d9806c", 7) + tl("M-6 11Q-3 15 0 11Q3 15 6 11", 3) }; // schlafender Kater, Maskottchen
-// Setzt eine Figur in ein Element: gezeichnetes Tier, sonst Emoji
-function setzeFigur(e, z) {
-  if (Object.hasOwn(TIERE, z)) { e.innerHTML = `<svg class="tierbild" viewBox="-54 -56 108 98" aria-hidden="true">${teilTier(TIERE[z])}</svg>` } else { e.textContent = z; e.classList.add("emoji") }
-}
+// Macht gedeckte Farben kräftiger (ohne die braune Linie zu ändern), damit Tiere und Möbel neben den Bildern nicht blass wirken
+const lebendig = t => t.replace(/#([0-9a-f]{6})\b/gi, (a, x) => {
+  if (a === TINTE) return a; const c = [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)), m = c[0] * .3 + c[1] * .59 + c[2] * .11;
+  return m < 90 ? a : "#" + c.map(z => Math.round(Math.min(255, Math.max(0, (m + (z - m) * 1.28) * 1.035))).toString(16).padStart(2, "0")).join("");
+});
+for (const l of [...Object.values(TIERE), SCHLAF, HUT]) for (const k in l) if (typeof l[k] === "string") l[k] = lebendig(l[k]);

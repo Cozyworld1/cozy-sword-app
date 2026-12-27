@@ -130,8 +130,8 @@ $("mzu").onclick = () => $("markt").close();
 $("markt").addEventListener("cancel", e => { if (beschaeftigt) e.preventDefault() });
 
 // ---------- Los geht's ----------
-$("logo").innerHTML = `<svg viewBox="0 0 400 372" aria-hidden="true"><g font-family="'Bricolage Grotesque',system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#fbf4e6" stroke="${TINTE}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"><text x="200" y="84" font-size="88">Dozy</text><text x="200" y="164" font-size="88" fill="#f4b9aa">Sort</text></g>
-${tw("M322 112A26 26 0 1 0 346 148A22 22 0 1 1 322 112Z", "#f3d58c")}<g transform="translate(70 290)">${ganzTier(TIERE["🐼"])}</g><g transform="translate(330 290)">${ganzTier(TIERE["🦊"])}</g><g transform="translate(135 296)">${ganzTier(TIERE["🐰"])}</g><g transform="translate(266 296)">${ganzTier(TIERE["🐸"])}</g>
+$("logo").innerHTML = `<svg viewBox="0 0 400 372" aria-hidden="true"><g font-family="'Dozy Titel','Nunito',system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#fffaf0" stroke="${TINTE}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"><text x="200" y="84" font-size="88">Dozy</text><text x="200" y="164" font-size="88" fill="#ffb1ab">Sort</text></g>
+${tw("M322 112A26 26 0 1 0 346 148A22 22 0 1 1 322 112Z", "#ffd978")}<g transform="translate(70 290)">${ganzTier(TIERE["🐼"])}</g><g transform="translate(330 290)">${ganzTier(TIERE["🦊"])}</g><g transform="translate(135 296)">${ganzTier(TIERE["🐰"])}</g><g transform="translate(266 296)">${ganzTier(TIERE["🐸"])}</g>
 <g transform="translate(200 284)"><g transform="scale(1.12)">${ganzTier({ ...SCHLAF, hut: "muetze" })}</g><g fill="${TINTE}" font-family="Nunito,sans-serif" font-weight="800" class="funkel"><text x="44" y="-34" font-size="20">z</text><text x="56" y="-50" font-size="26">z</text></g></g></svg>`;
 if (lade()) zeig(); else mische();
 nativ?.beiAenderung(() => { zeig(); if ($("markt").open) zeigMarkt() });

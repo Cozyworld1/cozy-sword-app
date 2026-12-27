@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const HOEHE = 4; // Figuren pro Fach
 const NAME = "Dozy Sort";
 const KATZEN = "😺 😻 🙀 😹 😼 😽".split(" ");
-const BUNT = ["#eea79d", "#efc08a", "#f2df97", "#b5d09a", "#a6cbdb", "#c9b0db"];
+const BUNT = ["#ffb3ab", "#ffcd8f", "#ffe48c", "#bfe39a", "#a8dbf2", "#d9bdf2"];
 
 // ---------- Texte ----------
 const TEXTE = {
@@ -367,14 +367,16 @@ function zeig() {
     b.setAttribute("aria-pressed", wahl === i);
     a.forEach((x, k) => {
       const s = document.createElement("span"), blind = k < zu[i];
-      setzeFigur(s, blind ? "❓" : fig[x]); s.style.setProperty("--f", blind ? "#cfc3b4" : BUNT[x]); s.style.setProperty("--i", k);
-      if (!blind && bombe !== null && x === regel.bombe.sorte) s.classList.add("bombe");
+      setzeFigur(s, blind ? "❓" : fig[x]); s.style.setProperty("--f", blind ? "#f0dcc2" : BUNT[x]); s.style.setProperty("--i", k);
+      if (!blind && bombe !== null && x === regel.bombe.sorte) { const m = document.createElement("i"); m.className = "marke"; setzeFigur(m, "💣"); s.append(m) }
       if (i === neuFach && k >= neuAb) s.classList.add("neu");
       b.append(s);
     });
+    if (i === sperre) { const m = document.createElement("i"); m.className = "schloss"; setzeFigur(m, "🔒"); b.append(m) }
     b.onclick = () => tippe(i);
     return b;
   }));
+  $("brett").style.setProperty("--spalten", f.length <= 6 ? 3 : 4);
   if (fokus >= 0) $("brett").children[fokus]?.focus({ preventScroll: true });
   neuFach = -1;
 

@@ -20,6 +20,7 @@ const DINGE = {
   grund: [["rosa", "Rosa|Róż|Pink|Rose", ["#f6d3cb", "#e9b9a8"], 0], ["blauer", "Himmel|Niebo|Sky|Ciel", ["#cfe1e4", "#d9c3a2"], 0], ["gruen", "Wiese|Łąka|Meadow|Prairie", ["#dbe3bd", "#d3b78f"], 0], ["abend", "Abendrot|Zachód słońca|Sunset|Coucher de soleil", ["#f3c79c", "#cf9b84"], 15], ["pastell", "Pastell|Pastele|Pastel|Pastel", ["#f3e6b8", "#c8b5d6"], null, 200], ["galaxie", "Galaxie|Galaktyka|Galaxy|Galaxie", ["#5b5284", "#8b74a0"], null, 400], ["gold", "Gold|Złoto|Gold|Or", ["#f3dc9b", "#d9ab5c"], 80]],
 };
 for (const liste of Object.values(DINGE)) for (const d of liste) if (d[3] > 0) d[4] = Math.round(frueh(d[3]) / 10) * 10;
+for (const g of DINGE.grund) if (Array.isArray(g[2])) g[2] = g[2].map(lebendig);
 const ding = (kat, id) => DINGE[kat].find(d => d[0] === id);
 const STANDARD = {
   w: { typ: "w", haut: "h2", frisur: "lang", haarfarbe: "braun", augen: "abraun", mund: "smile", gesicht: "ohne", kopf: "schleife", outfit: "shirt", schuhe: "ballerina", freund: "ohne", grund: "rosa" },

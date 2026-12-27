@@ -224,6 +224,19 @@ for (const teil of [0, 1, 2, 3]) test(`Level ${teil}, ${teil + 4}, … bis 60 un
   }, teil);
   assert.deepEqual(r.aus, []); assert.ok(r.langsam < 2500, "Mischen dauert " + r.langsam + " ms"); assert.deepEqual(fehler, []);
 });
+test("jede Figur hat ein eigenes Bild, nirgends steht ein Emoji des Handys", async () => {
+  const { p, fehler } = await start(NATIV);
+  const r = await p.evaluate(async () => {
+    const ohne = WELTEN.flatMap(w => w.figuren).filter(z => !hatBild(z) && !Object.hasOwn(TIERE, z)), doppelt = WELTEN.filter(w => new Set(w.figuren).size < 6).length, rest = new Set(), luft = () => new Promise(r => setTimeout(r, 0));
+    const suche = async () => { await luft(); const l = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (l.nextNode()) { const n = l.currentNode; if (!n.parentNode.closest("script,style,select,svg")) for (const m of n.data.match(ZEICHEN) ?? []) if (!"✓✔".includes(m[0])) rest.add(m) } };
+    for (let i = 0; i < WELTEN.length; i++) { male(i); await suche() }
+    for (const l of [4, 12, 23, 42]) { level = l; serie = 3; mische(); await suche() } zeig();
+    $("info").click(); await suche(); $("welten").close(); for (let i = 0; i < 3; i++) { mTab = i; zeigMarkt(); await suche() } zeigSeite(1, true); for (const m of ["stil", "moebel", "tiere", null]) { bearbeite(m); await suche() } $("albumauf").click(); await suche(); $("album").close(); $("aufgabenauf").click(); await suche(); $("aufgaben").close();
+    oeffneProfil(0); await suche(); oeffneProfil(1); await suche(); $("profil").close(); zeigErgebnis(); await suche();
+    const nr = Object.values(vorratNr); return { ohne, doppelt, rest: [...rest], leer: [...document.querySelectorAll("use")].filter(u => !document.querySelector(u.getAttribute("href"))).length, einmal: new Set(nr).size === nr.length };
+  });
+  assert.deepEqual(r, { ohne: [], doppelt: 0, rest: [], leer: 0, einmal: true }); assert.deepEqual(fehler, []);
+});
 test("kein Überlauf auf kleinen Handys in allen Sprachen", async () => {
   const { p } = await start(NATIV, { breite: 320 });
   const eng = await p.evaluate(async () => {

@@ -42,6 +42,7 @@ const MOEBEL = {
   kamin: ["Kamin|Kominek|Fireplace|Cheminée", 600, "boden", re(-52, -84, 104, 84, "#d3b8a0", 6) + re(-60, -94, 120, 13, "#c79a6a") + tw("M-32 0V-40Q-32-62 0-62T32-40V0Z", "#5b4a48") + tw("M-20-2Q-26-26-8-42Q-6-28 2-36Q8-50 6-54Q28-34 20-2Z", "#e39a57", U + ' class="funkel"') + tw("M-9-2Q-10-16 2-24Q12-12 9-2Z", "#f3d58c", "") + tl("M-24-3H24", 7)],
   aquarium: ["Aquarium|Akwarium|Aquarium|Aquarium", 700, "boden", re(-46, -26, 92, 26, "#c79a6a") + re(-42, -84, 84, 58, "#b5dbe3", 8) + `<path d="M-40-34Q0-44 40-34V-30H-40Z" fill="#f3dcb8"/>` + `<g transform="translate(6 -62) scale(.4)"><g class="wipp">${TIERE["🐠"].form}</g></g>` + tl("M-26-36Q-32-48-26-58T-26-70", 5, "#9fb67c")],
 };
+for (const m of Object.values(MOEBEL)) m[3] = lebendig(m[3]);
 // ---------- Sticker ----------
 const SEITEN = ["🐻 🐼 🐰 🐨 🐶 🦊 🐸 🥔", "🐮 🐷 🐔 🐑 🦌 🐌", "🐙 🐠 🦀 🐳 🐢 🦆 🐧 ⛄", "🐯 🐒 🐘 🦜 🐍 🐪 🦎", "🦄 🐉 🦕 🦖 👽 👻 🦇 🕷️", "😺 😻 🙀 😹 😼 😽"].map(s => s.split(" ")), ALLE = SEITEN.flat();
 const SEITE_LOHN = 100, DOPPELT = 5, HOECHSTENS = 30;

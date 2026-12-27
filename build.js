@@ -24,11 +24,10 @@ const font = (paket, datei, name, gewicht) => {
 };
 const fonts = [
   ...["latin", "latin-ext"].flatMap(t => [[t, 600], [t, 800]].map(([t, g]) =>
-    font("@fontsource/nunito", `nunito-${t}-${g}-normal.woff2`, `Nunito ${t}`, g))),
-  font("@fontsource/bricolage-grotesque", "bricolage-grotesque-latin-800-normal.woff2", "Bricolage Grotesque", 800)].join("\n");
+    font("@fontsource/nunito", `nunito-${t}-${g}-normal.woff2`, `Nunito ${t}`, g)))].join("\n");
 
 // Alles liegt in eigenen Dateien, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
-for (const d of ["tiere.js", "welten.js", "musik.js", "avatar.js", "spiel.js", "heim.js", "profil.js"]) copyFileSync(d, "www/" + d);
+for (const d of ["tiere.js", "symbole.js", "zeichen.js", "titel.woff2", "welten.js", "musik.js", "avatar.js", "spiel.js", "heim.js", "profil.js"]) copyFileSync(d, "www/" + d);
 if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true, filter: d => !d.endsWith(".md") });
 const schrift = t => t.replaceAll('"Nunito"', '"Nunito latin","Nunito latin-ext"');
 schreib("www/stil.css", fonts + "\n" + schrift(lies("stil.css", "utf8")));

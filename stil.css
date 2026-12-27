@@ -1,9 +1,10 @@
+@font-face { font-family: "Dozy Titel"; src: url(titel.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 :root { color-scheme: light; --leiste: 58px; --k: clamp(26px, calc((100dvh - 428px) / 9.6), 46px); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; height: 100dvh; overflow: hidden; color: #6b4032; font: 16px "Nunito", ui-rounded, system-ui, sans-serif; text-align: center;
   padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); -webkit-tap-highlight-color: transparent; }
-h2 { font: 800 1.6rem/1.15 "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 8px; }
+h2 { font: 800 1.6rem/1.15 "Dozy Titel", "Nunito", system-ui, sans-serif; margin: 0 0 8px; }
 .unsichtbar { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 button { touch-action: manipulation; }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 4px solid #7d6a9c; outline-offset: 2px; }
@@ -107,14 +108,14 @@ header .rund { width: 48px; padding: 0; flex: none; font-size: 1.35rem; }
 .fach .tierbild { height: calc(var(--k) - 4px); padding-top: 1px; }
 .flug .tierbild, .funke .tierbild { width: 34px; } .welt .tierbild { height: 44px; }
 #status i { display: inline-block; vertical-align: -5px; font-style: normal; } #status .tierbild { height: 22px; }
-.fach .bombe::after { content: "💣"; position: absolute; right: 1px; top: -5px; font-size: .85rem; line-height: 1.4; }
+.marke { position: absolute; right: -3px; top: -7px; width: 20px; } .marke svg { display: block; }
 .fach.voll { background: #f6e2a6; }
 .fach.feier span { animation: welle .5s ease-in-out calc(var(--i) * 70ms) 2; }
 .fach.wahl { border-color: #e08a7c; box-shadow: 0 0 0 4px #e08a7c; }
 .fach.wahl span:last-child { animation: zappel .5s ease-in-out infinite alternate; }
 .fach.tipp { outline: 4px dashed #7d6a9c; outline-offset: 3px; }
 .fach.zu { background: #6b403266; }
-.fach.zu::before { content: "🔒"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; }
+.schloss { position: absolute; inset: 0; display: grid; place-items: center; } .schloss svg { width: min(70%, 48px); }
 .fach.auf { animation: auf .7s; }
 @keyframes welle { 50% { transform: translateY(-9px) rotate(5deg) scale(1.05); } }
 @keyframes zappel { from { transform: translateY(-8px) rotate(-4deg); } to { transform: translateY(-13px) rotate(4deg); } }
@@ -189,7 +190,6 @@ dialog .still { text-align: center; }
 .reiter button[aria-pressed="true"] { background: #f0b0a2; border-color: #6b4032; }
 .sache svg { display: block; width: 100%; border-radius: 12px; margin: 0 auto 4px; } .sache b, .sache small { display: block; font-size: .74rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
 .sache small:empty, .welt small:empty { display: none; }
-.emoji { text-shadow: 1px 0 0 #6b4032, -1px 0 0 #6b4032, 0 1px 0 #6b4032, 0 -1px 0 #6b4032; }
 .sache small { font-weight: 800; color: #9a5a48; } .sache.fern svg { opacity: .7; }
 .paket i { display: block; font-style: normal; font-size: 2rem; } .paket b { font-size: 1.05rem; } .paket small { font-size: .85rem; }
 #pbild svg { width: 100%; max-height: 40dvh; border: 3px solid #6b4032; border-radius: 22px; background: #efe6d5; }
@@ -208,8 +208,61 @@ dialog .still { text-align: center; }
 .flug { top: -40px; animation: fall 2.4s ease-in both; }
 @keyframes fall { to { transform: translate(var(--x), 112vh) rotate(420deg); } }
 .funke { font-size: 1.3rem; }
-.lob { font: 800 1.7rem "Bricolage Grotesque", system-ui, sans-serif; color: #fff; text-shadow: 0 3px 0 #8a5644, 2px 0 0 #8a5644, -2px 0 0 #8a5644, 0 -2px 0 #8a5644; animation: lob 1s ease-out both; white-space: nowrap; }
+.lob { font: 800 1.7rem "Dozy Titel", "Nunito", system-ui, sans-serif; color: #fff; text-shadow: 0 3px 0 #8a5644, 2px 0 0 #8a5644, -2px 0 0 #8a5644, 0 -2px 0 #8a5644; animation: lob 1s ease-out both; white-space: nowrap; }
 @keyframes lob { 0% { transform: translate(-50%, 0) scale(.3); } 25% { transform: translate(-50%, -24px) scale(1.2) rotate(-5deg); } 70% { opacity: 1; } 100% { transform: translate(-50%, -64px); opacity: 0; } }
 .helfer { left: 0; top: 0; font-size: 2.6rem; }
 .helfer svg { display: block; width: 130px; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } .flug, .luft { display: none; } #ansage.an { animation: ansage 2.6s steps(1) !important; } }
+
+/* ---------- Bilder statt Emojis ---------- */
+.bildchen { font-style: normal; display: inline-block; } .bildchen svg { display: inline-block; width: 1.42em; height: 1.42em; vertical-align: -.36em; padding: 0; margin: 0; }
+.luft svg { width: 1.5em; height: 1.5em; } .funke .zeichen, .flug .zeichen { width: 36px; }
+.fach .zeichen { display: block; height: calc(var(--k) - 2px); margin: auto; } .welt i > .zeichen { width: 46px; height: 46px; }
+#status i:not(.bildchen) .zeichen, #status i .tierbild { width: 24px; height: 24px; }
+
+/* ---------- Zuckerladen-Look: Karamellholz, Creme und genähte Kanten ---------- */
+:root { --rand: #6b4032; --creme: #fffaf0; --holz: #e9ae74; --holz2: #d8935a; --linie: #f6d7b3; --rosa: #ffb1ab; --mint: #cdecd4; --k: clamp(25px, calc((100dvh - 425px) / 9.6), 46px); }
+.knopf, #leiste button, #info, #status span, .reiter button, #ansage, .lob, #wischtipp { font-family: "Dozy Titel", "Nunito", system-ui, sans-serif; font-weight: 600; }
+.knopf { background: var(--rosa); border-radius: 20px; box-shadow: inset 0 0 0 3px #ffffff59, 0 4px 0 var(--rand); }
+.knopf:active { box-shadow: inset 0 0 0 3px #ffffff59, 0 1px 0 var(--rand); }
+.knopf:disabled { filter: none; background: #fdebd3; border-color: #cfa686; box-shadow: 0 4px 0 #cfa686; color: #a87b5e; } .knopf:disabled > * { opacity: .75; }
+.gold { background: #ffd978; }
+#los, #weiter, #tholen { background: #ffd978; }
+.still { color: #a5563f; }
+dialog { background: var(--creme); border-width: 4px; } dialog::backdrop { background: #7a3f2a80; }
+.notiz { background: #ffe9cf; }
+/* Markise über dem Spiel */
+#spiel { padding-top: 0; } #spiel header { position: relative; padding: 8px 0 0; margin-bottom: 26px; }
+#spiel header::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 100vw; height: calc(100% + 18px); transform: translateX(-50%); background: repeating-linear-gradient(90deg, #ffb1ab 0 28px, #fff6e8 28px 56px); background-position: 50% 0;
+  -webkit-mask: radial-gradient(circle 14px at 14px calc(100% - 14px), #000 98%, #0000) 50% 0 / 28px 100%, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 14px) no-repeat; mask: radial-gradient(circle 14px at 14px calc(100% - 14px), #000 98%, #0000) 50% 0 / 28px 100%, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 14px) no-repeat; }
+#info { background: var(--creme); box-shadow: 0 3px 0 var(--rand); font-size: 1.02rem; }
+#status span { background: var(--creme); border: 2px solid var(--linie); } #status .eng { border-color: #cf6257; background: #e5675e; }
+/* Regal aus Karamellholz */
+#brett { padding: 11px 9px 12px; border: 3px solid var(--rand); border-radius: 26px; background: linear-gradient(#f3c28d, var(--holz)); box-shadow: inset 0 0 0 3px #ffe0b5, inset 0 -7px 0 3px var(--holz2), 0 5px 0 #6b403240; gap: 12px 8px; }
+.fach { background: linear-gradient(#fff3de, var(--creme) 30%); border-radius: 18px; box-shadow: inset 0 5px 0 #f3d7b0, 0 4px 0 #a86a40; }
+.fach span { background: linear-gradient(#ffffff66, #fff0 45%), var(--f); box-shadow: inset 0 0 0 2px #ffffff8c, inset 0 -5px 0 #6b40321c; }
+.fach.voll { background: linear-gradient(#ffd978, #fff0bd 40%); box-shadow: inset 0 5px 0 #f7c65a, 0 4px 0 #a86a40; }
+.fach.wahl { border-color: var(--rand); box-shadow: 0 0 0 4px #fff, 0 0 0 8px #ff8f8a; }
+.fach.tipp { outline-color: #fff; }
+.fach.zu { background: repeating-linear-gradient(45deg, #ffe7c9 0 9px, #ffdcb6 9px 18px); border-style: dashed; }
+#knoepfe .knopf:nth-child(2):not(:disabled) { background: #ffd978; } #knoepfe .knopf:nth-child(4):not(:disabled) { background: var(--mint); }
+#knoepfe i svg { width: 1.55em; height: 1.55em; } #knoepfe small { background: #8f6bb5; border: 2px solid #fff; }
+#meldung:not(:empty) { background: var(--creme); border: 2px solid var(--linie); }
+#leiste { background: var(--creme); } #leiste button[aria-current] { background: var(--rosa); box-shadow: inset 0 0 0 3px #ffffff59; }
+#leiste small, #extras small { background: #ee6a62; border: 2px solid #fff; }
+#heim, #hpult, #ich, #extras .knopf, #menue, #ansage, #wischtipp { background: var(--creme); } #menue { border: 3px solid var(--rand); } #ansage { border-color: var(--rand); }
+/* Karten */
+.welt, .sache { background: #fff; border-color: var(--linie); } .welt.wahl, .sache.wahl { border-color: var(--rand); background: #ffe9d6; }
+.welt { box-shadow: inset 0 0 0 3px #ffffff80; } .welt:disabled { filter: none; } .welt:disabled i { opacity: .8; } 
+.sache svg { border-radius: 14px; } .reiter button { background: #fff; border-color: var(--linie); } .reiter button[aria-pressed="true"] { background: var(--mint); border-color: var(--rand); }
+.fuss, #mbild { background: var(--creme); } #pbild svg { background: #ffeedb; }
+.seite { background: #ffe9cf; } .sticker.fehlt { background: #ffdfbd; } .sticker.fehlt svg { filter: brightness(0) sepia(1) saturate(3) hue-rotate(-20deg); opacity: .16; }
+.balken { background: #ffe3c4; } .balken i { background: linear-gradient(90deg, #ffc1a8, #ff8f8a); }
+.aufgabe, .rang, #pziel, #elohn p, #ttage span { border: 2px solid var(--linie); } #ttage .an { background: #ffd978; border-color: var(--rand); }
+#esterne span { filter: grayscale(.9) opacity(.35); }
+/* Startbild ohne Schleier */
+#start { background: linear-gradient(#ffe9d4 18%, #ffe9d499 48%, #ffe9d400 66%); }
+#brett { grid-template-columns: repeat(var(--spalten, 4), minmax(0, 1fr)); }
+#status span { display: inline-flex; align-items: center; gap: 4px; } #status .bildchen svg { display: block; } #leiste i svg { width: 1.35em; height: 1.35em; }
+.sache .bildchen svg, #hliste .sache .bildchen svg { display: inline-block; width: 1.42em; height: 1.42em; border-radius: 0; margin: 0; }
+@media (max-width: 359px) { #knoepfe b { font-size: .66rem; letter-spacing: -.01em; } }

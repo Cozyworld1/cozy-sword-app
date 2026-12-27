@@ -35,4 +35,4 @@ await g.evaluate(() => { const logo = $("logo").innerHTML.replace('viewBox="0 0 
   document.body.innerHTML = `<div id="szene" style="z-index:0;inset:0"></div><div style="position:absolute;z-index:1;left:232px;top:8px">${logo}</div>`; male(1); document.querySelectorAll(".luft").forEach(e => e.remove()) });
 await g.waitForTimeout(300); await g.screenshot({ path: "store/titelbild-1024x500.png" });
 await b.close(); srv.close();
-function titelschrift() { return readFileSync("node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2").toString("base64") }
+function titelschrift() { return readFileSync("titel.woff2").toString("base64") }
