@@ -16,7 +16,7 @@ rmSync("www", { recursive: true, force: true });
 mkdirSync("www", { recursive: true });
 
 // Alles liegt in eigenen Dateien, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
-for (const d of ["marke.js", "dank.js", "recht.js", "titel.woff2", "musik.js", "zauber.js", "schrift.css", "stil.css", ...["latin", "latin-ext"].flatMap(t => [600, 800].map(g => `nunito-${t}-${g}.woff2`))]) copyFileSync(d, "www/" + d);
+for (const d of ["osterei.js", "marke.js", "dank.js", "recht.js", "titel.woff2", "musik.js", "zauber.js", "schrift.css", "stil.css", ...["latin", "latin-ext"].flatMap(t => [600, 800].map(g => `nunito-${t}-${g}.woff2`))]) copyFileSync(d, "www/" + d);
 for (const d of ["js", "bilder"]) cpSync(d, "www/" + d, { recursive: true });
 if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true, filter: d => !d.endsWith(".md") });
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
