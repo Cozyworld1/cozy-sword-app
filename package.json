@@ -18,7 +18,6 @@
   },
   "devDependencies": {
     "@capacitor/cli": "8.7.2",
-    "@fontsource/nunito": "6.0.0",
     "esbuild": "0.28.2"
   }
 }

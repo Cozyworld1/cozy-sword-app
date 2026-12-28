@@ -1,22 +1,8 @@
-// Zeichnet das App-Symbol in allen Android-Größen: node icons/symbol.mjs
-import { createRequire } from "node:module";
-import { mkdirSync, readFileSync } from "node:fs";
-const { chromium } = createRequire(import.meta.url)("playwright");
-const katze = `<g transform="translate(54 59) scale(.66)">${new Function(readFileSync("tiere.js", "utf8") + ";return kopfTier(SCHLAF)")()}</g>`;
-const grund = `<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#f9dcc4"/><stop offset="1" stop-color="#eeb0a0"/></linearGradient></defs>`;
-const b = await chromium.launch(), p = await b.newPage();
-async function bild(datei, px, inhalt, box = "0 0 108 108") {
-  await p.setViewportSize({ width: px, height: px });
-  await p.setContent(`<style>*{margin:0}svg{display:block}</style><svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${box}">${grund}${inhalt}</svg>`);
-  await p.screenshot({ path: datei, omitBackground: true });
-}
-const res = "android/app/src/main/res/", innen = "18 18 72 72";
-for (const [n, f] of [["mdpi", 1], ["hdpi", 1.5], ["xhdpi", 2], ["xxhdpi", 3], ["xxxhdpi", 4]]) {
-  const d = `${res}mipmap-${n}/`; mkdirSync(d, { recursive: true });
-  await bild(d + "ic_launcher_foreground.png", 108 * f, katze);
-  await bild(d + "ic_launcher_background.png", 108 * f, `<rect width="108" height="108" fill="url(#g)"/>`);
-  await bild(d + "ic_launcher.png", 48 * f, `<rect x="19" y="19" width="70" height="70" rx="17" fill="url(#g)"/>${katze}`, innen);
-  await bild(d + "ic_launcher_round.png", 48 * f, `<circle cx="54" cy="54" r="35" fill="url(#g)"/>${katze}`, innen);
-}
-await bild("icons/play-store-512.png", 512, `<rect width="108" height="108" fill="url(#g)"/>${katze}`, innen);
-await b.close();
+// Zeichnet das App-Symbol (Dozy mit Schlafmütze) in allen Android-Größen: node build.js test && node icons/symbol.mjs
+import { mkdirSync, writeFileSync } from "node:fs"; import { an, aus, start } from "../test/hilfe.js"; await an(); const { p } = await start();
+const bild = async (datei, px, art, box) => { const d = await p.evaluate(async ([px, art, box]) => { const { malGast, GAST } = await import("/js/gaeste.js"), { sternP } = await import("/js/betten.js"), c = document.createElement("canvas"); c.width = c.height = px; const x = c.getContext("2d"), k = px / box[2]; x.scale(k, k); x.translate(-box[0], -box[1]);
+  const grund = () => { const v = x.createLinearGradient(0, 18, 0, 90); v.addColorStop(0, "#3d3a78"); v.addColorStop(1, "#8f7fc4"); x.fillStyle = v; x.fillRect(0, 0, 108, 108); const m = document.createElement("canvas"); m.width = m.height = 400; const y = m.getContext("2d"); y.fillStyle = "#ffe9a8"; y.beginPath(); y.arc(200, 200, 160, 0, 7); y.fill(); y.globalCompositeOperation = "destination-out"; y.beginPath(); y.arc(275, 150, 140, 0, 7); y.fill(); x.drawImage(m, 27, 22, 18, 18); for (const [a, b, s] of [[74, 30, .3], [62, 25, .2], [83, 43, .2], [24, 46, .17]]) { x.save(); x.translate(a, b); x.scale(s, s); sternP(x, "#ffe9a8"); x.restore() } }, dozy = () => { x.save(); x.translate(51.5, 80); x.scale(.415, .415); malGast(x, GAST.dozy, "zu"); x.restore() };
+  if (art === "rund") { x.beginPath(); x.arc(54, 54, 35, 0, 7); x.clip() } if (art === "eck") { x.beginPath(); x.roundRect(19, 19, 70, 70, 17); x.clip() } if (art !== "vorn") grund(); if (art !== "hinten") dozy(); return c.toDataURL("image/png") }, [px, art, box]); writeFileSync(datei, Buffer.from(d.split(",")[1], "base64")) };
+const res = "android/app/src/main/res/", ganz = [0, 0, 108], innen = [18, 18, 72];
+for (const [n, f] of [["mdpi", 1], ["hdpi", 1.5], ["xhdpi", 2], ["xxhdpi", 3], ["xxxhdpi", 4]]) { const d = `${res}mipmap-${n}/`; mkdirSync(d, { recursive: true }); await bild(d + "ic_launcher_foreground.png", 108 * f, "vorn", ganz); await bild(d + "ic_launcher_background.png", 108 * f, "hinten", ganz); await bild(d + "ic_launcher.png", 48 * f, "eck", innen); await bild(d + "ic_launcher_round.png", 48 * f, "rund", innen) }
+await bild("icons/play-store-512.png", 512, "alles", innen); await aus();

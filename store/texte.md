@@ -5,33 +5,71 @@
 ## Deutsch
 **App-Name (höchstens 30 Zeichen):** Dozy Sort: Süßes Puzzle
 
-**Kurzbeschreibung (höchstens 80 Zeichen):** Sortiere süße Tiere, richte dein Zimmer ein und sammle Sticker. Ganz gemütlich!
+**Kurzbeschreibung (höchstens 80 Zeichen):** Bring müde Gäste ins richtige Bett. Ein gemütliches Puzzle mit Geschichte.
 
 **Beschreibung:**
-Mach es dir gemütlich! In Dozy Sort sortierst du süße Tiere und Leckereien, bis jedes Fach nur eine Sorte hat. Mit jedem Level verdienst du Münzen für dein eigenes kleines Zuhause.
+In der Herberge zum Schlummermond sind alle hundemüde. Nur liegt noch niemand im richtigen Bett. Hilf Kater Dozy und sortiere die Gäste, bis in jedem Bett nur eine Sorte liegt. Dann gibt es eine Decke, und es wird leise geschnarcht.
 
-🧩 Endlose Level: mal entspannt, mal mit Schlössern, Bomben und Boss-Leveln
-🏠 Dein Zuhause: Möbel, Deko und Tierfreunde frei hinstellen
-👗 Deine Figur: Frisuren, Outfits, Hüte und kleine Begleiter
-📖 Sticker-Album: 43 Sticker aus Überraschungstüten, die es nur fürs Spielen gibt
-📋 Jeden Tag drei neue Aufgaben
-🎵 20 gemalte Welten mit eigener Musik
+🛏️ 300 Level in 10 gemalten Zimmern, danach geht es endlos weiter
+🌙 Eine kleine Geschichte: Wer hat den Mondsplitter?
+📖 Gästebuch mit 60 Gästen, jeder mit eigener Macke und eigenem Traum
+🏠 Dein Zuhause mit vier Räumen und 147 Möbeln
+🐱 Deine Figur: Mensch oder eins von 17 Tieren, mit Pyjama und Mütze
+🎲 Rätsel des Tages, Nachtschicht, Schäfchen zählen und Kissenturm
+🎵 Eigene Musik für jedes Zimmer
 
-Das Spiel ist kostenlos und enthält Werbung sowie freiwillige Käufe. Alle drei Level schaltet ein kurzes Video die nächsten frei. Mit „No Ads“ spielst du ohne Werbung.
+Das Spiel ist kostenlos und enthält Werbung sowie freiwillige Käufe. Alle drei Level schaltet ein kurzes Video die nächsten frei. Mit „Ohne Werbung“ spielst du ganz ohne.
 
 ## English
 **App name:** Dozy Sort: Cute Puzzle
 
-**Short description:** Sort cute animals, decorate your room and collect stickers. So cosy!
+**Short description:** Tuck sleepy guests into the right bed. A cosy puzzle with a little story.
 
 **Description:**
-Get cosy! In Dozy Sort you sort cute animals and treats until every shelf holds just one kind. Every level earns you coins for your own little home.
+Everyone at the Slumber Moon Inn is terribly tired. But nobody is in the right bed yet. Help Dozy the cat and sort the guests until every bed holds just one kind. Then the blanket goes on and the quiet snoring begins.
 
-🧩 Endless levels: some relaxed, some with locks, bombs and boss levels
-🏠 Your home: place furniture, decorations and animal friends anywhere
-👗 Your avatar: hairstyles, outfits, hats and little companions
-📖 Sticker album: 43 stickers from surprise bags you can only earn by playing
-📋 Three new tasks every day
-🎵 20 painted worlds with their own music
+🛏️ 300 levels in 10 painted rooms, and it never has to end
+🌙 A little story: who has the moon splinters?
+📖 A guest book with 60 guests, each with their own quirk and their own dream
+🏠 Your home with four rooms and 147 pieces of furniture
+🐱 Your character: a human or one of 17 animals, with pyjamas and hats
+🎲 Daily puzzle, night shift, counting sheep and pillow tower
+🎵 Its own music for every room
 
-The game is free and contains ads and optional purchases. Every three levels, a short video unlocks the next ones. "No Ads" lets you play without ads.
+The game is free and contains ads and optional purchases. Every three levels, a short video unlocks the next ones. "No ads" lets you play without any.
+
+## Français
+**Nom de l'application :** Dozy Sort : puzzle tout doux
+
+**Description courte :** Mets les invités fatigués dans le bon lit. Un puzzle douillet avec une histoire.
+
+**Description :**
+À l'auberge de la Lune endormie, tout le monde tombe de sommeil. Mais personne n'est encore dans le bon lit. Aide le chat Dozy et trie les invités jusqu'à ce que chaque lit n'en accueille qu'une seule sorte. Ensuite, on tire la couverture, et ça ronfle tout doucement.
+
+🛏️ 300 niveaux dans 10 chambres peintes, puis ça continue sans fin
+🌙 Une petite histoire : qui a les éclats de lune ?
+📖 Un livre d'or avec 60 invités, chacun avec sa manie et son rêve
+🏠 Ta maison avec quatre pièces et 147 meubles
+🐱 Ton personnage : un humain ou l'un des 17 animaux, avec pyjama et bonnet
+🎲 Énigme du jour, garde de nuit, moutons à compter et tour d'oreillers
+🎵 Une musique pour chaque chambre
+
+Le jeu est gratuit et contient de la publicité ainsi que des achats facultatifs. Tous les trois niveaux, une courte vidéo débloque les suivants. Avec « Sans pub », tu joues sans aucune vidéo.
+
+## Polski
+**Nazwa aplikacji:** Dozy Sort: słodka układanka
+
+**Krótki opis:** Ułóż zmęczonych gości do właściwych łóżek. Przytulna układanka z historią.
+
+**Opis:**
+W Gospodzie Pod Śpiącym Księżycem wszyscy padają ze zmęczenia. Tylko nikt nie leży jeszcze we właściwym łóżku. Pomóż kotu Dozy i układaj gości, aż w każdym łóżku będzie tylko jeden rodzaj. Potem kołdra na wierzch i można cichutko chrapać.
+
+🛏️ 300 poziomów w 10 malowanych pokojach, a potem gra toczy się bez końca
+🌙 Mała historia: kto ma odłamki księżyca?
+📖 Księga gości z 60 gośćmi, każdy ma swój zwyczaj i swój sen
+🏠 Twój dom z czterema pokojami i 147 meblami
+🐱 Twoja postać: człowiek albo jedno z 17 zwierząt, w piżamie i czapce
+🎲 Zagadka dnia, nocna zmiana, liczenie owiec i wieża z poduszek
+🎵 Własna muzyka w każdym pokoju
+
+Gra jest darmowa, zawiera reklamy i dobrowolne zakupy. Co trzy poziomy krótki film odblokowuje następne. W wersji „Bez reklam” grasz bez żadnych filmów.

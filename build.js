@@ -1,8 +1,6 @@
 // Baut www/ für die Android-App. "test" nutzt Googles Test-Werbung, "release" deine echten IDs aus config.json.
 import { build } from "esbuild";
 import { readFileSync as lies, writeFileSync as schreib, mkdirSync, rmSync, copyFileSync, cpSync, existsSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
 
 const RECHT = ["datenschutz.html", "impressum.html", "nutzung.html"];
 const release = process.argv[2] === "release", c = JSON.parse(lies("config.json"));
@@ -17,23 +15,12 @@ if (release) {
 rmSync("www", { recursive: true, force: true });
 mkdirSync("www", { recursive: true });
 
-const req = createRequire(import.meta.url);
-const font = (paket, datei, name, gewicht) => {
-  copyFileSync(join(dirname(req.resolve(paket + "/package.json")), "files", datei), join("www", datei));
-  return `@font-face{font-family:"${name}";font-weight:${gewicht};font-display:swap;src:url(${datei}) format("woff2")}`;
-};
-const fonts = [
-  ...["latin", "latin-ext"].flatMap(t => [[t, 600], [t, 800]].map(([t, g]) =>
-    font("@fontsource/nunito", `nunito-${t}-${g}-normal.woff2`, `Nunito ${t}`, g)))].join("\n");
-
 // Alles liegt in eigenen Dateien, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
-for (const d of ["dank.js", "recht.js", "tiere.js", "symbole.js", "zeichen.js", "titel.woff2", "welten.js", "musik.js", "avatar.js", "spiel.js", "heim.js", "profil.js"]) copyFileSync(d, "www/" + d);
+for (const d of ["marke.js", "dank.js", "recht.js", "titel.woff2", "musik.js", "zauber.js", "schrift.css", "stil.css", ...["latin", "latin-ext"].flatMap(t => [600, 800].map(g => `nunito-${t}-${g}.woff2`))]) copyFileSync(d, "www/" + d);
+for (const d of ["js", "bilder"]) cpSync(d, "www/" + d, { recursive: true });
 if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true, filter: d => !d.endsWith(".md") });
-const schrift = t => t.replaceAll('"Nunito"', '"Nunito latin","Nunito latin-ext"');
-schreib("www/stil.css", fonts + "\n" + schrift(lies("stil.css", "utf8")));
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
-const html = lies("index.html", "utf8").replace('<link rel="stylesheet" href="schrift.css">\n', "")
-  .replace('<script src="tiere.js">', '<script src="nativ.js"></script>\n<script src="tiere.js">')
+const html = lies("index.html", "utf8").replace('<script src="marke.js">', '<script src="nativ.js"></script><script src="marke.js">').replace('<link rel="artifact-thumbnail" href="titelbild.jpg">\n', "").replace(/<meta name="claude:search"[^>]*>\n/, "")
   .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">`);
 if (/(src|href)="https?:|<script>/.test(html) || !html.includes("nativ.js")) throw new Error("index.html lädt etwas aus dem Internet oder enthält Skript");
 schreib("www/index.html", html);

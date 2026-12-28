@@ -1,38 +1,8 @@
-// Macht die Bilder für die Store-Seite: node build.js test && node store/bilder.mjs
-import { createRequire } from "node:module";
-import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
-const { chromium } = createRequire(import.meta.url)("playwright");
-const ART = { js: "text/javascript", css: "text/css", html: "text/html" };
-const srv = createServer((q, a) => { const d = q.url === "/" ? "/index.html" : q.url; try { const x = d === "/nativ.js" ? "" : readFileSync("www" + d); a.setHeader("content-type", ART[d.split(".").pop()] ?? "font/woff2"); a.end(x) } catch { a.statusCode = 404; a.end() } }).listen(0);
-const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch();
-const TITEL = { de: ["Dein eigenes Zuhause", "Sortiere süße Tiere", "Style deine Figur", "20 gemalte Welten", "Sammle alle Sticker", "Täglich neue Aufgaben"], en: ["Your own cosy home", "Sort cute animals", "Dress up your avatar", "20 painted worlds", "Collect every sticker", "New tasks every day"] };
-const ZIMMER = [["fenster", 75, 140], ["kerzen", 190, 62], ["uhr", 300, 100], ["bild", 185, 150], ["kamin", 290, 345], ["regal", 165, 335], ["bett", 90, 385], ["teppich", 205, 450], ["ich", 205, 456], ["🐰", 310, 470], ["🦊", 50, 478]];
-const SZENEN = [
-  zimmer => { raum = zimmer; bearbeite(null); zeigSeite(1, true) },
-  () => { level = 4; mische(); zeigSeite(0, true) },
-  () => { avatar = { ...avatar, kopf: "frosch" }; sKat = "kopf"; bearbeite("stil"); zeigSeite(1, true) },
-  () => { bearbeite(null); level = 42; mische(); zeigSeite(0, true) },
-  () => { $("albumauf").click() },
-  () => { $("album").close(); level = 12; zaehle("siege", 3); zaehle("faecher", 9); zaehle("sterne", 5); zaehle("ohne", 1); zeigSeite(1, true); $("aufgabenauf").click() }];
-for (const sprache of ["de", "en"]) {
-  const c = await b.newContext({ viewport: { width: 390, height: 730 }, deviceScaleFactor: 2.2, locale: sprache, reducedMotion: "reduce" }), p = await c.newPage();
-  await p.addInitScript(() => { const d = new Date(); localStorage.profil = 1; localStorage.gewischt = 1; localStorage.tag = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; localStorage.name = "Mia" });
-  await p.goto(url); await p.click("#los");
-  await p.evaluate(() => { muenzen = 480; for (const k in MOEBEL) moebel.add(k); for (const z of ALLE.slice(0, 27)) sticker.add(z); level = 12; sterneGesamt = 31; tueten = 2; besitz.add("kopf:frosch"); $("tag").open && $("tag").close(); zeig() });
-  const f = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  for (const [i, s] of SZENEN.entries()) {
-    await p.evaluate(s, ZIMMER); await p.waitForTimeout(350);
-    await p.evaluate(() => $("ansage").classList.remove("an")); const bild = (await p.screenshot()).toString("base64");
-    await f.setContent(`<style>@font-face{font-family:T;src:url(data:font/woff2;base64,${titelschrift()})}body{margin:0;height:1920px;background:linear-gradient(#fbe9d6,${["#f4b9aa", "#b7cf9c", "#c9b0db", "#a6cbdb", "#f3d58c", "#eeb0a8"][i]});text-align:center;overflow:hidden}h1{margin:64px 20px 44px;font:800 84px/1.08 T;color:#6b4032}img{width:836px;border:12px solid #6b4032;border-radius:64px;box-shadow:0 24px 60px #6b403266}</style><h1>${TITEL[sprache][i]}</h1><img src="data:image/png;base64,${bild}">`);
-    await f.evaluate(() => document.fonts.ready); await f.screenshot({ path: `store/${sprache}-${i + 1}.png` });
-  }
-  await c.close(); await f.close();
-}
-// Großes Titelbild, 1024 x 500
-const g = await b.newPage({ viewport: { width: 1024, height: 500 } }); await g.goto(url); await g.waitForTimeout(300);
-await g.evaluate(() => { const logo = $("logo").innerHTML.replace('viewBox="0 0 400 372"', 'viewBox="30 0 350 186" width="560"').replace(/<g transform="translate\(70 290[^]*$/, "</svg>");
-  document.body.innerHTML = `<div id="szene" style="z-index:0;inset:0"></div><div style="position:absolute;z-index:1;left:232px;top:8px">${logo}</div>`; male(1); document.querySelectorAll(".luft").forEach(e => e.remove()) });
-await g.waitForTimeout(300); await g.screenshot({ path: "store/titelbild-1024x500.png" });
-await b.close(); srv.close();
-function titelschrift() { return readFileSync("titel.woff2").toString("base64") }
+// Macht die Bilder für die Store-Seite: node build.js test && node store/bilder.mjs [de,en,fr,pl]   Das große Titelbild kommt aus werkzeug/titel.html
+import { readFileSync, readdirSync } from "node:fs"; import { createRequire } from "node:module"; import { an, aus, start, wert } from "../test/hilfe.js"; const { chromium } = createRequire(import.meta.url)("playwright"); await an(); const b = await chromium.launch();
+const TITEL = { de: ["Bring alle müden Gäste ins Bett", "Komm in die Herberge zum Schlummermond", "Triff 60 Gäste mit eigenen Träumen", "Entdecke 10 gemalte Zimmer", "Kissenturm, Nachtschicht und mehr", "Such dir aus, wer du sein willst"], en: ["Tuck in every sleepy guest", "Welcome to the Slumber Moon Inn", "Meet 60 guests and their dreams", "Discover 10 painted rooms", "Pillow tower, night shift and more", "Choose who you want to be"], fr: ["Mets au lit tous les invités", "Bienvenue à l'auberge", "Rencontre 60 invités rêveurs", "Découvre 10 chambres peintes", "Tour d'oreillers et plus encore", "Choisis qui tu veux être"], pl: ["Ułóż do snu wszystkich gości", "Witaj w naszej gospodzie", "Poznaj 60 śpiących gości", "Odkryj 10 malowanych pokoi", "Wieża z poduszek i inne gry", "Wybierz, kim chcesz być"] };
+const herz = {}, SZENEN = [() => { __spiel.beginne(43, { frisch: 1 }) }, () => { __spiel.seite(0) }, () => { __spiel.M.gaeste() }, () => { __spiel.M.reise() }, () => { __spiel.SP.auf("turm"); let T = performance.now(); for (let n = 0; n < 9; n++) { let g = 0; const st = __spiel.SP.stand().st, vor = () => { T += 16; __spiel.SP.mal(T) }; while (g++ < 900 && (st.fall || Math.abs(st.cx + Math.sin(st.ph) * 132 - st.W.at(-1).x) > 5)) vor(); for (let i = 0; i < 24; i++) vor(); g = 0; while (g++ < 900 && Math.abs(st.cx + Math.sin(st.ph) * 132 - st.W.at(-1).x) > 5) vor(); document.querySelector("#mFl").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true })); for (let i = 0; i < 60; i++) vor() } }, () => { __spiel.A.avatar() }];
+const F = ["#e8a878", "#9fb4dc", "#b9d696", "#c9c0ee", "#f0b0bc", "#f2cf7c"], schrift = readFileSync("titel.woff2").toString("base64");
+for (const sprache of (process.argv[2] ?? "de,en,fr,pl").split(",")) { const { WELTGAST } = await import("../js/gaeste.js"); WELTGAST.flat().slice(0, 34).forEach((g, i) => herz[g.id] = [44, 22, 12, 6, 2][i % 5]); const { p, c } = await start({ breite: 412, hoehe: 760, sprache: { de: "de-DE", en: "en-GB", fr: "fr-FR", pl: "pl-PL" }[sprache], stand: { lv: 98, m: 860, frei: 9, st: "3".repeat(97), name: "Mika", herz, besuch: ["rubi", "stups"], ich: { art: "mensch", haar: 2, haarF: 1, haut: 1, kleid: "latz", hut: "schleife" }, moeb: ["rund.1", "sofa.0", "stehlampe.0", "regal.1", "korb.0", "bild1.0", "lichter.0", "uhr.0", "topf.0"], raum: { stube: [["rund.1", 224, 742], ["lichter.0", 215, 330], ["bild1.0", 95, 440], ["uhr.0", 250, 430], ["regal.1", 372, 628], ["sofa.0", 112, 640], ["stehlampe.0", 232, 622], ["topf.0", 300, 634]].map(([k, x, y]) => ({ k, x, y, f: 0 })) }, rk: { nacht: 31, schaf: 7, turm: 9 } } }); const f = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  for (const [i, s] of SZENEN.entries()) { await wert(p, () => { document.querySelector("#meldung").classList.remove("da"); __spiel.M.alleZu(); if (!document.querySelector("#buehne").hidden) { document.querySelector("#buehne").hidden = true } }); await wert(p, s); await p.waitForTimeout(700); await wert(p, () => document.querySelector("#meldung").classList.remove("da")); await p.waitForTimeout(280); const bild = (await p.screenshot()).toString("base64"); await f.setContent(`<style>@font-face{font-family:T;src:url(data:font/woff2;base64,${schrift})}body{margin:0;height:1920px;background:linear-gradient(#fbf0d8,${F[i]});text-align:center;overflow:hidden}h1{margin:62px 60px 40px;height:176px;display:grid;place-items:center;font:400 80px/1.08 T;color:#4b2a1e;text-wrap:balance}img{width:852px;border:12px solid #4b2a1e;border-radius:60px 68px 56px 64px;box-shadow:0 20px 0 #4b2a1e33}</style><h1>${TITEL[sprache][i]}</h1><img src="data:image/png;base64,${bild}">`); await f.evaluate(() => document.fonts.ready); await f.waitForTimeout(80); await f.screenshot({ path: `store/${sprache}-${i + 1}.jpg`, type: "jpeg", quality: 88 }) } await c.close(); await f.close() }
+await b.close(); await aus();

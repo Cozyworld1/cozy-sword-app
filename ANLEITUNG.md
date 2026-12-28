@@ -1,15 +1,15 @@
 # Dozy Sort: So kommt die App in den Play Store
 
 ## Was schon fertig ist
-- Endlose Level, 20 gemalte Welten mit eigener Musik, 4 Sprachen
-- Hindernisse, an denen man scheitern kann: Zuglimit, Bomben, Schlösser, verdeckte Figuren, Boss alle 10 Level
-- Siegesserie, Tagesserie, Sterne, Tipps und Rettung
-- Avatar mit Freischaltungen, Profilname, Münzen und Shop
-- Eigenes Zimmer: 21 Möbel und Deko zum Kaufen mit Münzen, frei verschiebbar. Vor dem Kauf steht alles zur Ansicht im Zimmer
-- Sticker-Album mit Überraschungstüten. **Verkaufe die Tüten nie für Geld oder Münzen:** Zufallskäufe können die Altersfreigabe erhöhen und sind in manchen Ländern verboten
-- Drei Tagesaufgaben
+- 300 Level mit Geschichte in 10 gemalten Zimmern, danach endlos, eigene Musik je Zimmer, 4 Sprachen
+- Zehn Level-Arten: Zuglimit, Wecker, Vorhängeschloss, Sofa, Stockbett, Decken, Eile, Mondnacht, Rätsel und ruhige Level
+- Rätsel des Tages und drei kleine Spiele: Nachtschicht, Schäfchen zählen, Kissenturm (Münzen pro Tag gedeckelt)
+- Gästebuch mit 60 Gästen, Freundschaftsstufen und Besuch
+- Eigene Figur: Mensch oder 17 Tiere, Pyjamas und Mützen
+- Zuhause mit vier Räumen und 147 Möbeln, frei verschiebbar
+- Siegesserie, Sterne, Tipps, Rettung, Betthupferl und drei Tagesaufgaben
 - Zwei Seiten zum Wischen: links dein Zuhause (dort startet die App), rechts das Spiel
-- Im Ordner `store/`: Titelbild, je 6 Bilder auf Deutsch und Englisch und die Texte für die Store-Seite. Das App-Symbol liegt in `icons/play-store-512.png`
+- Im Ordner `store/`: Titelbild, je 6 Bilder und die Texte in allen vier Sprachen, alles für die Store-Seite. Das App-Symbol liegt in `icons/play-store-512.png`
 - 3 Level frei, danach ein Belohnungsvideo für 3 weitere
 - „No Ads“ als einmaliger Kauf für 1,99 €, mit Wiederherstellen und Rücknahme bei Erstattung
 - Vier Münzpakete als Käufe. Jede Zahlung wird genau einmal gutgeschrieben, auch nach einem Absturz

@@ -1,12 +1,14 @@
 # Wie lange hält Dozy Sort?
 
-Schätzung aus `node test/dauer.cjs`: Zuglängen vom echten Löser, das Tempo ist angenommen. Die Level selbst sind endlos.
+Simulation mit den echten Regeln, Preisen und Belohnungen: `node test/dauer.mjs`. Die Zuglängen kommen vom echten Löser. Angenommen ist nur das Tempo (2,3 Sekunden je Zug, 20 % Umwege, knappe Level werden manchmal wiederholt).
 
-| Stand | Spielweise | Alle Welten offen | Album voll | Alle Möbel, also alles |
+| Stand | Spielweise | Geschichte zu Ende | Alle 60 Gäste beste Freunde | Wirklich alles |
 |---|---|---|---|---|
-| 27.12.2026 | 2x 8 Min. am Tag | Tag 3 | Tag 8 | Tag 19 (Level 251) |
-| | 3x 12 Min. | Tag 2 | Tag 4 | Tag 10 (Level 284) |
-| | 4x 25 Min. | Tag 1 | Tag 2 | Tag 4 (Level 307) |
-| Zweite Möbelsammlung (22 Stücke) | 2x 8 Min. | Tag 3 | Tag 8 | Tag 125 (Level 1750), 36 Std. |
-| | 3x 12 Min. | Tag 2 | Tag 4 | Tag 64 (Level 1980), 40 Std. |
-| | 4x 25 Min. | Tag 1 | Tag 2 | Tag 26 (Level 2122), 43 Std. |
+| 27.12.2026, altes Spiel | 2x 8 Min. am Tag | keine Geschichte | keine Gäste | 36 Std. |
+| | 3x 12 Min. | | | 40 Std. |
+| | 4x 25 Min. | | | 43 Std. |
+| 28.12.2026, neues Spiel | 2x 8 Min. am Tag | 9 Std., Tag 31 | 11 Std., Tag 38 | 41 Std., Tag 138 |
+| | 3x 12 Min. | 9 Std., Tag 15 | 11 Std., Tag 18 | 49 Std., Tag 76 |
+| | 4x 25 Min. | 8 Std., Tag 5 | 10 Std., Tag 6 | 57 Std., Tag 34 |
+
+„Wirklich alles“: 300 Level mit Geschichte, alle 60 Gäste mit vollen Herzen, alle 178 Möbel, Pyjamas und Mützen. Die Level gehen danach endlos weiter, dazu kommen das Rätsel des Tages und drei kleine Spiele.
