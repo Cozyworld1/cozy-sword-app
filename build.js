@@ -18,7 +18,7 @@ mkdirSync("www", { recursive: true });
 // Alles liegt in eigenen Dateien, damit die Sicherheitsregel (CSP) fremden Code komplett sperren kann
 for (const d of ["osterei.js", "marke.js", "dank.js", "recht.js", "titel.woff2", "musik.js", "zauber.js", "schrift.css", "stil.css", ...["latin", "latin-ext"].flatMap(t => [600, 800].map(g => `nunito-${t}-${g}.woff2`))]) copyFileSync(d, "www/" + d);
 for (const d of ["js", "bilder"]) cpSync(d, "www/" + d, { recursive: true });
-if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true, filter: d => !d.endsWith(".md") });
+if (existsSync("musik")) cpSync("musik", "www/musik", { recursive: true, filter: d => !/\.(md|mp3)$/.test(d) });
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 const html = lies("index.html", "utf8").replace('<script src="marke.js">', '<script src="nativ.js"></script><script src="marke.js">').replace('<link rel="artifact-thumbnail" href="titelbild.jpg">\n', "").replace(/<meta name="claude:search"[^>]*>\n/, "")
   .replace('<meta charset="utf-8">', () => `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">`);

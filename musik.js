@@ -32,6 +32,7 @@ const STUECKE = {
   geisterstunde: { name: "Geisterstunde", datei: "musik/geisterstunde.ogg", sonst: "geister" },
 };
 
+const OGG = !!new Audio().canPlayType('audio/ogg; codecs="vorbis"');
 const Musik = (() => {
   let ac, aus, musikBus, tonBus, hall, rauschen, lied = null, laut = .7, tonLaut = .8, schritt = 0, zeit = 0, uhr = 0, quelle = null, bus = null, wunsch = null;
   const puffer = {};
@@ -137,7 +138,8 @@ const Musik = (() => {
   async function stueck(k) {
     lied = k;
     try {
-      puffer[k] ??= fetch(STUECKE[k].datei).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() }).then(b => new OfflineAudioContext(2, 1, 32000).decodeAudioData(b)); // 32 kHz spart auf kleinen Handys Speicher
+      const hol = u => fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() }).then(b => new OfflineAudioContext(2, 1, 32000).decodeAudioData(b)); // 32 kHz spart auf kleinen Handys Speicher
+      puffer[k] ??= (OGG ? hol(STUECKE[k].datei) : Promise.reject()).catch(() => hol(STUECKE[k].datei.replace(/ogg$/, "mp3"))); // ältere iPhones kennen kein Ogg
       const b = await puffer[k];
       if (lied !== k || bus) return;
       bus = ac.createGain(); bus.gain.value = STUECKE[k].laut ?? .8; bus.connect(musikBus);

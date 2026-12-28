@@ -16,3 +16,5 @@ Alle Stücke stehen auf OpenGameArt.org unter **CC0** (gemeinfrei: Nutzung auch 
 | geisterstunde.ogg | [Creepy Ambient Loop](https://opengameart.org/content/creepy-ambient-loop) | epb9000 |
 
 Die übrigen Lieder in `musik.js` sind eigens für dieses Spiel geschrieben.
+
+Zu jeder Ogg-Datei gibt es dieselbe Musik als MP3. Die nehmen nur ältere iPhones (vor iOS 18.4), alle anderen Geräte laden weiter das kleinere Ogg.
