@@ -31,7 +31,7 @@ const GETOENT = {}; function getoent(n, f) { const k = n + f; if (GETOENT[k]) re
 const TON = {}; export const ton = f => f.length > 7 ? f : TON[f] ??= misch(f, "#c99f72", .1);
 
 export class Stift {
-  constructor(x, o = {}) { this.x = x; this.b = (o.b ?? 4.4) * .82; this.lf = o.lf ?? LINIE; this.z = zufall(o.saat ?? 7); this.kw = o.korn ?? .8; this.fk = o.faser ?? .42 }
+  constructor(x, o = {}) { this.x = x; this.b = (o.b ?? 4.4) * .82; this.lf = o.lf ?? LINIE; this.z = zufall(o.saat ?? 7); this.kw = o.korn ?? .8; this.fk = o.faser ?? .42; this.tu = o.tusche ?? 1 }
   weg(P, zu = true) { const x = this.x; x.beginPath(); P.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); if (zu) x.closePath() }
   stoff(n, f, a, b, w, h, al, gr = .5, dr = 0) { const x = this.x, p = x.createPattern(f ? getoent(n, f) : stoff(n), "repeat"); x.globalAlpha = al; x.fillStyle = p; x.save(); x.translate(a, b); x.rotate(dr); x.scale(gr, gr); const r = hypot(w, h) / gr; x.fillRect(-r, -r, r * 2, r * 2); x.restore(); x.globalAlpha = 1 }
   // Fläche: matte Farbe mit Borstenzug, ein harter Schatten unten rechts, Lichtkante oben links, Schraffur, Korn. o.in malt Muster, o.b = Strichbreite
@@ -45,9 +45,16 @@ export class Stift {
     if (sch && g > 7) { const k = min(g * (o.st ?? .2) * .62, 13) * (o.sx === 0 ? 0 : 1), m = min(g * .13, 13); if (gross) sichel(-k * 1.9, -m * 1.9, dk, .34 * sch * 1.5 * this.fk, "stift"); sichel(-k, -m, dk, .56 * sch * 1.35) }
     if (li && gross) sichel(min(g * .05, 3.4), min(g * .055, 3.8), hell(f0, .9), .62 * li * 1.4);
     if (this.kw && !o.glatt) { this.stoff("papier", 0, a, b, w, h, this.kw * .5, .5); if (gross) this.stoff("licht", 0, a + 5, b, w, h, .34, .55) }
+    if (sch && g > 17 && g < 240 && !o.glatt && o.tusche !== 0 && this.tu) this.tusche(a, b, w, h, g, dk, sch);
     if (o.t && g > 12) { const n = P.length; let bi = 0, bw = -1e9; P.forEach(([u, v], i) => { const q = -(u - a) / w * .6 - (v - b) / h; if (q > bw) { bw = q; bi = i } }); const [u, v] = P[bi], mx = a + w / 2, my = b + h / 2, px = mix(u, mx, .24), py = mix(v, my, .24), r = min(g * .13, 12) * min(1.15, o.t); this.strich([[px - r, py + r * .62], [px - r * .4, py - r * .05], [px + r * .3, py - r * .5], [px + r, py - r * .7]], r * .42, hell(f0, .95)); this.punkt(px + r * 1.55, py - r * .82, r * .17, hell(f0, .95)) }
     x.restore(); if (o.b !== 0) this.rand(P, (o.b ?? this.b / .82) * .82, o.lf ?? (this.lf === LINIE ? misch(LINIE, dunkel(f0, 1), .24) : this.lf), true, o.l ?? 1); return this
   }
+  // Tuscheschraffur wie von der Feder: gebogene, spitz auslaufende Striche in der Schattenecke, unten eine zweite Lage quer. Eigener Zufall, damit alles andere gleich bleibt
+  tusche(a, b, w, h, g, dk, sch) { const x = this.x, z = zufall(round(abs(a * 13 + b * 7 + w * 31 + h * 17)) % 9973 + 3), l = min(g * .34, 30), ab = klemm(g * .062, 2.3, 5.2), br = klemm(g * .021, .62, 1.5); x.save(); x.fillStyle = misch(dk, LINIE, .62); x.globalAlpha = klemm(.5 + sch * .4, 0, .8);
+    const s = (px, py, le, wi, k) => { const u = cos(wi) * le, v = sin(wi) * le, nx = -sin(wi), ny = cos(wi), bg = le * .16; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + u * .5 + nx * (bg + br * k), py + v * .5 + ny * (bg + br * k), px + u, py + v); x.quadraticCurveTo(px + u * .5 + nx * (bg - br * k), py + v * .5 + ny * (bg - br * k), px, py); x.fill() };
+    for (let i = 0, n = floor(h * .72 / ab); i < n; i++) { const t = i / n, y = b + h * .97 - i * ab - z() * ab * .4; if (z() > .1 + t * .1) s(a + w * (1.01 - .1 * z()), y, l * (1.05 - t * .72) * (.75 + z() * .4), PI + .62 + t * .25, 1 - t * .4) }
+    if (g > 34) for (let i = 0, n = floor(w * .5 / ab); i < n; i++) { const t = i / n; s(a + w * .93 - i * ab, b + h * (1.0 - .03 * z()), l * .62 * (1 - t * .75), -PI / 2 - .5, .8) }
+    x.restore() }
   // Umriss: eine geschlossene, runde Linie ohne Lücke und ohne Knick, unten rechts etwas kräftiger. Offene Striche zieht der Freihandstift (perfect-freehand)
   rand(P, b = this.b, f = this.lf, zu = true, l = 1, spitz = 1) {
     const n = P.length, x = this.x, ph = this.z() * 9; if (n < 2) return this; const L = [0]; for (let i = 1; i < n; i++) L.push(L[i - 1] + hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); let len = L[n - 1]; if (zu) len += hypot(P[0][0] - P[n - 1][0], P[0][1] - P[n - 1][1]); if (len < .1) return this;
