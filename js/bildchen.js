@@ -1,5 +1,5 @@
 // Gemalte Bildchen für Knöpfe und Karten, dazu Papierrahmen und Papiergrund. Einmal gemalt, dann als Bild wiederverwendet.
-import { Stift, oval, kasten, linie, vieleck, kurve, schieb, LINIE, PI, sin, cos, zufall } from "./stift.js"; import { stern } from "./huete.js"; import { malGast, GAST, umriss } from "./gaeste.js"; import { malWecker } from "./betten.js"; import { malAvatar } from "./avatar.js"; import { malMoebel, mass } from "./moebel.js";
+import { Stift, oval, kasten, linie, vieleck, kurve, schieb, LINIE, PI, sin, cos, zufall } from "./stift.js"; import { stern } from "./huete.js"; import { malGast, GAST, umriss } from "./gaeste.js"; import { malWecker } from "./betten.js"; import { malAvatar, alsWer } from "./avatar.js"; import { malMoebel, mass } from "./moebel.js";
 const K = (...p) => kurve(p), L = (...p) => kurve(p, false), D = { l: 0 }, F = { b: 3, l: 0 }, G = "#f4c84e", ST = (x, y, r, i = .55, n = 5) => kurve(stern(x, y, r, 0, n, i).map(p => [...p, 0]));
 const herz = (s, k = 1, f = "#ef8089") => s.form(schieb(K([0, 23, 1], [-26, -3], [-23, -20], [-10, -23], [0, -12, 1], [10, -23], [23, -20], [26, -3]), 0, 0, k), f, { l: 0, t: 1.3 });
 const z = (s, x, y, k, f = "#7f78c4") => { for (const [w, c] of [[6.4 * k, "#4b2a1e"], [3 * k, f]]) for (const [a, b, d, e] of [[-6, -6, 6, -6], [6, -6, -6, 6], [-6, 6, 6, 6]]) s.strich(linie([x + a * k, y + b * k], [x + d * k, y + e * k]), w, c, 0) };
@@ -54,6 +54,7 @@ export function bild(c, key, o = {}) { const W = +(c.dataset.w ?? 64), H = +(c.d
   if (t === "i") { x.translate(W / 2, H / 2); x.scale(m / 70, m / 70); malIcon(x, id) }
   if (t === "g") { const q = umriss(GAST[id]), k = Math.min(W / Math.max(q.b * 2, 124), H / (q.o + 9)); x.translate(W / 2, H - 8 * k); x.scale(k, k); malGast(x, GAST[id], z2 ?? "wach") }
   if (t === "m") { const [a, b, w, h] = mass(id), k = Math.min(W / (w + 8), H / (h + 8), .9); x.translate(W / 2, H / 2); x.scale(k, k); x.translate(-a - w / 2, -b - h / 2); malMoebel(x, id) }
+  if (t === "w") return bild(c, "a:", { ...o, b: alsWer(o.b, id) });
   if (t === "q") { const [f, v] = id.split("-"); return bild(c, "ak:", { ...o, b: { ...o.b, [f]: /^\d+$/.test(v) ? +v : v } }) }
   if (t === "p") { const [f, v] = id.split("-"); return bild(c, "a:", { ...o, b: { ...o.b, [f === "kl" ? "kleid" : "hut"]: v } }) }
   if (t === "z") { const [f, v] = id.split("-"), b = { ...o.b, [f === "kl" ? "kleid" : "hut"]: v }; if (f === "hu") return bild(c, "ak:", { ...o, b, tief: 1 }); const k = H / 322; x.translate(W / 2, H - 8 * k); x.scale(k, k); malAvatar(x, { ...b, hut: "" }, "steh", .6) }

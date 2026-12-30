@@ -3,10 +3,10 @@ import { Stift, kurve, oval, kasten, linie, schieb, hell, dunkel, PI, sin } from
 const K = (...p) => kurve(p), L = (...p) => kurve(p, false), T = "#3c2a22";
 // Zimmer: je Kiste [x, y, Größe, Farbe, Klebeband, Möbelstück, Platz des Möbels]
 export const KISTEN = {
-  stube: [[92, 742, 1, "#d9ac74", "#f4b0bc", "hocker.0", [96, 744]], [360, 676, .86, "#c99a66", "#8fb4d8", "nacht.1", [372, 670]], [330, 778, .94, "#e0b884", "#a4c88c", "wuhr.1", [160, 330]]],
-  dach: [[66, 746, .94, "#c99a66", "#f8d468", "laterne.1", [92, 700]], [350, 712, 1, "#d9ac74", "#8fb4d8", "kissen.1", [348, 730]], [132, 664, .8, "#e0b884", "#f4b0bc", "lichter.1", [224, 380]]],
-  kueche: [[72, 752, 1, "#e0b884", "#e8705c", "tisch.1", [110, 700]], [350, 690, .88, "#d9ac74", "#a4c88c", "korb.1", [366, 700]], [142, 680, .84, "#c99a66", "#f8d468", "girlande.1", [292, 330]]],
-  garten: [[68, 744, .92, "#d9ac74", "#a4c88c", "blumen.1", [88, 690]], [356, 744, 1, "#c99a66", "#f4b0bc", "stehlampe.1", [372, 700]], [136, 664, .82, "#e0b884", "#8fb4d8", "farn.1", [150, 650]]]
+  stube: [[50, 798, .66, "#d9ac74", "#f4b0bc", "hocker.0", [96, 744]], [392, 676, .62, "#c99a66", "#8fb4d8", "nacht.1", [372, 670]], [396, 798, .68, "#e0b884", "#a4c88c", "wuhr.1", [160, 330]]],
+  dach: [[50, 798, .66, "#c99a66", "#f8d468", "laterne.1", [92, 700]], [396, 798, .68, "#d9ac74", "#8fb4d8", "kissen.1", [348, 730]], [394, 664, .6, "#e0b884", "#f4b0bc", "lichter.1", [224, 380]]],
+  kueche: [[50, 798, .68, "#e0b884", "#e8705c", "tisch.1", [110, 700]], [396, 798, .66, "#d9ac74", "#a4c88c", "korb.1", [366, 700]], [52, 664, .6, "#c99a66", "#f8d468", "girlande.1", [292, 330]]],
+  garten: [[50, 798, .66, "#d9ac74", "#a4c88c", "blumen.1", [88, 690]], [396, 798, .68, "#c99a66", "#f4b0bc", "stehlampe.1", [372, 700]], [394, 690, .6, "#e0b884", "#8fb4d8", "farn.1", [150, 650]]]
 };
 // Pappkarton mit schlafendem Gesicht, Deckel, Klebeband und Herz. auf = Deckel offen
 export function malKiste(x, [, , , f, band], nr, auf = 0) { const s = new Stift(x, { b: 4.4, saat: 30 + nr }), d = dunkel(f, .28), h = hell(f, .26);
@@ -22,7 +22,7 @@ export const KM = [-72, -96, 144, 104];
 // ---------- Kleine Entdeckungen: Stelle im Zimmer [x, y, Halbmesser], was passiert ----------
 // Die Stellen sind in Zimmermaßen angegeben; was dort lebt, zeichnet malFund
 export const FUND = {
-  stube: [["maus", 412, 604], ["spinne", 34, 214]],
+  stube: [["maus", 412, 604], ["spinne", 26, 232]],
   dach: [["eule", 60, 250], ["maus", 30, 604]],
   kueche: [["maus", 420, 604], ["marien", 40, 420]],
   garten: [["igel", 404, 602], ["wurm", 40, 652]]

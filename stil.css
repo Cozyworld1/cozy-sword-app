@@ -88,3 +88,11 @@ input[type=text]{font:800 17px/1 Nunito;color:var(--t);background:#fffaf0;border
 @media (min-width:700px) and (min-aspect-ratio:1/1){#start{background:var(--nacht) url(bilder/breit.jpg) right bottom/cover no-repeat}}
 @media (min-width:700px) and (min-height:561px) and (min-aspect-ratio:16/10){#start{background-position:89% 100%}}
 @media (min-width:700px) and (max-aspect-ratio:1/1){#start{background-position:center 72%}}
+
+/* 29.12.2026: weniger auf einmal */
+.hz i{width:9px;height:9px;border:solid var(--t);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-5px 3px 0 2px}
+.hz{min-height:44px} #leiste .ich b{display:none}
+.baut #leiste,.baut #nav{visibility:hidden} .baut #hoben{top:calc(env(safe-area-inset-top) + 10px);justify-content:flex-end} .baut #hunten{bottom:env(safe-area-inset-bottom)}
+.buchl>div:first-child{min-width:0} .werwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px} .werwahl canvas{max-width:100%;height:auto!important} .werwahl button{display:grid;justify-items:center;gap:2px;padding:6px 2px 8px;border:2.5px solid #cdb48c;border-radius:16px;background:#fffaf0;color:inherit;font:inherit} .werwahl button.an{background:#dff0cf;border-color:#6f9a58} .werwahl b{font-size:15px}
+@media (max-width:400px){.werwahl{grid-template-columns:minmax(0,1fr);gap:6px} .werwahl button{grid-template-columns:44px minmax(0,1fr);align-items:center;justify-items:start;gap:7px;padding:4px 6px 4px 8px;min-height:80px} .werwahl canvas{width:44px!important}}
+@media (max-width:350px){.werwahl button{gap:5px;padding:4px 2px 4px 5px} .werwahl b{font-size:14px}}
